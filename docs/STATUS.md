@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Phase | 1 — walking skeleton (authorized 2026-12-04 for doc reconciliation, PR-1, PR-2) |
+| Phase | 1 — walking skeleton (authorized 2026-12-04 for doc reconciliation, PR-1, PR-2; PR-3 authorized later the same day) |
 | Development branch | `phase1/walking-skeleton` (pushed to `origin` 2026-12-04 with maintainer authorization; no PR, not merged) |
 | Verified base | `6d94d9a55b78c138e43cba2c53bb7c9e17365322` (`feat/go-scanner-fips-ci`) |
 | Default branch | `master` @ `acf58e8` — untouched |
@@ -43,7 +43,9 @@ Open maintainer actions:
 | 2026-12-04 | Docs reconciliation | Done (commit `docs:` on `phase1/walking-skeleton`). Package docs moved under `docs/`; ADRs split into 001–012; FIPS.md, README and SECURITY.md factual corrections. `CONTRIBUTING.md` references `make check`, which arrives in PR-1. |
 | 2026-12-04 | PR-1 (CI, tooling, characterization tests) | Done locally, not pushed. All local checks pass; see [verification/pr1/](verification/pr1/README.md). Fuzzing found D-23. Legacy lint debt (15) gated by `new-from-rev`; the base had 11 reachable stdlib vulns on go1.26.1, 0 on go1.27.4. |
 | 2026-12-04 | PR-2 (native evidence model) | Done locally, not pushed. `internal/evidence`, `schema/v1`, fixtures, CycloneDX 1.7 proof. All local checks pass; see [verification/pr2/](verification/pr2/README.md). Test-only deps pinned: cyclonedx-go v0.12.0, jsonschema/v6 v6.0.2. |
-| next | PR-3 (`internal/probe`) | **Not authorized.** Awaiting maintainer review of PR-1 and PR-2. |
+| 2026-12-04 | Push and CI | Branch pushed with authorization. CI green after Windows fixes; see [verification/ci/](verification/ci/README.md). |
+| 2026-12-04 | Maintainer decisions | Add TLS13-SUPPORT-001 and IR8547-ALG-001 to PR-5 ([policy.md](specifications/policy.md)). PR-3 authorized. Product name still undecided. Draft PRs, merge and release not authorized. |
+| now | PR-3 (`internal/probe`) | In progress. |
 
 ## Verified facts to reuse (with dates)
 
