@@ -1,0 +1,7 @@
+=== RUN   TestAlertClassification
+    main_test.go:42: untrusted         err="tls: failed to verify certificate: x509: certificate signed by unknown authority" | errors.As AlertError=false (tls: close notify) | CertificateVerificationError=true | net.OpError op=-
+    main_test.go:42: version-mismatch  err="remote error: tls: protocol version not supported" | errors.As AlertError=false (tls: close notify) | CertificateVerificationError=false | net.OpError op=remote error
+    main_test.go:42: group-mismatch    err="remote error: tls: handshake failure" | errors.As AlertError=false (tls: close notify) | CertificateVerificationError=false | net.OpError op=remote error
+--- PASS: TestAlertClassification (0.02s)
+PASS
+ok  	alert	0.185s

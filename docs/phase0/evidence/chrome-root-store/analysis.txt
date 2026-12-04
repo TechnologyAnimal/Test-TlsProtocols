@@ -1,0 +1,11 @@
+ECDSA-P-256 trust_anchor                 3
+ECDSA-P-384 trust_anchor                 28
+ECDSA-P-521 trust_anchor                 1
+RSA-2048 trust_anchor                    17
+RSA-4096 trust_anchor                    46
+textproto anchors: 254
+
+P-256 roots:
+Amazon Root CA 3 | 18ce6cfe7bf14e60 | ca=true | constraints={ sct_not_after_sec: 1820966399 min_version: "153.0.8010.0" } { max_version_exclusive: "153.0.8010.0" }
+GlobalSign | b085d70b964f191a | ca=true | constraints={ sct_not_after_sec: 1820966399 min_version: "153.0.8010.0" } { max_version_exclusive: "153.0.8010.0" }
+e-Szigno Root CA 2017 | beb00b30839b9bc3 | ca=true | constraints={ sct_not_after_sec: 1790812799 min_version: "153.0.8010.0" } { max_version_exclusive: "153.0.8010.0" }

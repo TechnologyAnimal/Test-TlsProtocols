@@ -59,6 +59,8 @@ When the `-fips` flag is used:
 2. **TLS 1.3**: Go does not allow restricting TLS 1.3 cipher suites via `CipherSuites` config. All three TLS 1.3 suites (including ChaCha20-Poly1305) are always offered. The `FIPSCompliant` output field checks the **negotiated** suite against the FIPS-approved list.
 3. **Output**: Every scan (with or without `-fips`) includes a `FIPSCompliant` field indicating whether the negotiated cipher suite is FIPS 140-3 approved.
 
+**Scope and limits of `-fips` (clarification, 2026-12-04):** `-fips` only restricts the cipher suites *offered by this client*. It does **not** enable Go's FIPS 140-3 mode (`GOFIPS140` / `GODEBUG=fips140`), says nothing about the server's cryptographic module, and does not consider key exchange groups, certificates or protocol versions. `FIPSCompliant` means only "the negotiated cipher suite appears in the SP 800-52 Rev 2 list above"; it is not a compliance determination. Known issue: with `-fips`, the tool currently exits `0` when no cipher was observed at all (unreachable target, DNS failure, untrusted certificate) — see `docs/phase0/ASSESSMENT.md` (D-01). The replacement engine (ADR-001, ADR-006) separates scanner crypto mode, module validation, observed remote algorithms and remote compliance.
+
 ## Non-FIPS Cipher Suites
 
 The following are explicitly **not** FIPS-approved and will cause `FIPSCompliant: false`:
@@ -70,14 +72,17 @@ The following are explicitly **not** FIPS-approved and will cause `FIPSCompliant
 - Any cipher suite using **export-grade** cryptography
 - Any cipher suite without **forward secrecy** (e.g., `TLS_RSA_WITH_*`)
 
-## Deprecated Protocols
+## Protocol Versions (NIST SP 800-52 Rev 2, Section 3.1)
 
-FIPS 140-3 does **not** permit:
+FIPS 140-3 is a cryptographic *module* standard; it does not itself list permitted TLS protocol versions. Protocol-version guidance for U.S. federal systems comes from NIST SP 800-52 Rev 2, Section 3.1:
 
-- SSL 2.0, SSL 3.0 (prohibited)
-- TLS 1.0, TLS 1.1 (prohibited per NIST SP 800-52 Rev 2 as of January 2024)
+- **Servers supporting government-only applications** "shall be configured to use TLS 1.2 and should be configured to use TLS 1.3 as well". They "should not be configured to use TLS 1.1 and shall not use TLS 1.0, SSL 3.0, or SSL 2.0."
+- **Servers supporting citizen- or business-facing applications** "shall be configured to negotiate TLS 1.2 and should be configured to negotiate TLS 1.3". TLS 1.1 and 1.0 are "generally discouraged, but these versions may be configured when necessary"; SSL 2.0 and SSL 3.0 shall not be allowed.
+- "Agencies shall support TLS 1.3 by January 1, 2024." The January 2024 date is a **TLS 1.3 support requirement**, not a TLS 1.0/1.1 prohibition date.
 
-Only **TLS 1.2** and **TLS 1.3** are permitted in FIPS-validated environments.
+NIST posted a planning note (2026-11-19) announcing a forthcoming SP 800-52 Rev 3. Re-check this guidance when it is published.
+
+> Correction (2026-12-04): an earlier version of this section stated that TLS 1.0/1.1 were "prohibited per NIST SP 800-52 Rev 2 as of January 2024" and that "FIPS 140-3 does not permit" them. Both statements were inaccurate; see `docs/phase0/ASSESSMENT.md` (D-19).
 
 ## Last Updated
 

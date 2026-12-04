@@ -1,0 +1,242 @@
+// Disposable Phase 0 reproduction harness. Loopback fixtures only; no external hosts.
+package repro
+
+import (
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/tls"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/json"
+	"fmt"
+	"math/big"
+	"net"
+	"os"
+	"os/exec"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner"
+)
+
+var bin = os.Getenv("TTP_BIN")
+
+func selfSigned(t *testing.T, cn string) tls.Certificate {
+	t.Helper()
+	k, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	tpl := &x509.Certificate{
+		SerialNumber: big.NewInt(time.Now().UnixNano()),
+		Subject:      pkix.Name{CommonName: cn},
+		NotBefore:    time.Now().Add(-time.Hour), NotAfter: time.Now().Add(time.Hour),
+		KeyUsage:     x509.KeyUsageDigitalSignature,
+		ExtKeyUsage:  []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth},
+		DNSNames:     []string{"localhost"},
+		IPAddresses:  []net.IP{net.ParseIP("127.0.0.1"), net.ParseIP("::1")},
+	}
+	der, err := x509.CreateCertificate(rand.Reader, tpl, tpl, &k.PublicKey, k)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return tls.Certificate{Certificate: [][]byte{der}, PrivateKey: k}
+}
+
+// serve starts a TLS listener and counts accepted TCP connections.
+func serve(t *testing.T, addr string, cfg *tls.Config) (int, *int64) {
+	t.Helper()
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		t.Skipf("listen %s: %v", addr, err)
+	}
+	t.Cleanup(func() { ln.Close() })
+	var n int64
+	go func() {
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			atomic.AddInt64(&n, 1)
+			go func() { tc := tls.Server(c, cfg); _ = tc.Handshake(); tc.Close() }()
+		}
+	}()
+	return ln.Addr().(*net.TCPAddr).Port, &n
+}
+
+func cfg(cert tls.Certificate, min, max uint16) *tls.Config {
+	return &tls.Config{Certificates: []tls.Certificate{cert}, MinVersion: min, MaxVersion: max}
+}
+
+func run(t *testing.T, args ...string) (string, string, int) {
+	t.Helper()
+	if bin == "" {
+		t.Skip("TTP_BIN not set")
+	}
+	cmd := exec.Command(bin, args...)
+	var o, e strings.Builder
+	cmd.Stdout, cmd.Stderr = &o, &e
+	err := cmd.Run()
+	code := 0
+	if ee, ok := err.(*exec.ExitError); ok {
+		code = ee.ExitCode()
+	}
+	return o.String(), e.String(), code
+}
+
+func closedPort(t *testing.T) int {
+	ln, _ := net.Listen("tcp", "127.0.0.1:0")
+	p := ln.Addr().(*net.TCPAddr).Port
+	ln.Close()
+	return p
+}
+
+// R1: SSL3 is reported as a server-side failure although Go cannot offer SSL3 at all.
+func TestR1_SSL3ClientIncapable(t *testing.T) {
+	port, _ := serve(t, "127.0.0.1:0", cfg(selfSigned(t, "r1"), tls.VersionTLS12, tls.VersionTLS13))
+	s := scanner.New(scanner.Options{Server: "127.0.0.1", Ports: []int{port}, Protocols: []string{"Ssl3"},
+		Timeout: 2 * time.Second, IgnoreCertValidation: true, IncludeErrors: true})
+	res, _ := s.Scan()
+	t.Logf("Ssl3 success=%v err=%q", res[0].Protocols[0].Success, res[0].Protocols[0].ErrorMsg)
+}
+
+// R2: default (validating) mode conflates trust failure with protocol non-support.
+func TestR2_TrustFailureLooksLikeNoProtocol(t *testing.T) {
+	port, _ := serve(t, "127.0.0.1:0", cfg(selfSigned(t, "r2"), tls.VersionTLS12, tls.VersionTLS13))
+	s := scanner.New(scanner.Options{Server: "127.0.0.1", Ports: []int{port}, Protocols: []string{"Tls12", "Tls13"},
+		Timeout: 2 * time.Second, IncludeErrors: true})
+	res, _ := s.Scan()
+	for _, p := range res[0].Protocols {
+		t.Logf("%s success=%v err=%q", p.Name, p.Success, p.ErrorMsg)
+	}
+	t.Logf("cipher=%v cert=%v", res[0].Cipher, res[0].Cert)
+}
+
+// R3: unreachable port yields Success=false (indistinguishable from rejection); PS legacy yields 'unknown'.
+func TestR3_UnreachableIsFalse(t *testing.T) {
+	s := scanner.New(scanner.Options{Server: "127.0.0.1", Ports: []int{closedPort(t)}, Protocols: []string{"Tls12"},
+		Timeout: time.Second})
+	res, _ := s.Scan()
+	b, _ := json.Marshal(res[0].Protocols)
+	t.Logf("protocols=%s", b)
+}
+
+// R4 + R10: cipher/cert come from a hidden second handshake using the LOWEST successful protocol.
+func TestR4_DetailsFromLowestProtocolAndExtraConnections(t *testing.T) {
+	port, n := serve(t, "127.0.0.1:0", cfg(selfSigned(t, "r4"), tls.VersionTLS10, tls.VersionTLS13))
+	s := scanner.New(scanner.Options{Server: "127.0.0.1", Ports: []int{port},
+		Protocols: []string{"Tls10", "Tls11", "Tls12", "Tls13"}, Timeout: 2 * time.Second, IgnoreCertValidation: true})
+	res, _ := s.Scan()
+	for _, p := range res[0].Protocols {
+		t.Logf("%s success=%v", p.Name, p.Success)
+	}
+	if res[0].Cipher != nil {
+		t.Logf("reported cipher=%s fipsCompliant=%v (no version recorded)", res[0].Cipher.NegotiatedCipherSuite, res[0].Cipher.FIPSCompliant)
+	}
+	time.Sleep(100 * time.Millisecond)
+	t.Logf("TCP connections accepted for 4 protocol probes: %d", atomic.LoadInt64(n))
+}
+
+// R5: IP input is reverse-resolved and the PTR name is dialed and used as SNI.
+func TestR5_IPInputDialsPTRName(t *testing.T) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	port := ln.Addr().(*net.TCPAddr).Port
+	ln.Close()
+	var sni atomic.Value
+	c4 := cfg(selfSigned(t, "served-by-127.0.0.1"), tls.VersionTLS12, tls.VersionTLS13)
+	c4.GetConfigForClient = func(h *tls.ClientHelloInfo) (*tls.Config, error) { sni.Store(h.ServerName); return nil, nil }
+	serve(t, fmt.Sprintf("127.0.0.1:%d", port), c4)
+	serve(t, fmt.Sprintf("[::1]:%d", port), cfg(selfSigned(t, "served-by-::1"), tls.VersionTLS12, tls.VersionTLS13))
+	names, _ := net.LookupAddr("127.0.0.1")
+	t.Logf("PTR(127.0.0.1)=%v", names)
+	s := scanner.New(scanner.Options{Server: "127.0.0.1", Ports: []int{port}, Protocols: []string{"Tls13"},
+		Timeout: 2 * time.Second, IgnoreCertValidation: true, IncludeCertInfo: true})
+	res, _ := s.Scan()
+	t.Logf("reported FQDN=%q IP=%q certSubject=%q SNI seen by 127.0.0.1 server=%v", res[0].FQDN, res[0].IP, res[0].Cert.Subject, sni.Load())
+}
+
+// R6: FIPS gate passes (exit 0) when there is no evidence at all.
+func TestR6_FIPSGateNoEvidence(t *testing.T) {
+	_, e, code := run(t, "-server", "127.0.0.1", "-port", fmt.Sprint(closedPort(t)), "-fips", "-verbose")
+	t.Logf("closed port -fips exit=%d stderr=%q", code, e)
+	port, _ := serve(t, "127.0.0.1:0", cfg(selfSigned(t, "r6"), tls.VersionTLS12, tls.VersionTLS13))
+	_, e, code = run(t, "-server", "127.0.0.1", "-port", fmt.Sprint(port), "-fips", "-verbose")
+	t.Logf("untrusted cert -fips exit=%d stderr=%q", code, e)
+	_, e, code = run(t, "-server", "no-such-host.invalid", "-fips")
+	t.Logf("DNS failure -fips exit=%d stderr=%q", code, e)
+}
+
+// R7: JSON top-level type depends on result count.
+func TestR7_JSONShapeUnstable(t *testing.T) {
+	port, _ := serve(t, "127.0.0.1:0", cfg(selfSigned(t, "r7"), tls.VersionTLS12, tls.VersionTLS13))
+	o1, _, _ := run(t, "-server", "127.0.0.1", "-port", fmt.Sprint(port), "-protocol", "Tls13", "-ignore-cert", "-format", "json")
+	o2, _, _ := run(t, "-server", "127.0.0.1", "-port", fmt.Sprintf("%d,%d", port, port), "-protocol", "Tls13", "-ignore-cert", "-format", "json")
+	t.Logf("1 result starts with %q; 2 results start with %q", strings.TrimSpace(o1)[:1], strings.TrimSpace(o2)[:1])
+	t.Logf("1-result JSON:\n%s", o1)
+}
+
+// R8: IPv6 input handling.
+func TestR8_IPv6Input(t *testing.T) {
+	port, _ := serve(t, "[::1]:0", cfg(selfSigned(t, "r8"), tls.VersionTLS12, tls.VersionTLS13))
+	for _, in := range []string{"::1", "[::1]", fmt.Sprintf("[::1]:%d", port)} {
+		o, e, code := run(t, "-server", in, "-port", fmt.Sprint(port), "-protocol", "Tls13", "-ignore-cert", "-format", "csv", "-include-errors")
+		t.Logf("input %-16q exit=%d out=%q err=%q", in, code, strings.TrimSpace(o), strings.TrimSpace(e))
+	}
+}
+
+// R9: control characters in peer certificate subject reach the terminal unescaped.
+func TestR9_TerminalInjection(t *testing.T) {
+	port, _ := serve(t, "127.0.0.1:0", cfg(selfSigned(t, "evil\x1b[2J\x1b[31mRED"), tls.VersionTLS12, tls.VersionTLS13))
+	o, _, _ := run(t, "-server", "127.0.0.1", "-port", fmt.Sprint(port), "-protocol", "Tls13", "-ignore-cert", "-include-cert")
+	t.Logf("raw ESC present in text output: %v", strings.Contains(o, "\x1b[2J"))
+	t.Logf("subject line: %q", func() string {
+		for _, l := range strings.Split(o, "\n") {
+			if strings.HasPrefix(l, "CertificateSubject") {
+				return l
+			}
+		}
+		return ""
+	}())
+}
+
+// R11: CSV input ports are not range-validated.
+func TestR11_CSVPortRange(t *testing.T) {
+	f, _ := os.CreateTemp(t.TempDir(), "*.csv")
+	f.WriteString("Server,Port\n127.0.0.1,70000\n127.0.0.1,-5\n")
+	f.Close()
+	o, e, code := run(t, "-input-file", f.Name(), "-protocol", "Tls12", "-format", "csv", "-include-errors")
+	t.Logf("exit=%d out=%q err=%q", code, o, e)
+}
+
+// R12: no version information in binary.
+func TestR12_Version(t *testing.T) {
+	_, e, code := run(t, "-version")
+	t.Logf("-version exit=%d err(first line)=%q", code, strings.SplitN(e, "\n", 2)[0])
+}
+
+// R13: run with GODEBUG=fips140=on: TLS1.0 server support is reported as false (client-side restriction).
+func TestR13_FIPSModeTLS10(t *testing.T) {
+	port, _ := serve(t, "127.0.0.1:0", cfg(selfSigned(t, "r13"), tls.VersionTLS10, tls.VersionTLS13))
+	s := scanner.New(scanner.Options{Server: "127.0.0.1", Ports: []int{port}, Protocols: []string{"Tls10", "Tls11", "Tls12"},
+		Timeout: 2 * time.Second, IgnoreCertValidation: true, IncludeErrors: true})
+	res, _ := s.Scan()
+	for _, p := range res[0].Protocols {
+		t.Logf("GODEBUG=%q %s success=%v err=%q", os.Getenv("GODEBUG"), p.Name, p.Success, p.ErrorMsg)
+	}
+}
+
+// R14: hybrid key exchange negotiated but not observable in result model.
+func TestR14_HybridGroupNotRecorded(t *testing.T) {
+	port, _ := serve(t, "127.0.0.1:0", cfg(selfSigned(t, "r14"), tls.VersionTLS13, tls.VersionTLS13))
+	c, err := tls.Dial("tcp", fmt.Sprintf("127.0.0.1:%d", port), &tls.Config{InsecureSkipVerify: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	st := c.ConnectionState()
+	c.Close()
+	t.Logf("stdlib observes CurveID=%v HRR=%v; scanner.ScanResult has no group field", st.CurveID, st.HelloRetryRequest)
+}

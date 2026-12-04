@@ -122,6 +122,8 @@ go build -o test-tls-protocols ./cmd/test-tls-protocols
 | `1` | Error (invalid arguments, DNS failure, etc.) |
 | `2` | FIPS failure — negotiated cipher is not FIPS 140-3 approved (only with `-fips`) |
 
+> **Known issues (2026-12-04, documented in `docs/phase0/ASSESSMENT.md`):** the current Go binary exits `0` when DNS resolution fails or when `-fips` observed no cipher at all (D-01, D-11), and an unrecognized flag exits `2`, the same code as a FIPS failure (D-11). Protocol results of `false` can also mean "unreachable", "certificate not trusted" or "not testable by this client" (D-06, D-07, D-08). These are being fixed by the replacement engine; see `docs/STATUS.md`.
+
 ### Docker (Go)
 
 The Go Docker image supports native ARM64 and AMD64 — works on all platforms including Apple Silicon Macs.

@@ -1,0 +1,72 @@
+=== RUN   TestParseServer
+=== RUN   TestParseServer/github.com
+=== RUN   TestParseServer/10.0.0.1
+=== RUN   TestParseServer/https://github.com
+=== RUN   TestParseServer/https://github.com:443
+=== RUN   TestParseServer/https://github.com:443/path/to/repo
+=== RUN   TestParseServer/https://myservice.com:900/youhoo/you
+=== RUN   TestParseServer/myservice.com:900/youhoo/you
+=== RUN   TestParseServer/myservice.com:8443
+=== RUN   TestParseServer/http://example.com:8080/api
+=== RUN   TestParseServer/__github.com__
+--- PASS: TestParseServer (0.00s)
+    --- PASS: TestParseServer/github.com (0.00s)
+    --- PASS: TestParseServer/10.0.0.1 (0.00s)
+    --- PASS: TestParseServer/https://github.com (0.00s)
+    --- PASS: TestParseServer/https://github.com:443 (0.00s)
+    --- PASS: TestParseServer/https://github.com:443/path/to/repo (0.00s)
+    --- PASS: TestParseServer/https://myservice.com:900/youhoo/you (0.00s)
+    --- PASS: TestParseServer/myservice.com:900/youhoo/you (0.00s)
+    --- PASS: TestParseServer/myservice.com:8443 (0.00s)
+    --- PASS: TestParseServer/http://example.com:8080/api (0.00s)
+    --- PASS: TestParseServer/__github.com__ (0.00s)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	0.162s
+=== RUN   TestUnit_ScanTLS12Only
+--- PASS: TestUnit_ScanTLS12Only (0.01s)
+=== RUN   TestUnit_ScanTLS13Only
+--- PASS: TestUnit_ScanTLS13Only (0.00s)
+=== RUN   TestUnit_ScanMultiVersion
+--- PASS: TestUnit_ScanMultiVersion (0.00s)
+=== RUN   TestUnit_ScanDeprecatedProtocolFails
+--- PASS: TestUnit_ScanDeprecatedProtocolFails (0.00s)
+=== RUN   TestUnit_ScanCipherInfo
+--- PASS: TestUnit_ScanCipherInfo (0.00s)
+=== RUN   TestUnit_ScanCertInfo
+--- PASS: TestUnit_ScanCertInfo (0.00s)
+=== RUN   TestUnit_ScanCertNotIncludedByDefault
+--- PASS: TestUnit_ScanCertNotIncludedByDefault (0.00s)
+=== RUN   TestUnit_ScanFIPSCompliantLocal
+--- PASS: TestUnit_ScanFIPSCompliantLocal (0.00s)
+=== RUN   TestUnit_ScanUnreachablePort
+--- PASS: TestUnit_ScanUnreachablePort (0.00s)
+=== RUN   TestUnit_ScanConcurrent
+--- PASS: TestUnit_ScanConcurrent (0.00s)
+=== RUN   TestUnit_ScanMultiplePorts
+--- PASS: TestUnit_ScanMultiplePorts (0.00s)
+=== RUN   TestUnit_RawCertPopulated
+--- PASS: TestUnit_RawCertPopulated (0.00s)
+=== RUN   TestUnit_ExportCertFormats
+--- PASS: TestUnit_ExportCertFormats (0.00s)
+=== RUN   TestUnit_WriteTextLocal
+--- PASS: TestUnit_WriteTextLocal (0.00s)
+=== RUN   TestUnit_WriteJSONLocal
+--- PASS: TestUnit_WriteJSONLocal (0.00s)
+=== RUN   TestUnit_WriteCSVLocal
+--- PASS: TestUnit_WriteCSVLocal (0.00s)
+=== RUN   TestUnit_DeprecatedWarnings
+--- PASS: TestUnit_DeprecatedWarnings (0.00s)
+=== RUN   TestUnit_NoWarningsForModernProtocols
+--- PASS: TestUnit_NoWarningsForModernProtocols (0.00s)
+=== RUN   TestUnit_FIPSOnlyFieldInFlatResult
+--- PASS: TestUnit_FIPSOnlyFieldInFlatResult (0.00s)
+=== RUN   TestUnit_ErrorMsgsInFlatResult
+--- PASS: TestUnit_ErrorMsgsInFlatResult (0.00s)
+=== RUN   TestUnit_PortInResult
+--- PASS: TestUnit_PortInResult (0.00s)
+=== RUN   TestUnit_FQDNAndIPPopulated
+--- PASS: TestUnit_FQDNAndIPPopulated (0.00s)
+=== RUN   TestUnit_WriteTextMultipleResults
+--- PASS: TestUnit_WriteTextMultipleResults (0.00s)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner	0.254s
