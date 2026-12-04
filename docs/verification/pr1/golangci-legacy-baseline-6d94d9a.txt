@@ -1,0 +1,50 @@
+cmd/test-tls-protocols/main.go:178:20: Error return value of `os.Stdout.Write` is not checked (errcheck)
+				os.Stdout.Write(scanner.ExportCertPEM(r.RawCert))
+				               ^
+cmd/test-tls-protocols/main.go:248:15: Error return value of `f.Close` is not checked (errcheck)
+	defer f.Close()
+	             ^
+pkg/scanner/output.go:137:14: Error return value of `fmt.Fprintln` is not checked (errcheck)
+	fmt.Fprintln(w, "[")
+	            ^
+pkg/scanner/output.go:142:15: Error return value of `fmt.Fprintf` is not checked (errcheck)
+			fmt.Fprintf(w, "  %s,\n", string(data))
+			           ^
+pkg/scanner/output.go:144:15: Error return value of `fmt.Fprintf` is not checked (errcheck)
+			fmt.Fprintf(w, "  %s\n", string(data))
+			           ^
+pkg/scanner/output.go:147:14: Error return value of `fmt.Fprintln` is not checked (errcheck)
+	fmt.Fprintln(w, "]")
+	            ^
+pkg/scanner/output.go:155:16: Error return value of `fmt.Fprintln` is not checked (errcheck)
+			fmt.Fprintln(w)
+			            ^
+pkg/scanner/output.go:228:15: Error return value of `fmt.Fprintf` is not checked (errcheck)
+			fmt.Fprintf(w, "%s : %s\n", label, val)
+			           ^
+pkg/scanner/scanner.go:230:13: Error return value of `conn.Close` is not checked (errcheck)
+		conn.Close()
+		          ^
+pkg/scanner/scanner.go:307:12: Error return value of `conn.Close` is not checked (errcheck)
+	conn.Close()
+	          ^
+pkg/scanner/scanner.go:335:18: Error return value of `conn.Close` is not checked (errcheck)
+	defer conn.Close()
+	                ^
+cmd/test-tls-protocols/main.go:194:13: G306: Expect WriteFile permissions to be 0600 or less (gosec)
+					err := os.WriteFile(filename, scanner.ExportCertDER(r.RawCert), 0644)
+					       ^
+cmd/test-tls-protocols/main.go:244:12: G304: Potential file inclusion via variable (gosec)
+	f, err := os.Open(path)
+	          ^
+pkg/scanner/scanner.go:163:4: error is not nil (line 161) but it returns nil (nilerr)
+			return server, server, nil // can't resolve, use IP as-is
+			^
+pkg/scanner/scanner.go:28:26: SA1019: crypto/tls.VersionSSL30 has been deprecated since Go 1.13 because it shouldn't be used: SSLv3 is cryptographically broken, and is no longer supported by this package. See golang.org/issue/32716. (staticcheck)
+	{Name: "Ssl3", Version: tls.VersionSSL30},
+	                        ^
+15 issues:
+* errcheck: 11
+* gosec: 2
+* nilerr: 1
+* staticcheck: 1

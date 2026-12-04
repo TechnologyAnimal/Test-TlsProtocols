@@ -1,0 +1,10 @@
+{
+  "fqdn": "<PTR-127.0.0.1>",
+  "ip": "127.0.0.1",
+  "port": <PORT>,
+  "Tls12": true,
+  "Tls13": false,
+  "Tls13ErrorMsg": "remote error: tls: protocol version not supported",
+  "negotiatedCipherSuite": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+  "fipsCompliant": true
+}

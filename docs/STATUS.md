@@ -41,7 +41,7 @@ Open maintainer actions:
 | 2026-12-04 | Phase 0 assessment | Conditional GO. See [phase0/ASSESSMENT.md](phase0/ASSESSMENT.md); evidence in [phase0/evidence/](phase0/evidence/). |
 | 2026-12-04 | Independent review approval | D1–D5 approved; refinements recorded in [phase0/INDEPENDENT-REVIEW.md](phase0/INDEPENDENT-REVIEW.md). |
 | 2026-12-04 | Docs reconciliation | Done (commit `docs:` on `phase1/walking-skeleton`). Package docs moved under `docs/`; ADRs split into 001–012; FIPS.md, README and SECURITY.md factual corrections. `CONTRIBUTING.md` references `make check`, which arrives in PR-1. |
-| — | PR-1 (CI, tooling, characterization tests) | Pending |
+| 2026-12-04 | PR-1 (CI, tooling, characterization tests) | Done locally, not pushed. All local checks pass; see [verification/pr1/](verification/pr1/README.md). Fuzzing found D-23. Legacy lint debt (15) gated by `new-from-rev`; the base had 11 reachable stdlib vulns on go1.26.1, 0 on go1.27.4. |
 | — | PR-2 (native evidence model) | Pending |
 
 ## Verified facts to reuse (with dates)
@@ -55,8 +55,11 @@ Open maintainer actions:
 
 D-01..D-22 in [phase0/ASSESSMENT.md §5](phase0/ASSESSMENT.md#5-confirmed-defects). None is fixed in PR-1 or PR-2 by design. PR-1 pins current behaviour with characterization tests; the engine replacement fixes the defects.
 
+- **D-23** (found 2026-12-04 by `FuzzParseServer` in PR-1): a port embedded in `-server` is not range-checked (for example `127.0.0.1:70000`). It overrides `-port`, and the run reports `false` with exit 0. Pinned by `TestLegacyServerURLPortNotValidated`. Same class as D-14.
+
 ## Checks that could not be executed
 
 Recorded per milestone below. Never represent these as passing.
 
+- PR-1: GitHub Actions have not run (branch not pushed). Tests were executed on darwin/arm64 only; Linux and Windows binaries were cross-compiled but not run. Windows characterization tests skip by design. External interop (Go integration, Pester) and the release workflow were not run. Details: [verification/pr1/](verification/pr1/README.md).
 - Phase 0: govulncheck was blocked by the session permission policy; the local staticcheck is too old for Go 1.27; Docker builds were impossible because the daemon was down; integration, Pester and Docker smoke tests were skipped because they contact external hosts.

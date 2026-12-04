@@ -1,0 +1,2 @@
+FQDN,IP,Port,Tls12,Tls12ErrorMsg,Tls13,Tls13ErrorMsg,NegotiatedCipherSuite,FIPSCompliant
+<PTR-127.0.0.1>,127.0.0.1,<PORT>,true,,false,remote error: tls: protocol version not supported,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,true

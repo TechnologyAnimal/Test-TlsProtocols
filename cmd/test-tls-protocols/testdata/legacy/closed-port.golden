@@ -1,0 +1,7 @@
+{
+  "fqdn": "<PTR-127.0.0.1>",
+  "ip": "127.0.0.1",
+  "port": <PORT>,
+  "Tls12": false,
+  "Tls12ErrorMsg": "Could not connect to 127.0.0.1 on TCP port <PORT>."
+}

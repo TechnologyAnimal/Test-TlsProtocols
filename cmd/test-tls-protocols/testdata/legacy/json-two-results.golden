@@ -1,0 +1,18 @@
+[
+  {
+  "fqdn": "<PTR-127.0.0.1>",
+  "ip": "127.0.0.1",
+  "port": <PORT>,
+  "Tls13": true,
+  "negotiatedCipherSuite": "TLS_AES_128_GCM_SHA256",
+  "fipsCompliant": true
+},
+  {
+  "fqdn": "<PTR-127.0.0.1>",
+  "ip": "127.0.0.1",
+  "port": <PORT>,
+  "Tls13": true,
+  "negotiatedCipherSuite": "TLS_AES_128_GCM_SHA256",
+  "fipsCompliant": true
+}
+]

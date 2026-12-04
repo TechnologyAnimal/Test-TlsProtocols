@@ -1,0 +1,9 @@
+{
+  "fqdn": "<PTR-127.0.0.1>",
+  "ip": "127.0.0.1",
+  "port": <PORT>,
+  "Tls12": false,
+  "Tls12ErrorMsg": "tls: failed to verify certificate: x509: certificate signed by unknown authority",
+  "Tls13": false,
+  "Tls13ErrorMsg": "tls: failed to verify certificate: x509: certificate signed by unknown authority"
+}

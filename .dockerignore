@@ -1,0 +1,6 @@
+.git
+docs
+tools
+dist
+*.cer
+coverage.out
