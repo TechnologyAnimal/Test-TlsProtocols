@@ -41,8 +41,7 @@ Executed locally on 2026-12-04 in the `phase1/walking-skeleton` worktree with `g
 
 ## Not executed (not represented as passing)
 
-- GitHub Actions: the branch has not been pushed. CI now also runs the new package's tests and fuzz targets, but that has not been observed.
-- Linux and Windows test execution (cross-compiled only).
+- ~~GitHub Actions; Linux and Windows test execution.~~ Superseded on 2026-12-04: CI ran green on ubuntu, macos and windows, including this package's tests and fuzz targets, after a Windows line-ending fix. See [verification/ci/](../ci/README.md).
 - `cyclonedx-cli` differential validation and CBOMkit import (optional per cyclonedx.md; tools not installed, and not attempted).
 - External interoperability tests (manual workflow only).
 

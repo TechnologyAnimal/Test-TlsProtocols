@@ -22,5 +22,8 @@ Each fact carries its verification date. Re-verify facts marked ⟳ before each 
 ## Not re-fetched (lower risk; verify in PR review)
 RFC 8446, RFC 5280 + errata; the IANA TLS parameters registry (codepoints taken from Go source); FIPS 203/204; the NCCoE migration project; the Chrome Root Program policy page.
 
+## US federal PQC and FedRAMP
+See [US-FEDERAL-PQC.md](US-FEDERAL-PQC.md) (OMB M-26-15, EO 14412, NIST IR 8547 final, FedRAMP CR26 v33).
+
 ## Competitive and adjacent tools
 See [COMPETITIVE.md](COMPETITIVE.md). Do not copy code without a licence review: SSLyze and pqc-inventory are AGPL; testssl.sh is GPL-2.0; TrustAtlas is GPL-3.0.

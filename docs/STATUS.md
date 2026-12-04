@@ -30,7 +30,7 @@
 
 Open maintainer actions:
 - ~~Enable GitHub private vulnerability reporting.~~ Done 2026-12-04 (default settings; API reports `{"enabled":true}`). Resolves D-21.
-- Decide product naming (deferred).
+- Decide product naming (deferred). Before the first release, also decide whether the `ttp` prefixes stay: the CBOM property namespace `ttp:` and the evidence ID domain tag `ttp-evidence-id/v1`. Changing the tag changes every ID and is a major schema version.
 - Decide the v0.1 target date (recommendation: release candidate before mid-February 2027).
 - Decide PowerShell module policy (recommendation: maintenance freeze).
 
@@ -63,12 +63,14 @@ Open maintainer actions:
 
 D-01..D-22 in [phase0/ASSESSMENT.md §5](phase0/ASSESSMENT.md#5-confirmed-defects). None is fixed in PR-1 or PR-2 by design. PR-1 pins current behaviour with characterization tests; the engine replacement fixes the defects.
 
+- **D-22 observed in CI** (2026-12-04): on GitHub `windows-latest`, 13 legacy `pkg/scanner` unit tests failed because PTR(127.0.0.1) is not `localhost` there and the legacy scanner dials the PTR name (D-03). They now skip where PTR(127.0.0.1) ≠ `localhost`, with the observed name in the skip message; they still run on Linux and macOS.
 - **D-23** (found 2026-12-04 by `FuzzParseServer` in PR-1): a port embedded in `-server` is not range-checked (for example `127.0.0.1:70000`). It overrides `-port`, and the run reports `false` with exit 0. Pinned by `TestLegacyServerURLPortNotValidated`. Same class as D-14.
 
 ## Known risks and open items (from PR-2)
 
 - PKIC CBOM profiles target CycloneDX 2.0-dev (ratification expected December 2026). The 1.7 conventions in cyclonedx.md may need a 2.0 projection; versions are never relabelled.
-- The `ttp:` property namespace is provisional and tied to the working name. It changes if the product is renamed (a naming decision is pending).
+- The `ttp:` property namespace and the ID domain tag `ttp-evidence-id/v1` are tied to the working name. Renaming the namespace changes CBOM output only; renaming the tag changes every evidence ID (major version). Decide before the first release.
+- US federal reporting: no mandated inventory or CBOM format exists; CISA's CBOM minimum elements are due about 2027-03-19 (EO 14412 §5(d), computed). FedRAMP CR26 has no PQC rules. See [research/US-FEDERAL-PQC.md](research/US-FEDERAL-PQC.md).
 - `Validate` parses certificate DER with `crypto/x509`. Each certificate is bounded at 64 KiB, and the document at the caller's limit (default 64 MiB). PR-6 should set a lower CLI default.
 - `subject` and `issuer` strings come from Go's `pkix.Name.String()` and may change across Go releases. They are display facts, not identity, and are not cross-checked against the DER.
 - The CBOM projection shows an anchor that was not presented as a standalone certificate component (see cyclonedx.md). PR-7 decides how to mark it.
@@ -77,6 +79,7 @@ D-01..D-22 in [phase0/ASSESSMENT.md §5](phase0/ASSESSMENT.md#5-confirmed-defect
 
 Recorded per milestone below. Never represent these as passing.
 
-- PR-2: GitHub Actions have not run. `cyclonedx-cli` differential validation and CBOMkit import were not run. Tests were executed on darwin/arm64 only. Details: [verification/pr2/](verification/pr2/README.md).
-- PR-1: GitHub Actions have not run (branch not pushed). Tests were executed on darwin/arm64 only; Linux and Windows binaries were cross-compiled but not run. Windows characterization tests skip by design. External interop (Go integration, Pester) and the release workflow were not run. Details: [verification/pr1/](verification/pr1/README.md).
+- CI: green on 2026-12-04 (run 47445360131, `c0cc8d1`, ubuntu/macos/windows); see [verification/ci/](verification/ci/README.md). Not run: `external-interop.yml` (manual) and `release.yml` (tags only).
+- PR-2: `cyclonedx-cli` differential validation and CBOMkit import were not run. Details: [verification/pr2/](verification/pr2/README.md).
+- PR-1: Windows characterization tests skip by design. External interop (Go integration, Pester) and the release workflow were not run. Details: [verification/pr1/](verification/pr1/README.md).
 - Phase 0: govulncheck was blocked by the session permission policy; the local staticcheck is too old for Go 1.27; Docker builds were impossible because the daemon was down; integration, Pester and Docker smoke tests were skipped because they contact external hosts.
