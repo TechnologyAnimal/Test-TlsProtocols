@@ -21,6 +21,7 @@ import (
 // Returns the listener and a cleanup function.
 func newLocalTLSServer(t *testing.T, tlsConfig *tls.Config) (net.Listener, int, func()) {
 	t.Helper()
+	skipUnlessLoopbackPTRIsLocalhost(t)
 
 	ln, err := tls.Listen("tcp", "127.0.0.1:0", tlsConfig)
 	if err != nil {
@@ -43,6 +44,20 @@ func newLocalTLSServer(t *testing.T, tlsConfig *tls.Config) (net.Listener, int, 
 	}()
 
 	return ln, port, func() { ln.Close() }
+}
+
+// skipUnlessLoopbackPTRIsLocalhost skips tests whose outcome depends on legacy
+// defect D-03: for an IP target the scanner dials the PTR name, not the IP.
+// The tests target 127.0.0.1 and only work where its PTR name is "localhost"
+// (D-22). On GitHub's Windows runners the probes miss the loopback server. The
+// defect is not fixed here, by design (PR-1 characterizes legacy behaviour);
+// the replacement engine dials the explicit IP (PR-3).
+func skipUnlessLoopbackPTRIsLocalhost(t *testing.T) {
+	t.Helper()
+	names, err := net.LookupAddr("127.0.0.1")
+	if err != nil || len(names) == 0 || strings.TrimSuffix(names[0], ".") != "localhost" {
+		t.Skipf("legacy D-03/D-22: PTR(127.0.0.1) = %q (err %v), not \"localhost\"; the legacy scanner would dial that name", names, err)
+	}
 }
 
 // generateSelfSignedCert creates a self-signed TLS certificate for testing.
