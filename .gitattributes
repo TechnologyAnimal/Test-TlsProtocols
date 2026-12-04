@@ -1,0 +1,5 @@
+# Byte-exact test data. Golden files are compared byte for byte, and the pinned
+# upstream CycloneDX schemas are verified against SHA256SUMS, so they must never
+# undergo end-of-line conversion (Windows checkouts default to core.autocrlf=true).
+**/testdata/** -text
+schema/** -text
