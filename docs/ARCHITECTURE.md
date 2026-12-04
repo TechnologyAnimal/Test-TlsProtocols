@@ -22,9 +22,9 @@ Everything depends on `internal/evidence`, and `internal/evidence` depends on no
 | Package | Responsibility | Must not |
 |---|---|---|
 | `cmd/test-tls-protocols` | Flag and subcommand parsing, rendering, exit codes, atomic file output, legacy adapter | Contain TLS, trust or policy logic |
-| `internal/evidence` | Types, IDs, canonical serialization, digest, validation, JSON Schema | Perform I/O beyond encoding; import CycloneDX or TLS packages |
+| `internal/evidence` | Types, IDs, canonical serialization, digest, validation, JSON Schema, the canonical algorithm vocabulary and IANA name tables, and per-certificate facts (`CertificateAssets`, needed to validate content-addressed assets) | Perform I/O beyond encoding; import `crypto/tls`, `net`, `os`, CycloneDX or other internal packages (enforced by `TestImportBoundary`; `net` reaches the build only transitively via `crypto/x509`) |
 | `internal/probe` | Target normalization, single DNS resolution, pinned dial, per-profile handshake capture, error classification, worker pool, deadlines, truncation | Assign verdicts; use PTR names; make second hidden connections |
-| `internal/chain` | Per-certificate facts; path construction under explicit trust profiles; embedded Chrome Root Store reference dataset | Use ambient trust silently; fetch AIA, CT or revocation; claim browser verdicts |
+| `internal/chain` | Path construction under explicit trust profiles (certificate facts come from `evidence.CertificateAssets`, moved there in PR-2); embedded Chrome Root Store reference dataset | Use ambient trust silently; fetch AIA, CT or revocation; claim browser verdicts |
 | `internal/policy` | Rules (typed Go) → results and findings, with explicit as-of time; diff | Perform network access; read the clock implicitly; execute external policy code |
 | `internal/cbom` | Projection of evidence to CycloneDX via `cyclonedx-go` | Modify evidence; claim complete inventory; place findings in the CBOM |
 | `pkg/scanner` (legacy) | Deprecated; removed once the adapter lands | Grow |

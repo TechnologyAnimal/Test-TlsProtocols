@@ -1,2 +1,2 @@
-ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence	0.261s	coverage: 79.9% of statements
-total:											(statements)		79.8%
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence	0.265s	coverage: 80.6% of statements
+total:											(statements)		80.5%

@@ -2,7 +2,6 @@ package evidence
 
 import (
 	"cmp"
-	"crypto/tls"
 	"slices"
 )
 
@@ -129,8 +128,9 @@ func GroupAlgorithmID(code uint16) (id string, known bool) {
 	return "alg:kex:iana:" + hex16(code), false
 }
 
-// IANA display names. Cipher suites and versions use the standard library's
-// names. Groups and signature schemes use the IANA registry names, which
+// IANA display names. This package does not import crypto/tls (see
+// docs/ARCHITECTURE.md); the tables are cross-checked against crypto/tls in
+// tests. Groups and signature schemes use the IANA registry names, which
 // differ from Go's identifiers.
 
 var groupNames = map[uint16]string{
@@ -149,7 +149,22 @@ var signatureSchemeNames = map[uint16]string{
 }
 
 var versionNames = map[uint16]string{
-	0x0300: "SSL 3.0", tls.VersionTLS10: "TLS 1.0", tls.VersionTLS11: "TLS 1.1", tls.VersionTLS12: "TLS 1.2", tls.VersionTLS13: "TLS 1.3",
+	0x0300: "SSL 3.0", 0x0301: "TLS 1.0", 0x0302: "TLS 1.1", 0x0303: "TLS 1.2", 0x0304: "TLS 1.3",
+}
+
+var cipherSuiteNames = map[uint16]string{
+	0x1301: "TLS_AES_128_GCM_SHA256", 0x1302: "TLS_AES_256_GCM_SHA384", 0x1303: "TLS_CHACHA20_POLY1305_SHA256",
+	0x1304: "TLS_AES_128_CCM_SHA256", 0x1305: "TLS_AES_128_CCM_8_SHA256",
+	0xc02b: "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256", 0xc02c: "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+	0xc02f: "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256", 0xc030: "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+	0xcca8: "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256", 0xcca9: "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+	0xc009: "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA", 0xc00a: "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+	0xc013: "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA", 0xc014: "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+	0xc023: "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256", 0xc027: "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+	0xc007: "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA", 0xc011: "TLS_ECDHE_RSA_WITH_RC4_128_SHA", 0xc012: "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA",
+	0x009c: "TLS_RSA_WITH_AES_128_GCM_SHA256", 0x009d: "TLS_RSA_WITH_AES_256_GCM_SHA384",
+	0x002f: "TLS_RSA_WITH_AES_128_CBC_SHA", 0x0035: "TLS_RSA_WITH_AES_256_CBC_SHA", 0x003c: "TLS_RSA_WITH_AES_128_CBC_SHA256",
+	0x000a: "TLS_RSA_WITH_3DES_EDE_CBC_SHA", 0x0005: "TLS_RSA_WITH_RC4_128_SHA",
 }
 
 // Version returns the IANA value for a TLS protocol version.
@@ -163,15 +178,9 @@ func SignatureScheme(code uint16) IANAValue {
 	return IANAValue{Code: code, Name: signatureSchemeNames[code]}
 }
 
-// CipherSuite returns the IANA value for a TLS cipher suite. Go returns a
-// hex placeholder for unknown suites; that placeholder is not recorded as a name.
-func CipherSuite(code uint16) IANAValue {
-	name := tls.CipherSuiteName(code)
-	if len(name) > 2 && name[:2] == "0x" {
-		name = ""
-	}
-	return IANAValue{Code: code, Name: name}
-}
+// CipherSuite returns the IANA value for a TLS cipher suite. Unknown suites
+// get no name rather than a placeholder.
+func CipherSuite(code uint16) IANAValue { return IANAValue{Code: code, Name: cipherSuiteNames[code]} }
 
 func hex16(v uint16) string {
 	const digits = "0123456789abcdef"
