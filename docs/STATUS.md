@@ -45,7 +45,8 @@ Open maintainer actions:
 | 2026-12-04 | PR-2 (native evidence model) | Done locally, not pushed. `internal/evidence`, `schema/v1`, fixtures, CycloneDX 1.7 proof. All local checks pass; see [verification/pr2/](verification/pr2/README.md). Test-only deps pinned: cyclonedx-go v0.12.0, jsonschema/v6 v6.0.2. |
 | 2026-12-04 | Push and CI | Branch pushed with authorization. CI green after Windows fixes; see [verification/ci/](verification/ci/README.md). |
 | 2026-12-04 | Maintainer decisions | Add TLS13-SUPPORT-001 and IR8547-ALG-001 to PR-5 ([policy.md](specifications/policy.md)). PR-3 authorized. Product name still undecided. Draft PRs, merge and release not authorized. |
-| now | PR-3 (`internal/probe`) | In progress. |
+| 2026-12-04 | PR-3 (`internal/probe`) | Done. Loopback-only tests; all local checks pass; see [verification/pr3/](verification/pr3/README.md). The new engine addresses D-02, D-03, D-05, D-14 and D-23; the legacy engine still has them until PR-9. Not wired into the CLI yet (PR-6). |
+| next | PR-4 (`internal/chain`) | **Not authorized.** |
 
 ## Verified facts to reuse (with dates)
 
@@ -81,6 +82,7 @@ D-01..D-22 in [phase0/ASSESSMENT.md §5](phase0/ASSESSMENT.md#5-confirmed-defect
 
 Recorded per milestone below. Never represent these as passing.
 
+- PR-3: container build not rerun locally (CI builds both images). See [verification/pr3/](verification/pr3/README.md).
 - CI: green on 2026-12-04 (run 47445360131, `c0cc8d1`, ubuntu/macos/windows); see [verification/ci/](verification/ci/README.md). Not run: `external-interop.yml` (manual) and `release.yml` (tags only).
 - PR-2: `cyclonedx-cli` differential validation and CBOMkit import were not run. Details: [verification/pr2/](verification/pr2/README.md).
 - PR-1: Windows characterization tests skip by design. External interop (Go integration, Pester) and the release workflow were not run. Details: [verification/pr1/](verification/pr1/README.md).

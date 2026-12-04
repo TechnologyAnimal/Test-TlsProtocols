@@ -1,0 +1,112 @@
+== github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols FuzzParseServer
+fuzz: elapsed: 0s, gathering baseline coverage: 0/242 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 242/242 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 226986 (75640/sec), new interesting: 4 (total: 246)
+fuzz: elapsed: 6s, execs: 494387 (89150/sec), new interesting: 7 (total: 249)
+fuzz: elapsed: 9s, execs: 800141 (101901/sec), new interesting: 10 (total: 252)
+fuzz: elapsed: 12s, execs: 1088895 (96244/sec), new interesting: 15 (total: 257)
+fuzz: elapsed: 15s, execs: 1398262 (103153/sec), new interesting: 17 (total: 259)
+fuzz: elapsed: 18s, execs: 1679530 (93759/sec), new interesting: 19 (total: 261)
+fuzz: elapsed: 21s, execs: 1989014 (103162/sec), new interesting: 22 (total: 264)
+fuzz: elapsed: 24s, execs: 2298945 (103297/sec), new interesting: 23 (total: 265)
+fuzz: elapsed: 27s, execs: 2571752 (90948/sec), new interesting: 26 (total: 268)
+fuzz: elapsed: 30s, execs: 2875361 (101200/sec), new interesting: 29 (total: 271)
+fuzz: elapsed: 31s, execs: 2875361 (0/sec), new interesting: 29 (total: 271)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	30.760s
+== github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols FuzzParsePorts
+fuzz: elapsed: 0s, gathering baseline coverage: 0/91 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 91/91 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 255358 (85090/sec), new interesting: 0 (total: 91)
+fuzz: elapsed: 6s, execs: 467930 (70868/sec), new interesting: 0 (total: 91)
+fuzz: elapsed: 9s, execs: 693668 (75257/sec), new interesting: 0 (total: 91)
+fuzz: elapsed: 12s, execs: 979824 (95384/sec), new interesting: 0 (total: 91)
+fuzz: elapsed: 15s, execs: 1259787 (93326/sec), new interesting: 0 (total: 91)
+fuzz: elapsed: 18s, execs: 1519206 (86445/sec), new interesting: 0 (total: 91)
+fuzz: elapsed: 21s, execs: 1804610 (95156/sec), new interesting: 1 (total: 92)
+fuzz: elapsed: 24s, execs: 2086266 (93864/sec), new interesting: 1 (total: 92)
+fuzz: elapsed: 27s, execs: 2358889 (90900/sec), new interesting: 1 (total: 92)
+fuzz: elapsed: 30s, execs: 2613359 (84823/sec), new interesting: 1 (total: 92)
+fuzz: elapsed: 30s, execs: 2613359 (0/sec), new interesting: 1 (total: 92)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	30.254s
+== github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols FuzzParseInputFile
+fuzz: elapsed: 0s, gathering baseline coverage: 0/202 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 202/202 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 69665 (23221/sec), new interesting: 4 (total: 206)
+fuzz: elapsed: 6s, execs: 120808 (17048/sec), new interesting: 5 (total: 207)
+fuzz: elapsed: 9s, execs: 173498 (17563/sec), new interesting: 10 (total: 212)
+fuzz: elapsed: 12s, execs: 243952 (23483/sec), new interesting: 17 (total: 219)
+fuzz: elapsed: 15s, execs: 305514 (20522/sec), new interesting: 24 (total: 226)
+fuzz: elapsed: 18s, execs: 425613 (40028/sec), new interesting: 28 (total: 230)
+fuzz: elapsed: 21s, execs: 487298 (20565/sec), new interesting: 31 (total: 233)
+fuzz: elapsed: 24s, execs: 558564 (23752/sec), new interesting: 39 (total: 241)
+fuzz: elapsed: 27s, execs: 625709 (22383/sec), new interesting: 42 (total: 244)
+fuzz: elapsed: 30s, execs: 655851 (10047/sec), new interesting: 45 (total: 247)
+fuzz: elapsed: 31s, execs: 655851 (0/sec), new interesting: 45 (total: 247)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	31.181s
+== github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence FuzzIDInjective
+fuzz: elapsed: 0s, gathering baseline coverage: 0/15 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 15/15 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 267134 (89035/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 6s, execs: 520353 (84408/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 9s, execs: 789593 (89736/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 12s, execs: 1048969 (86456/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 15s, execs: 1243105 (64705/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 18s, execs: 1506052 (87672/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 21s, execs: 1764041 (85997/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 24s, execs: 2001220 (79039/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 27s, execs: 2215420 (71419/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 30s, execs: 2470685 (85062/sec), new interesting: 0 (total: 15)
+fuzz: elapsed: 30s, execs: 2470685 (0/sec), new interesting: 0 (total: 15)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence	30.331s
+== github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence FuzzDecodeEvidence
+fuzz: elapsed: 0s, gathering baseline coverage: 0/117 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 117/117 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 25586 (8528/sec), new interesting: 28 (total: 145)
+fuzz: elapsed: 6s, execs: 25586 (0/sec), new interesting: 28 (total: 145)
+fuzz: elapsed: 9s, execs: 25586 (0/sec), new interesting: 28 (total: 145)
+fuzz: elapsed: 12s, execs: 25586 (0/sec), new interesting: 28 (total: 145)
+fuzz: elapsed: 15s, execs: 25586 (0/sec), new interesting: 28 (total: 145)
+fuzz: elapsed: 18s, execs: 25586 (0/sec), new interesting: 28 (total: 145)
+fuzz: elapsed: 21s, execs: 626698 (200370/sec), new interesting: 34 (total: 151)
+fuzz: elapsed: 24s, execs: 626698 (0/sec), new interesting: 34 (total: 151)
+fuzz: elapsed: 27s, execs: 626698 (0/sec), new interesting: 34 (total: 151)
+fuzz: elapsed: 30s, execs: 626698 (0/sec), new interesting: 34 (total: 151)
+fuzz: elapsed: 31s, execs: 626698 (0/sec), new interesting: 34 (total: 151)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence	31.169s
+== github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence FuzzDecodeAssessment
+fuzz: elapsed: 0s, gathering baseline coverage: 0/150 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 150/150 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 17566 (5854/sec), new interesting: 11 (total: 161)
+fuzz: elapsed: 6s, execs: 17566 (0/sec), new interesting: 11 (total: 161)
+fuzz: elapsed: 9s, execs: 412842 (131729/sec), new interesting: 19 (total: 169)
+fuzz: elapsed: 12s, execs: 412842 (0/sec), new interesting: 19 (total: 169)
+fuzz: elapsed: 15s, execs: 412842 (0/sec), new interesting: 19 (total: 169)
+fuzz: elapsed: 18s, execs: 412842 (0/sec), new interesting: 19 (total: 169)
+fuzz: elapsed: 21s, execs: 710436 (99197/sec), new interesting: 20 (total: 170)
+fuzz: elapsed: 24s, execs: 710436 (0/sec), new interesting: 20 (total: 170)
+fuzz: elapsed: 27s, execs: 710436 (0/sec), new interesting: 20 (total: 170)
+fuzz: elapsed: 30s, execs: 710436 (0/sec), new interesting: 20 (total: 170)
+fuzz: elapsed: 31s, execs: 710436 (0/sec), new interesting: 20 (total: 170)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence	31.150s
+== github.com/TechnologyAnimal/Test-TlsProtocols/internal/probe FuzzParseTarget
+fuzz: elapsed: 0s, gathering baseline coverage: 0/7 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 7/7 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 79977 (26656/sec), new interesting: 154 (total: 161)
+fuzz: elapsed: 6s, execs: 225076 (48369/sec), new interesting: 170 (total: 177)
+fuzz: elapsed: 9s, execs: 342547 (39145/sec), new interesting: 174 (total: 181)
+fuzz: elapsed: 12s, execs: 556736 (71414/sec), new interesting: 189 (total: 196)
+fuzz: elapsed: 15s, execs: 614909 (19386/sec), new interesting: 214 (total: 221)
+fuzz: elapsed: 18s, execs: 835954 (73703/sec), new interesting: 227 (total: 234)
+fuzz: elapsed: 21s, execs: 893406 (19145/sec), new interesting: 235 (total: 242)
+fuzz: elapsed: 24s, execs: 1076957 (61184/sec), new interesting: 236 (total: 243)
+fuzz: elapsed: 27s, execs: 1443055 (122072/sec), new interesting: 240 (total: 247)
+fuzz: elapsed: 30s, execs: 1612748 (56563/sec), new interesting: 252 (total: 259)
+fuzz: elapsed: 31s, execs: 1612748 (0/sec), new interesting: 252 (total: 259)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/probe	31.256s

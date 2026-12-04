@@ -1,0 +1,416 @@
+=== RUN   TestLegacyGoldenFormats
+=== RUN   TestLegacyGoldenFormats/text
+=== RUN   TestLegacyGoldenFormats/json
+=== RUN   TestLegacyGoldenFormats/csv
+--- PASS: TestLegacyGoldenFormats (0.05s)
+    --- PASS: TestLegacyGoldenFormats/text (0.02s)
+    --- PASS: TestLegacyGoldenFormats/json (0.01s)
+    --- PASS: TestLegacyGoldenFormats/csv (0.01s)
+=== RUN   TestLegacyJSONShapeDependsOnCount
+--- PASS: TestLegacyJSONShapeDependsOnCount (0.03s)
+=== RUN   TestLegacyTrustFailureLooksLikeUnsupported
+--- PASS: TestLegacyTrustFailureLooksLikeUnsupported (0.03s)
+=== RUN   TestLegacyUnreachableIsFalse
+--- PASS: TestLegacyUnreachableIsFalse (0.01s)
+=== RUN   TestLegacyListProtocols
+--- PASS: TestLegacyListProtocols (0.01s)
+=== RUN   TestLegacySSL3ClientIncapable
+--- PASS: TestLegacySSL3ClientIncapable (0.01s)
+=== RUN   TestLegacyExitCodes
+=== RUN   TestLegacyExitCodes/fips_gate_with_closed_port_passes
+=== RUN   TestLegacyExitCodes/fips_gate_with_untrusted_cert_passes
+=== RUN   TestLegacyExitCodes/fips_gate_with_approved_suite_passes
+=== RUN   TestLegacyExitCodes/name_resolution_failure_exits_0
+=== RUN   TestLegacyExitCodes/unknown_flag_exits_2_(same_as_FIPS_failure)
+=== RUN   TestLegacyExitCodes/timeout_out_of_range
+=== RUN   TestLegacyExitCodes/unknown_protocol
+=== RUN   TestLegacyExitCodes/missing_server
+=== RUN   TestLegacyExitCodes/bad_port
+--- PASS: TestLegacyExitCodes (0.07s)
+    --- PASS: TestLegacyExitCodes/fips_gate_with_closed_port_passes (0.01s)
+    --- PASS: TestLegacyExitCodes/fips_gate_with_untrusted_cert_passes (0.02s)
+    --- PASS: TestLegacyExitCodes/fips_gate_with_approved_suite_passes (0.01s)
+    --- PASS: TestLegacyExitCodes/name_resolution_failure_exits_0 (0.01s)
+    --- PASS: TestLegacyExitCodes/unknown_flag_exits_2_(same_as_FIPS_failure) (0.01s)
+    --- PASS: TestLegacyExitCodes/timeout_out_of_range (0.01s)
+    --- PASS: TestLegacyExitCodes/unknown_protocol (0.01s)
+    --- PASS: TestLegacyExitCodes/missing_server (0.01s)
+    --- PASS: TestLegacyExitCodes/bad_port (0.01s)
+=== RUN   TestLegacyHiddenSecondHandshake
+--- PASS: TestLegacyHiddenSecondHandshake (0.01s)
+=== RUN   TestLegacyTerminalInjection
+--- PASS: TestLegacyTerminalInjection (0.01s)
+=== RUN   TestLegacyCSVPortNotValidated
+--- PASS: TestLegacyCSVPortNotValidated (0.01s)
+=== RUN   TestLegacyServerURLPortNotValidated
+--- PASS: TestLegacyServerURLPortNotValidated (0.01s)
+=== RUN   TestParseServer
+=== RUN   TestParseServer/github.com
+=== RUN   TestParseServer/10.0.0.1
+=== RUN   TestParseServer/https://github.com
+=== RUN   TestParseServer/https://github.com:443
+=== RUN   TestParseServer/https://github.com:443/path/to/repo
+=== RUN   TestParseServer/https://myservice.com:900/youhoo/you
+=== RUN   TestParseServer/myservice.com:900/youhoo/you
+=== RUN   TestParseServer/myservice.com:8443
+=== RUN   TestParseServer/http://example.com:8080/api
+=== RUN   TestParseServer/__github.com__
+--- PASS: TestParseServer (0.00s)
+    --- PASS: TestParseServer/github.com (0.00s)
+    --- PASS: TestParseServer/10.0.0.1 (0.00s)
+    --- PASS: TestParseServer/https://github.com (0.00s)
+    --- PASS: TestParseServer/https://github.com:443 (0.00s)
+    --- PASS: TestParseServer/https://github.com:443/path/to/repo (0.00s)
+    --- PASS: TestParseServer/https://myservice.com:900/youhoo/you (0.00s)
+    --- PASS: TestParseServer/myservice.com:900/youhoo/you (0.00s)
+    --- PASS: TestParseServer/myservice.com:8443 (0.00s)
+    --- PASS: TestParseServer/http://example.com:8080/api (0.00s)
+    --- PASS: TestParseServer/__github.com__ (0.00s)
+=== RUN   FuzzParseServer
+=== RUN   FuzzParseServer/seed#0
+=== RUN   FuzzParseServer/seed#1
+=== RUN   FuzzParseServer/seed#2
+=== RUN   FuzzParseServer/seed#3
+=== RUN   FuzzParseServer/seed#4
+=== RUN   FuzzParseServer/seed#5
+=== RUN   FuzzParseServer/seed#6
+=== RUN   FuzzParseServer/seed#7
+=== RUN   FuzzParseServer/seed#8
+=== RUN   FuzzParseServer/seed#9
+=== RUN   FuzzParseServer/0febfbbd30c54161
+--- PASS: FuzzParseServer (0.00s)
+    --- PASS: FuzzParseServer/seed#0 (0.00s)
+    --- PASS: FuzzParseServer/seed#1 (0.00s)
+    --- PASS: FuzzParseServer/seed#2 (0.00s)
+    --- PASS: FuzzParseServer/seed#3 (0.00s)
+    --- PASS: FuzzParseServer/seed#4 (0.00s)
+    --- PASS: FuzzParseServer/seed#5 (0.00s)
+    --- PASS: FuzzParseServer/seed#6 (0.00s)
+    --- PASS: FuzzParseServer/seed#7 (0.00s)
+    --- PASS: FuzzParseServer/seed#8 (0.00s)
+    --- PASS: FuzzParseServer/seed#9 (0.00s)
+    --- PASS: FuzzParseServer/0febfbbd30c54161 (0.00s)
+=== RUN   FuzzParsePorts
+=== RUN   FuzzParsePorts/seed#0
+=== RUN   FuzzParsePorts/seed#1
+=== RUN   FuzzParsePorts/seed#2
+=== RUN   FuzzParsePorts/seed#3
+=== RUN   FuzzParsePorts/seed#4
+=== RUN   FuzzParsePorts/seed#5
+=== RUN   FuzzParsePorts/seed#6
+=== RUN   FuzzParsePorts/seed#7
+=== RUN   FuzzParsePorts/seed#8
+--- PASS: FuzzParsePorts (0.00s)
+    --- PASS: FuzzParsePorts/seed#0 (0.00s)
+    --- PASS: FuzzParsePorts/seed#1 (0.00s)
+    --- PASS: FuzzParsePorts/seed#2 (0.00s)
+    --- PASS: FuzzParsePorts/seed#3 (0.00s)
+    --- PASS: FuzzParsePorts/seed#4 (0.00s)
+    --- PASS: FuzzParsePorts/seed#5 (0.00s)
+    --- PASS: FuzzParsePorts/seed#6 (0.00s)
+    --- PASS: FuzzParsePorts/seed#7 (0.00s)
+    --- PASS: FuzzParsePorts/seed#8 (0.00s)
+=== RUN   FuzzParseInputFile
+=== RUN   FuzzParseInputFile/seed#0
+=== RUN   FuzzParseInputFile/seed#1
+=== RUN   FuzzParseInputFile/seed#2
+=== RUN   FuzzParseInputFile/seed#3
+=== RUN   FuzzParseInputFile/seed#4
+=== RUN   FuzzParseInputFile/seed#5
+--- PASS: FuzzParseInputFile (0.00s)
+    --- PASS: FuzzParseInputFile/seed#0 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#1 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#2 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#3 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#4 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#5 (0.00s)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	0.415s
+=== RUN   TestImportBoundary
+--- PASS: TestImportBoundary (0.00s)
+=== RUN   TestIANATablesMatchCryptoTLS
+--- PASS: TestIANATablesMatchCryptoTLS (0.00s)
+=== RUN   TestIDGolden
+--- PASS: TestIDGolden (0.00s)
+=== RUN   TestIDLengthDelimitedAndDomainSeparated
+--- PASS: TestIDLengthDelimitedAndDomainSeparated (0.00s)
+=== RUN   TestNewRunID
+--- PASS: TestNewRunID (0.00s)
+=== RUN   TestCycloneDX17Proof
+=== RUN   TestCycloneDX17Proof/deterministic_and_matches_golden
+=== RUN   TestCycloneDX17Proof/valid_against_pinned_CycloneDX_1.7.2_schema
+=== RUN   TestCycloneDX17Proof/semantic_checks
+=== RUN   TestCycloneDX17Proof/P-256_CA_key_is_identified_with_a_registry_curve
+=== RUN   TestCycloneDX17Proof/hybrid_group_keeps_IANA_identity_and_components
+=== RUN   TestCycloneDX17Proof/negative_control:_unregistered_curve_fails_schema
+=== RUN   TestCycloneDX17Proof/negative_control:_deprecated_curve_field
+=== RUN   TestCycloneDX17Proof/negative_control:_offered-only_group_in_tlsGroups
+=== RUN   TestCycloneDX17Proof/negative_control:_certificate_hash_replaced_by_SPKI_hash
+=== RUN   TestCycloneDX17Proof/negative_control:_certificate_fingerprint
+=== RUN   TestCycloneDX17Proof/negative_control:_dangling_ref
+--- PASS: TestCycloneDX17Proof (0.02s)
+    --- PASS: TestCycloneDX17Proof/deterministic_and_matches_golden (0.00s)
+    --- PASS: TestCycloneDX17Proof/valid_against_pinned_CycloneDX_1.7.2_schema (0.00s)
+    --- PASS: TestCycloneDX17Proof/semantic_checks (0.00s)
+    --- PASS: TestCycloneDX17Proof/P-256_CA_key_is_identified_with_a_registry_curve (0.00s)
+    --- PASS: TestCycloneDX17Proof/hybrid_group_keeps_IANA_identity_and_components (0.00s)
+    --- PASS: TestCycloneDX17Proof/negative_control:_unregistered_curve_fails_schema (0.00s)
+    --- PASS: TestCycloneDX17Proof/negative_control:_deprecated_curve_field (0.00s)
+    --- PASS: TestCycloneDX17Proof/negative_control:_offered-only_group_in_tlsGroups (0.00s)
+    --- PASS: TestCycloneDX17Proof/negative_control:_certificate_hash_replaced_by_SPKI_hash (0.00s)
+    --- PASS: TestCycloneDX17Proof/negative_control:_certificate_fingerprint (0.00s)
+    --- PASS: TestCycloneDX17Proof/negative_control:_dangling_ref (0.00s)
+=== RUN   TestFixturesRoundTrip
+--- PASS: TestFixturesRoundTrip (0.00s)
+=== RUN   TestFixtureCoverage
+--- PASS: TestFixtureCoverage (0.00s)
+=== RUN   TestDeterminism
+--- PASS: TestDeterminism (0.00s)
+=== RUN   TestBuilderDedupAndConflict
+--- PASS: TestBuilderDedupAndConflict (0.00s)
+=== RUN   TestNormalizeTargetName
+--- PASS: TestNormalizeTargetName (0.00s)
+=== RUN   TestValidateRejectsInvariantViolations
+=== RUN   TestValidateRejectsInvariantViolations/unknown_major
+=== RUN   TestValidateRejectsInvariantViolations/wrong_kind
+=== RUN   TestValidateRejectsInvariantViolations/bad_run_id
+=== RUN   TestValidateRejectsInvariantViolations/run_time_order
+=== RUN   TestValidateRejectsInvariantViolations/non-UTC_timestamp
+=== RUN   TestValidateRejectsInvariantViolations/complete_with_truncations
+=== RUN   TestValidateRejectsInvariantViolations/unknown_state
+=== RUN   TestValidateRejectsInvariantViolations/target_id_tampered
+=== RUN   TestValidateRejectsInvariantViolations/unnormalized_dns_name
+=== RUN   TestValidateRejectsInvariantViolations/endpoint_port
+=== RUN   TestValidateRejectsInvariantViolations/non-canonical_address
+=== RUN   TestValidateRejectsInvariantViolations/duplicate_target
+=== RUN   TestValidateRejectsInvariantViolations/observation_id_tampered
+=== RUN   TestValidateRejectsInvariantViolations/observation_run_window
+=== RUN   TestValidateRejectsInvariantViolations/dangling_target
+=== RUN   TestValidateRejectsInvariantViolations/observed_with_reason
+=== RUN   TestValidateRejectsInvariantViolations/observed_without_negotiated
+=== RUN   TestValidateRejectsInvariantViolations/rejected_without_reason
+=== RUN   TestValidateRejectsInvariantViolations/unreachable_with_negotiated
+=== RUN   TestValidateRejectsInvariantViolations/payload_mismatch
+=== RUN   TestValidateRejectsInvariantViolations/missing_payload
+=== RUN   TestValidateRejectsInvariantViolations/bad_reason_code
+=== RUN   TestValidateRejectsInvariantViolations/dangling_peer_certificate
+=== RUN   TestValidateRejectsInvariantViolations/certificate_DER_tampered
+=== RUN   TestValidateRejectsInvariantViolations/certificate_key_swapped
+=== RUN   TestValidateRejectsInvariantViolations/certificate_serial
+=== RUN   TestValidateRejectsInvariantViolations/vocabulary_drift
+=== RUN   TestValidateRejectsInvariantViolations/dangling_component
+=== RUN   TestValidateRejectsInvariantViolations/reference_dataset_without_provenance
+=== RUN   TestValidateRejectsInvariantViolations/path_not_from_leaf
+=== RUN   TestValidateRejectsInvariantViolations/valid_path_with_failed_check
+=== RUN   TestValidateRejectsInvariantViolations/relationship_wrong_kinds
+=== RUN   TestValidateRejectsInvariantViolations/duplicate_relationship
+--- PASS: TestValidateRejectsInvariantViolations (0.01s)
+    --- PASS: TestValidateRejectsInvariantViolations/unknown_major (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/wrong_kind (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/bad_run_id (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/run_time_order (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/non-UTC_timestamp (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/complete_with_truncations (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/unknown_state (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/target_id_tampered (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/unnormalized_dns_name (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/endpoint_port (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/non-canonical_address (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/duplicate_target (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/observation_id_tampered (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/observation_run_window (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/dangling_target (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/observed_with_reason (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/observed_without_negotiated (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/rejected_without_reason (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/unreachable_with_negotiated (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/payload_mismatch (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/missing_payload (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/bad_reason_code (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/dangling_peer_certificate (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/certificate_DER_tampered (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/certificate_key_swapped (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/certificate_serial (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/vocabulary_drift (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/dangling_component (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/reference_dataset_without_provenance (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/path_not_from_leaf (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/valid_path_with_failed_check (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/relationship_wrong_kinds (0.00s)
+    --- PASS: TestValidateRejectsInvariantViolations/duplicate_relationship (0.00s)
+=== RUN   TestNoPassWithoutEvidence
+--- PASS: TestNoPassWithoutEvidence (0.00s)
+=== RUN   TestValidateAssessmentRejects
+=== RUN   TestValidateAssessmentRejects/digest_mismatch
+=== RUN   TestValidateAssessmentRejects/result_id_tampered
+=== RUN   TestValidateAssessmentRejects/indeterminate_without_reason
+=== RUN   TestValidateAssessmentRejects/finding_from_pass
+=== RUN   TestValidateAssessmentRejects/announced_without_date
+=== RUN   TestValidateAssessmentRejects/as_of_with_time
+=== RUN   TestValidateAssessmentRejects/dangling_subject
+=== RUN   TestValidateAssessmentRejects/unknown_outcome
+--- PASS: TestValidateAssessmentRejects (0.00s)
+    --- PASS: TestValidateAssessmentRejects/digest_mismatch (0.00s)
+    --- PASS: TestValidateAssessmentRejects/result_id_tampered (0.00s)
+    --- PASS: TestValidateAssessmentRejects/indeterminate_without_reason (0.00s)
+    --- PASS: TestValidateAssessmentRejects/finding_from_pass (0.00s)
+    --- PASS: TestValidateAssessmentRejects/announced_without_date (0.00s)
+    --- PASS: TestValidateAssessmentRejects/as_of_with_time (0.00s)
+    --- PASS: TestValidateAssessmentRejects/dangling_subject (0.00s)
+    --- PASS: TestValidateAssessmentRejects/unknown_outcome (0.00s)
+=== RUN   TestCompatibility
+--- PASS: TestCompatibility (0.00s)
+=== RUN   TestAlgorithmVocabulary
+--- PASS: TestAlgorithmVocabulary (0.00s)
+=== RUN   TestGenerateFixtures
+    fixtures_test.go:254: run with -update to regenerate committed fixtures
+--- SKIP: TestGenerateFixtures (0.00s)
+=== RUN   TestFixturesMatchJSONSchema
+--- PASS: TestFixturesMatchJSONSchema (0.01s)
+=== RUN   TestSchemaInSyncWithTypes
+--- PASS: TestSchemaInSyncWithTypes (0.00s)
+=== RUN   FuzzIDInjective
+=== RUN   FuzzIDInjective/seed#0
+=== RUN   FuzzIDInjective/seed#1
+--- PASS: FuzzIDInjective (0.00s)
+    --- PASS: FuzzIDInjective/seed#0 (0.00s)
+    --- PASS: FuzzIDInjective/seed#1 (0.00s)
+=== RUN   FuzzDecodeEvidence
+=== RUN   FuzzDecodeEvidence/seed#0
+=== RUN   FuzzDecodeEvidence/seed#1
+=== RUN   FuzzDecodeEvidence/seed#2
+=== RUN   FuzzDecodeEvidence/seed#3
+=== RUN   FuzzDecodeEvidence/seed#4
+=== RUN   FuzzDecodeEvidence/seed#5
+--- PASS: FuzzDecodeEvidence (0.00s)
+    --- PASS: FuzzDecodeEvidence/seed#0 (0.00s)
+    --- PASS: FuzzDecodeEvidence/seed#1 (0.00s)
+    --- PASS: FuzzDecodeEvidence/seed#2 (0.00s)
+    --- PASS: FuzzDecodeEvidence/seed#3 (0.00s)
+    --- PASS: FuzzDecodeEvidence/seed#4 (0.00s)
+    --- PASS: FuzzDecodeEvidence/seed#5 (0.00s)
+=== RUN   FuzzDecodeAssessment
+=== RUN   FuzzDecodeAssessment/seed#0
+=== RUN   FuzzDecodeAssessment/seed#1
+=== RUN   FuzzDecodeAssessment/seed#2
+=== RUN   FuzzDecodeAssessment/seed#3
+=== RUN   FuzzDecodeAssessment/seed#4
+--- PASS: FuzzDecodeAssessment (0.00s)
+    --- PASS: FuzzDecodeAssessment/seed#0 (0.00s)
+    --- PASS: FuzzDecodeAssessment/seed#1 (0.00s)
+    --- PASS: FuzzDecodeAssessment/seed#2 (0.00s)
+    --- PASS: FuzzDecodeAssessment/seed#3 (0.00s)
+    --- PASS: FuzzDecodeAssessment/seed#4 (0.00s)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence	0.231s
+=== RUN   TestBoundaries
+--- PASS: TestBoundaries (0.00s)
+=== RUN   TestRealFIPSMode
+    fips_test.go:29: fips_test.go:52: FIPS module "latest"; tls13 group &{Code:4588 Name:X25519MLKEM768}
+--- PASS: TestRealFIPSMode (0.02s)
+=== RUN   TestObservedHandshakeRecordsWhatWasNegotiated
+--- PASS: TestObservedHandshakeRecordsWhatWasNegotiated (0.01s)
+=== RUN   TestOneConnectionPerAttempt
+--- PASS: TestOneConnectionPerAttempt (0.00s)
+=== RUN   TestNoReverseDNSAndExplicitSNI
+--- PASS: TestNoReverseDNSAndExplicitSNI (0.00s)
+=== RUN   TestRejectionIsSpecificToTheOffer
+=== RUN   TestRejectionIsSpecificToTheOffer/tls13-only_server
+=== RUN   TestRejectionIsSpecificToTheOffer/tls12-only_server
+=== RUN   TestRejectionIsSpecificToTheOffer/generic_handshake_failure_is_inconclusive
+--- PASS: TestRejectionIsSpecificToTheOffer (0.03s)
+    --- PASS: TestRejectionIsSpecificToTheOffer/tls13-only_server (0.00s)
+    --- PASS: TestRejectionIsSpecificToTheOffer/tls12-only_server (0.00s)
+    --- PASS: TestRejectionIsSpecificToTheOffer/generic_handshake_failure_is_inconclusive (0.03s)
+=== RUN   TestUnreachableAndInconclusive
+=== RUN   TestUnreachableAndInconclusive/refused
+=== RUN   TestUnreachableAndInconclusive/connect_timeout
+=== RUN   TestUnreachableAndInconclusive/handshake_timeout
+=== RUN   TestUnreachableAndInconclusive/closed_without_alert
+=== RUN   TestUnreachableAndInconclusive/not_TLS
+--- PASS: TestUnreachableAndInconclusive (0.15s)
+    --- PASS: TestUnreachableAndInconclusive/refused (0.00s)
+    --- PASS: TestUnreachableAndInconclusive/connect_timeout (0.05s)
+    --- PASS: TestUnreachableAndInconclusive/handshake_timeout (0.10s)
+    --- PASS: TestUnreachableAndInconclusive/closed_without_alert (0.00s)
+    --- PASS: TestUnreachableAndInconclusive/not_TLS (0.00s)
+=== RUN   TestResolution
+--- PASS: TestResolution (0.00s)
+=== RUN   TestFIPSModeExcludesLegacyVersionsWithoutConnecting
+--- PASS: TestFIPSModeExcludesLegacyVersionsWithoutConnecting (0.00s)
+=== RUN   TestTargetBudget
+--- PASS: TestTargetBudget (0.15s)
+=== RUN   TestCancellationWithoutLeaks
+--- PASS: TestCancellationWithoutLeaks (0.21s)
+=== RUN   TestOptionsAndTargetsValidated
+--- PASS: TestOptionsAndTargetsValidated (0.00s)
+=== RUN   TestClassifyHandshakeTable
+--- PASS: TestClassifyHandshakeTable (0.00s)
+=== RUN   TestParseTarget
+--- PASS: TestParseTarget (0.00s)
+=== RUN   FuzzParseTarget
+=== RUN   FuzzParseTarget/seed#0
+=== RUN   FuzzParseTarget/seed#1
+=== RUN   FuzzParseTarget/seed#2
+=== RUN   FuzzParseTarget/seed#3
+=== RUN   FuzzParseTarget/seed#4
+=== RUN   FuzzParseTarget/seed#5
+=== RUN   FuzzParseTarget/seed#6
+--- PASS: FuzzParseTarget (0.00s)
+    --- PASS: FuzzParseTarget/seed#0 (0.00s)
+    --- PASS: FuzzParseTarget/seed#1 (0.00s)
+    --- PASS: FuzzParseTarget/seed#2 (0.00s)
+    --- PASS: FuzzParseTarget/seed#3 (0.00s)
+    --- PASS: FuzzParseTarget/seed#4 (0.00s)
+    --- PASS: FuzzParseTarget/seed#5 (0.00s)
+    --- PASS: FuzzParseTarget/seed#6 (0.00s)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/probe	0.708s
+=== RUN   TestUnit_ScanTLS12Only
+--- PASS: TestUnit_ScanTLS12Only (0.01s)
+=== RUN   TestUnit_ScanTLS13Only
+--- PASS: TestUnit_ScanTLS13Only (0.01s)
+=== RUN   TestUnit_ScanMultiVersion
+--- PASS: TestUnit_ScanMultiVersion (0.00s)
+=== RUN   TestUnit_ScanDeprecatedProtocolFails
+--- PASS: TestUnit_ScanDeprecatedProtocolFails (0.00s)
+=== RUN   TestUnit_ScanCipherInfo
+--- PASS: TestUnit_ScanCipherInfo (0.00s)
+=== RUN   TestUnit_ScanCertInfo
+--- PASS: TestUnit_ScanCertInfo (0.00s)
+=== RUN   TestUnit_ScanCertNotIncludedByDefault
+--- PASS: TestUnit_ScanCertNotIncludedByDefault (0.00s)
+=== RUN   TestUnit_ScanFIPSCompliantLocal
+--- PASS: TestUnit_ScanFIPSCompliantLocal (0.01s)
+=== RUN   TestUnit_ScanUnreachablePort
+--- PASS: TestUnit_ScanUnreachablePort (0.00s)
+=== RUN   TestUnit_ScanConcurrent
+--- PASS: TestUnit_ScanConcurrent (0.00s)
+=== RUN   TestUnit_ScanMultiplePorts
+--- PASS: TestUnit_ScanMultiplePorts (0.01s)
+=== RUN   TestUnit_RawCertPopulated
+--- PASS: TestUnit_RawCertPopulated (0.00s)
+=== RUN   TestUnit_ExportCertFormats
+--- PASS: TestUnit_ExportCertFormats (0.00s)
+=== RUN   TestUnit_WriteTextLocal
+--- PASS: TestUnit_WriteTextLocal (0.00s)
+=== RUN   TestUnit_WriteJSONLocal
+--- PASS: TestUnit_WriteJSONLocal (0.00s)
+=== RUN   TestUnit_WriteCSVLocal
+--- PASS: TestUnit_WriteCSVLocal (0.00s)
+=== RUN   TestUnit_DeprecatedWarnings
+--- PASS: TestUnit_DeprecatedWarnings (0.00s)
+=== RUN   TestUnit_NoWarningsForModernProtocols
+--- PASS: TestUnit_NoWarningsForModernProtocols (0.00s)
+=== RUN   TestUnit_FIPSOnlyFieldInFlatResult
+--- PASS: TestUnit_FIPSOnlyFieldInFlatResult (0.00s)
+=== RUN   TestUnit_ErrorMsgsInFlatResult
+--- PASS: TestUnit_ErrorMsgsInFlatResult (0.00s)
+=== RUN   TestUnit_PortInResult
+--- PASS: TestUnit_PortInResult (0.00s)
+=== RUN   TestUnit_FQDNAndIPPopulated
+--- PASS: TestUnit_FQDNAndIPPopulated (0.00s)
+=== RUN   TestUnit_WriteTextMultipleResults
+--- PASS: TestUnit_WriteTextMultipleResults (0.00s)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner	0.238s

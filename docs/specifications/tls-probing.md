@@ -49,3 +49,16 @@ A rejection applies only to the specific offer. It is **never** global server in
 - No automatic retries.
 - Output, cancellation and global caps are enforced.
 - No public hosts in required tests.
+
+## Implementation notes (PR-3)
+
+`internal/probe`. API: `ParseTarget(s, defaultPort)`, `Run(ctx, targets, Options) (*evidence.Evidence, []evidence.Issue, error)`. Seams: a `Resolver` (`LookupNetIP`) and a `Dialer` (`DialContext`), used by tests to stay off the network.
+
+- **Targets.** `host`, `host:port`, `[ipv6]:port`, `[ipv6]` or a bare IPv6 literal. URLs are rejected. Ports must be 1–65535 (fixes D-14 and D-23 for the new engine). The SNI is the operator's `ServerName`, else the DNS name for a name target, else none. An IP literal is never accepted as SNI (RFC 6066). The same host and port with different SNIs are separate attempts, distinguished by observation `sequence`.
+- **Resolution.** Each distinct DNS name is resolved once with `LookupNetIP("ip")`, with its own timeout (`ResolveTimeout`, default 5 s; the spec had none). Addresses are unmapped, deduplicated and sorted. Zoned addresses are dropped, because a zone is not a stable endpoint identity. IP targets are never resolved, forward or reverse.
+- **Attempts.** One TCP connection and one `HandshakeContext` per target × address × profile. No ALPN, no session cache, no ECH. The connect and handshake timeouts and the per-target budget (started by the target's first attempt) are contexts with distinct causes, so an interrupted attempt records which limit stopped it.
+- **Effective offer.** Recorded only for version-pinned profiles. Groups, suites and signature schemes follow crypto/tls defaults and are left unrecorded (run limitation `tls.effective_offer_partial`).
+- **Classification.** Only a `protocol version not supported` alert in reply to a version-pinned offer is `rejected`. Every other alert, including generic `handshake failure`, is `inconclusive` with reason `tls_alert` and the alert text. Windows uses the Winsock error numbers for refused, reset and unreachable.
+- **Truncation.** Addresses beyond `MaxAddresses` are recorded as a run truncation (`address_cap`, with the count), not as per-address `not_attempted` observations, so output stays bounded when DNS returns many addresses. Attempts not started because of the budget or cancellation are `not_attempted` observations and are also counted in run truncations. Completeness is `partial` with truncations and `aborted` after cancellation.
+- **Deviation from "Limits".** There is no per-target profile cap: at most 6 profiles exist. There is no global attempt cap yet; the CLI (PR-6) bounds the number of targets.
+- **Not yet wired.** The CLI still uses the legacy engine until PR-6 and PR-9. Trust paths come in PR-4.

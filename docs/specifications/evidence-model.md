@@ -101,7 +101,10 @@ Issues carry a severity, a JSON-pointer-like path and a stable code. `Err(issues
 ## 9. Well-known codes (extensible; format `^[a-z][a-z0-9_.-]*$`)
 
 - Reasons: `dns_nxdomain`, `dns_failure`, `connect_refused`, `connect_timeout`, `network_unreachable`, `timeout`, `eof`, `tls_alert`, `scanner_unsupported`, `fips_mode_excluded`, `budget_exhausted`, `canceled`, `prerequisite_failed`, `evidence_unavailable`, `evidence_inconclusive`.
-- Limitations: `tls.peer_signature_scheme_unobservable`, `not_a_browser_verifier`.
+- Reasons added by the probe (PR-3): `connect_failed` (another dial error; unreachable), `connection_reset`, `tls_record_error` (the reply is not TLS), `capture_trust_error`, `handshake_error` (unclassified; inconclusive).
+- Truncation codes: `address_cap`, `budget_exhausted`, `canceled`.
+- Limitations: `tls.peer_signature_scheme_unobservable`, `tls.effective_offer_partial` (PR-3), `not_a_browser_verifier`.
+- Capabilities (PR-3): `tls.version.ssl3.0`, `tls.version.tls1.0` … `tls.version.tls1.3`, `tls.session_resumption` (restricted: disabled by design).
 
 The probe (PR-3) and policy (PR-5) work adds codes to this list as it introduces them.
 
