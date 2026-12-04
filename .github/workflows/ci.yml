@@ -46,17 +46,23 @@ jobs:
       - run: go vet ./...
       - run: go build ./...
       - name: Test
-        # -v so every skip and its reason appear in the log; pipefail (bash) keeps failures fatal.
-        run: go test -count=1 -v -coverprofile=coverage.out ./... 2>&1 | tee test.log
+        # -json keeps each skip paired with its own message (in -v text, a skip's
+        # message prints before its "--- SKIP" line). jq renders the usual text log;
+        # pipefail (bash) keeps test failures fatal.
+        run: go test -count=1 -json -coverprofile=coverage.out ./... | tee test.json | jq -rj 'select(.Action=="output") | .Output'
       - name: Report skipped tests
         if: always()
         run: |
-          n=$(grep -c -- '--- SKIP' test.log || true)
+          report=$(jq -rs '[.[] | select(.Test)] as $ev
+            | [$ev[] | select(.Action=="skip") | {p: .Package, t: .Test}] | .[] as $s
+            | "--- SKIP: \($s.t) (\($s.p | split("/") | last))",
+              ($ev[] | select(.Action=="output" and .Package==$s.p and .Test==$s.t and (.Output | test("^\\s+\\S+\\.go:[0-9]+: ")))
+                | "    " + (.Output | sub("^\\s+"; "") | rtrimstr("\n")))' test.json)
+          n=$(printf '%s\n' "$report" | grep -c -- '--- SKIP' || true)
           {
             echo "### Skipped tests on ${{ runner.os }}: ${n}"
             echo '```'
-            awk '/--- SKIP/ {p=1; print; next} p && /^[[:space:]]/ && !/--- / {print; next} {p=0}' test.log
-            [ "$n" -gt 0 ] || echo "(none)"
+            if [ "$n" -gt 0 ]; then printf '%s\n' "$report"; else echo "(none)"; fi
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Race detector
