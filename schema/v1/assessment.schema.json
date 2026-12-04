@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TechnologyAnimal/Test-TlsProtocols/schema/v1/assessment.schema.json",
+  "title": "Test-TlsProtocols assessment",
+  "description": "Assessment document, schema major version 1 (ADR-012). Refers to one evidence document by digest. Cross-document invariants are enforced by evidence.ValidateAssessment.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+      "description": "MAJOR.MINOR.PATCH; consumers reject an unknown major version and tolerate unknown fields."
+    },
+    "kind": {
+      "const": "assessment"
+    },
+    "evidence": {
+      "$ref": "#/$defs/EvidenceRef"
+    },
+    "policy": {
+      "$ref": "#/$defs/PolicyRef"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Result"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Finding"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "evidence",
+    "policy",
+    "evaluated_at",
+    "as_of",
+    "results",
+    "findings"
+  ],
+  "$defs": {
+    "EvidenceRef": {
+      "type": "object",
+      "description": "The evidence an assessment was computed from.",
+      "properties": {
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:[0-9a-f]{32}$"
+        }
+      },
+      "required": [
+        "digest",
+        "run_id"
+      ]
+    },
+    "PolicyRef": {
+      "type": "object",
+      "description": "The policy evaluated.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ]
+    },
+    "Reason": {
+      "type": "object",
+      "description": "Why an observation or result is not decisive.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ]
+    },
+    "Result": {
+      "type": "object",
+      "description": "The outcome of one rule for one scope.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^res:[0-9a-f]{32}$"
+        },
+        "rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "indeterminate",
+            "not_applicable",
+            "not_evaluated"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "$ref": "#/$defs/Reason"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "rule_id",
+        "rule_version",
+        "subjects",
+        "outcome",
+        "rationale"
+      ]
+    },
+    "Finding": {
+      "type": "object",
+      "description": "An actionable statement derived from results.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^fnd:[0-9a-f]{32}$"
+        },
+        "rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^res:[0-9a-f]{32}$"
+          },
+          "minItems": 1
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "lifecycle": {
+          "type": "string",
+          "enum": [
+            "announced",
+            "effective"
+          ]
+        },
+        "effective_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "remediation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "rule_id",
+        "result_ids",
+        "subjects",
+        "severity",
+        "lifecycle",
+        "title",
+        "remediation"
+      ]
+    }
+  }
+}

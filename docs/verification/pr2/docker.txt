@@ -1,0 +1,99 @@
+docker build -f Dockerfile-go -t test-tls-protocols-go:local .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile-go
+#1 transferring dockerfile: 953B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 80B done
+#4 DONE 0.0s
+
+#5 [builder 1/7] FROM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#5 resolve docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 0.0s done
+#5 DONE 0.0s
+
+#6 [builder 2/7] WORKDIR /src
+#6 CACHED
+
+#7 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#7 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 789.70kB 0.0s done
+#8 DONE 0.0s
+
+#9 [builder 3/7] COPY go.mod go.sum ./
+#9 DONE 0.0s
+
+#10 [builder 4/7] COPY cmd/ cmd/
+#10 DONE 0.0s
+
+#11 [builder 5/7] COPY internal/ internal/
+#11 DONE 0.0s
+
+#12 [builder 6/7] COPY pkg/ pkg/
+#12 DONE 0.0s
+
+#13 [builder 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /test-tls-protocols ./cmd/test-tls-protocols
+#13 DONE 3.8s
+
+#14 [stage-1 2/2] COPY --from=builder /test-tls-protocols /usr/local/bin/test-tls-protocols
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:6e0507f3d7bbd9c441f75d2f1a8535a3052801a78848c55532e8086989248035 done
+#15 exporting config sha256:3f2535e83206833acb4a198a6bb0d956a1b3886212e31f8fd551a048857d233d done
+#15 exporting attestation manifest sha256:4d7aabd4df8ec1564c30961d146da44f5c3c73e4ca44c3df97e42ca666e50e10 done
+#15 exporting manifest list sha256:d8d44669b05a6f827f6765cb6943797df5b5c98d152a3a1206e71b14c5aaceb8 done
+#15 naming to docker.io/library/test-tls-protocols-go:local done
+#15 unpacking to docker.io/library/test-tls-protocols-go:local done
+#15 DONE 0.0s
+docker run --rm --network none test-tls-protocols-go:local | grep -q Tls13
+test "$(docker image inspect -f '{{.Config.User}}' test-tls-protocols-go:local)" = "nonroot:nonroot"
+docker build -f Dockerfile -t test-tls-protocols-ps:local .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 687B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/powershell:lts@sha256:43523d249630f65fdd8b56d1ef79ad968481dd195a4fa68a13a9b5e81d9506ce
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 80B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 37.24kB done
+#4 DONE 0.0s
+
+#5 [1/2] FROM mcr.microsoft.com/powershell:lts@sha256:43523d249630f65fdd8b56d1ef79ad968481dd195a4fa68a13a9b5e81d9506ce
+#5 resolve mcr.microsoft.com/powershell:lts@sha256:43523d249630f65fdd8b56d1ef79ad968481dd195a4fa68a13a9b5e81d9506ce 0.0s done
+#5 DONE 0.0s
+
+#6 [2/2] COPY Test-TlsProtocols/ /usr/local/share/powershell/Modules/Test-TlsProtocols/
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:1cc68b5476f5b6ebd67afa52181f55360e58682a8df2470614610cba7e40d1d4 done
+#7 exporting config sha256:46856e32064457d111725cae82eb4a619c20939401e251f017b47a65de4e814c done
+#7 exporting attestation manifest sha256:9d9975861ef25dfc01211b66b0844fd59a8f61ea69743f4ac623d36b71f70201 done
+#7 exporting manifest list sha256:f7031d985462cbe1f777bf1b217a3a3289be71ba4e2025466ef3c0fd4bb0157d done
+#7 naming to docker.io/library/test-tls-protocols-ps:local done
+#7 unpacking to docker.io/library/test-tls-protocols-ps:local done
+#7 DONE 0.0s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidBaseImagePlatform: Base image mcr.microsoft.com/powershell:lts@sha256:43523d249630f65fdd8b56d1ef79ad968481dd195a4fa68a13a9b5e81d9506ce was pulled with platform "linux/arm/v7", expected "linux/arm64" for current build (line 2)
+docker run --rm --network none test-tls-protocols-ps:local "Import-Module Test-TlsProtocols; if (-not (Get-Command Test-TlsProtocols)) { exit 1 }"

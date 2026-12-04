@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "assessment",
+  "evidence": {
+    "digest": "sha256:033cb1c10bcc4c12dfc85e62395bea39f8d088acd923e9797c10c533b0d87b2c",
+    "run_id": "run:0f1e2d3c4b5a69788796a5b4c3d2e1f0"
+  },
+  "policy": {
+    "id": "fixture-policy",
+    "version": "0.0.0",
+    "digest": "sha256:57ccec5e5c18d08dc1f94b16a500d29307748a022709cf0291bc368b5f01178b"
+  },
+  "evaluated_at": "2026-12-04T10:01:00Z",
+  "as_of": "2026-12-04",
+  "results": [
+    {
+      "id": "res:668b240a05ed1d5fddb3ed326bf69b90",
+      "rule_id": "fixture.hybrid_kex",
+      "rule_version": "0",
+      "subjects": [
+        "ep:81ad8c29b3c75b36f266cac2ef13a4bf"
+      ],
+      "outcome": "pass",
+      "rationale": "A hybrid post-quantum group (X25519MLKEM768) was negotiated.",
+      "evidence_refs": [
+        "obs:bd488eec04537b58aec47afc3d0eba62"
+      ]
+    },
+    {
+      "id": "res:67a80bedacbf1b210a1efa6f00a1bef8",
+      "rule_id": "fixture.hybrid_kex",
+      "rule_version": "0",
+      "subjects": [
+        "ep:1f07258a45fccb7fa4091857b98e6d63"
+      ],
+      "outcome": "indeterminate",
+      "rationale": "The handshake was inconclusive.",
+      "reason": {
+        "code": "evidence_inconclusive"
+      },
+      "evidence_refs": [
+        "obs:3e22e53103a6d29b8012ae6df6211fe3"
+      ]
+    },
+    {
+      "id": "res:9f57bceb8abcea2ff4bfde05bcdea978",
+      "rule_id": "fixture.legacy_version",
+      "rule_version": "0",
+      "subjects": [
+        "ep:81ad8c29b3c75b36f266cac2ef13a4bf"
+      ],
+      "outcome": "pass",
+      "rationale": "A TLS 1.0-only offer was refused with a protocol_version alert.",
+      "evidence_refs": [
+        "obs:6520bbe5520325e7898fb21bd5eb7bd5"
+      ]
+    },
+    {
+      "id": "res:aa59d761e8456330d97e7e7218076765",
+      "rule_id": "fixture.ech",
+      "rule_version": "0",
+      "subjects": [
+        "tgt:fa29226e45a7dc551228134bc7649156"
+      ],
+      "outcome": "not_applicable",
+      "rationale": "Encrypted Client Hello requires a DNS name; the target is an IP address.",
+      "reason": {
+        "code": "target_kind_ip_address"
+      }
+    },
+    {
+      "id": "res:cb8ea660b12e5cf5d80a17f6eed9fa18",
+      "rule_id": "fixture.hybrid_kex",
+      "rule_version": "0",
+      "subjects": [
+        "ep:ea96d61780013c060cfd7624216db40c"
+      ],
+      "outcome": "indeterminate",
+      "rationale": "The endpoint was unreachable, so key exchange was not observed.",
+      "reason": {
+        "code": "evidence_unavailable"
+      },
+      "evidence_refs": [
+        "obs:6b591116004dbfe083176917db682c2a"
+      ]
+    },
+    {
+      "id": "res:da61069b98eacdf29b0b4438ee96074c",
+      "rule_id": "fixture.p256_ca_key",
+      "rule_version": "0",
+      "subjects": [
+        "cert:sha256:9917f907d877d1c4c42364017163ccdb147020d05a4c2d8a03ccab4f15b78617",
+        "ep:81ad8c29b3c75b36f266cac2ef13a4bf"
+      ],
+      "outcome": "fail",
+      "rationale": "The presented chain contains a CA certificate with an ECDSA P-256 key. This is exposure to an announced change; browser behaviour is not predicted.",
+      "evidence_refs": [
+        "cert:sha256:9917f907d877d1c4c42364017163ccdb147020d05a4c2d8a03ccab4f15b78617",
+        "obs:bd488eec04537b58aec47afc3d0eba62"
+      ]
+    },
+    {
+      "id": "res:f0a9f9785d57bd79c1a793f61caad283",
+      "rule_id": "fixture.ssl30",
+      "rule_version": "0",
+      "subjects": [
+        "ep:1f07258a45fccb7fa4091857b98e6d63"
+      ],
+      "outcome": "not_evaluated",
+      "rationale": "The scanner cannot attempt SSL 3.0.",
+      "reason": {
+        "code": "scanner_unsupported"
+      },
+      "evidence_refs": [
+        "obs:5852c3319036c0095e4a03b778bdcb22"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd:2915973eada2764c1c2f76f07097d0bf",
+      "rule_id": "fixture.hybrid_kex",
+      "result_ids": [
+        "res:cb8ea660b12e5cf5d80a17f6eed9fa18"
+      ],
+      "subjects": [
+        "ep:ea96d61780013c060cfd7624216db40c"
+      ],
+      "severity": "low",
+      "lifecycle": "effective",
+      "title": "Endpoint could not be assessed",
+      "remediation": "Confirm reachability and authorization, then re-scan."
+    },
+    {
+      "id": "fnd:c9d1ce0b31a28cba0925e9182d3f548a",
+      "rule_id": "fixture.p256_ca_key",
+      "result_ids": [
+        "res:da61069b98eacdf29b0b4438ee96074c"
+      ],
+      "subjects": [
+        "cert:sha256:9917f907d877d1c4c42364017163ccdb147020d05a4c2d8a03ccab4f15b78617",
+        "ep:81ad8c29b3c75b36f266cac2ef13a4bf"
+      ],
+      "severity": "high",
+      "lifecycle": "announced",
+      "effective_date": "2027-03-15",
+      "title": "Presented chain includes an ECDSA P-256 CA key",
+      "remediation": "Obtain a chain whose CA keys are not ECDSA P-256 and verify the replacement path before the announced date."
+    }
+  ]
+}

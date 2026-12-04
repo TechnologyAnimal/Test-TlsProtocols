@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "evidence",
+  "run": {
+    "id": "run:00000000000000000000000000000001",
+    "started_at": "2026-12-04T10:00:00Z",
+    "completed_at": "2026-12-04T10:00:30Z",
+    "scanner": {
+      "name": "test-tls-protocols",
+      "version": "0.0.0-fixture",
+      "go_version": "go1.27.4",
+      "os": "linux",
+      "arch": "amd64",
+      "crypto_mode": {
+        "fips140": "off"
+      }
+    },
+    "capabilities": [
+      {
+        "id": "tls.group.x25519mlkem768",
+        "status": "available"
+      },
+      {
+        "id": "tls.version.ssl3.0",
+        "status": "unavailable",
+        "detail": "Go crypto/tls has no SSL 3.0 client"
+      },
+      {
+        "id": "tls.version.tls1.0",
+        "status": "available"
+      },
+      {
+        "id": "tls.version.tls1.2",
+        "status": "available"
+      },
+      {
+        "id": "tls.version.tls1.3",
+        "status": "available"
+      }
+    ],
+    "limitations": [
+      {
+        "code": "tls.peer_signature_scheme_unobservable",
+        "detail": "crypto/tls does not expose the signature scheme the server used; it is never inferred"
+      }
+    ],
+    "completeness": "complete"
+  },
+  "targets": [],
+  "endpoints": [],
+  "observations": [],
+  "certificates": [],
+  "keys": [],
+  "algorithms": [],
+  "trust_profiles": [],
+  "trust_paths": [],
+  "relationships": []
+}

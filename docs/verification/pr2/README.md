@@ -1,0 +1,46 @@
+# PR-2 verification record
+
+Executed locally on 2026-12-04 in the `phase1/walking-skeleton` worktree with `go version go1.27.4 darwin/arm64`. Raw logs are in this directory.
+
+| Check | Command | Result | Log |
+|---|---|---|---|
+| Format, vet | `make fmt-check vet` | Pass | [fmt-vet.txt](fmt-vet.txt) |
+| Tests (all packages) | `go test -count=1 -v ./...` | 170 passed (tests and subtests), 0 failed, 1 skipped (`TestGenerateFixtures`, runs only with `-update`) | [test.txt](test.txt) |
+| Race detector | `go test -race -count=1 ./...` | Pass | [race.txt](race.txt) |
+| Coverage, `internal/evidence` | `go test -coverprofile` | 79.9% of statements | [coverage.txt](coverage.txt) |
+| Fuzzing (bounded) | `make fuzz FUZZTIME=10s`: 6 targets, 3 legacy and 3 new (`FuzzDecodeEvidence`, `FuzzDecodeAssessment`, `FuzzIDInjective`) | Pass, no new crashers | [fuzz.txt](fuzz.txt) |
+| Static analysis | `make lint` (gated `new-from-rev`); also run **without** the gate on `./internal/...` | 0 issues in both | [lint.txt](lint.txt) |
+| Vulnerabilities | `make vuln` (govulncheck v1.10.0) | No vulnerabilities found | [govulncheck.txt](govulncheck.txt) |
+| Cross-platform builds | `make build-all` | Pass (6 targets) | [build-all.txt](build-all.txt) |
+| Reproducible build | `make repro-check` | Bit-identical | [repro-check.txt](repro-check.txt) |
+| Binary dependencies | `go version -m dist/test-tls-protocols-linux-amd64` | Only the main module: no third-party code linked | (command output recorded in STATUS) |
+| Containers | `make docker` (Dockerfile-go now copies `go.sum` and `internal/`) | Pass; same local-only arm/v7 PowerShell base warning as PR-1 | [docker.txt](docker.txt) |
+
+## Evidence-model proof points (all in `go test ./internal/evidence`)
+
+| Requirement | Test |
+|---|---|
+| Fixtures valid, canonical, byte-stable round trip | `TestFixturesRoundTrip` |
+| Every observation state and policy outcome exercised | `TestFixtureCoverage` |
+| Determinism under reordering and time zones; order-significant lists untouched | `TestDeterminism` |
+| Idempotent add, conflict on differing duplicates, input normalization | `TestBuilderDedupAndConflict`, `TestNormalizeTargetName` |
+| One mutation per invariant → expected error code (33 cases) | `TestValidateRejectsInvariantViolations` |
+| Missing evidence never becomes a pass (every non-positive state, empty refs, mixed refs, no-evidence mode) | `TestNoPassWithoutEvidence` |
+| Assessment invariants (digest, IDs, reasons, findings, dates) | `TestValidateAssessmentRejects` |
+| Unknown major rejected; newer minor with unknown fields and enums tolerated as warnings; trailing data; size limit | `TestCompatibility` |
+| Canonical algorithm vocabulary, hybrid identity, unknown-group handling | `TestAlgorithmVocabulary` |
+| ID golden values, length delimiting, domain separation, per-run vs stable IDs | `TestIDGolden`, `TestIDLengthDelimitedAndDomainSeparated`, `FuzzIDInjective` |
+| JSON Schema validates fixtures; rejects 7 structural negatives; tolerates unknown fields | `TestFixturesMatchJSONSchema` |
+| Schema ↔ Go types sync (properties, required, enums, date-time, `$ref`s); drift injection detected | `TestSchemaInSyncWithTypes` (manually checked by injecting 3 drifts) |
+| CycloneDX 1.7: pinned schemas hash-verified, schema-valid, semantic checks, registry identifiers, hybrid, determinism, golden, 6 negative controls | `TestCycloneDX17Proof` |
+
+## Defects found and fixed during PR-2 (in new code, before commit)
+
+- `canonicalAddr` accepted IPv4-mapped IPv6 (`::ffff:192.0.2.20` round-trips unchanged through `netip`), so the validator disagreed with the builder, which unmaps. The mutation test caught it, and it was fixed by rejecting `Is4In6`.
+
+## Not executed (not represented as passing)
+
+- GitHub Actions: the branch has not been pushed. CI now also runs the new package's tests and fuzz targets, but that has not been observed.
+- Linux and Windows test execution (cross-compiled only).
+- `cyclonedx-cli` differential validation and CBOMkit import (optional per cyclonedx.md; tools not installed, and not attempted).
+- External interoperability tests (manual workflow only).
