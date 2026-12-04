@@ -15,5 +15,5 @@ All items need actual evidence in PR or CI. Phase 0 documents are not release ev
 - [ ] Cross-platform builds (Linux, macOS, Windows × amd64, arm64), distinguishing build-only from runtime-tested. Container is non-root, minimal and pinned by digest.
 - [ ] Signed and checksummed artifacts; an SBOM for the scanner (distinct from target CBOMs); build provenance and verification instructions.
 - [ ] Docs cover: install, examples, schemas, policy sources, limitations, migration from legacy semantics, FIPS mode (without claims), authorized use, vulnerability disclosure, and the reproducible lab.
-- [ ] **GitHub private vulnerability reporting enabled** (maintainer action) before SECURITY.md points to it.
+- [x] **GitHub private vulnerability reporting enabled** (maintainer action, done 2026-12-04) before SECURITY.md points to it.
 - [ ] Independent reviewer sign-off (correctness, security, UX, maintainability). Open low-risk issues recorded.

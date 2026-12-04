@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | Phase | 1 — walking skeleton (authorized 2026-12-04 for doc reconciliation, PR-1, PR-2) |
-| Development branch | `phase1/walking-skeleton` (local only; **not pushed**) |
+| Development branch | `phase1/walking-skeleton` (pushed to `origin` 2026-12-04 with maintainer authorization; no PR, not merged) |
 | Verified base | `6d94d9a55b78c138e43cba2c53bb7c9e17365322` (`feat/go-scanner-fips-ci`) |
 | Default branch | `master` @ `acf58e8` — untouched |
 | Working name | `test-tls-protocols` (provisional; product naming deferred) |
 
 ## Standing constraints (from maintainer)
 
-- Do not merge into the default branch, create releases or tags, push to the remote, or publish assessment materials without explicit maintainer authorization.
+- Do not merge into the default branch, create releases or tags, push to the remote, or publish assessment materials without explicit maintainer authorization. (2026-12-04: the maintainer authorized pushing `phase1/walking-skeleton`, including the Phase 0 assessment materials in `docs/phase0/`. This does not cover merging, PRs, tags or releases.)
 - Do not scan third-party infrastructure. Required tests and CI use loopback fixtures only. Authorized external interoperability tests stay optional and separate.
 - Keep each PR independently reviewable, with no unrelated refactoring. Do not report a check as passing unless it was executed.
 - No FIPS-compliance claims. Keep scanner operating mode, module validation, observed remote algorithms and remote compliance separate.
@@ -29,7 +29,7 @@
 | D5 | Embed a versioned Chrome Root Store **reference dataset** (not a verifier) with provenance and a reproducible update path | [ADR-005](adr/0005-trust-profiles-and-chrome-reference-dataset.md) |
 
 Open maintainer actions:
-- **Enable GitHub private vulnerability reporting.** It is currently disabled, but SECURITY.md points to it.
+- ~~Enable GitHub private vulnerability reporting.~~ Done 2026-12-04 (default settings; API reports `{"enabled":true}`). Resolves D-21.
 - Decide product naming (deferred).
 - Decide the v0.1 target date (recommendation: release candidate before mid-February 2027).
 - Decide PowerShell module policy (recommendation: maintenance freeze).
