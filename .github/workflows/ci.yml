@@ -45,7 +45,20 @@ jobs:
         run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
       - run: go vet ./...
       - run: go build ./...
-      - run: go test -count=1 -coverprofile=coverage.out ./...
+      - name: Test
+        # -v so every skip and its reason appear in the log; pipefail (bash) keeps failures fatal.
+        run: go test -count=1 -v -coverprofile=coverage.out ./... 2>&1 | tee test.log
+      - name: Report skipped tests
+        if: always()
+        run: |
+          n=$(grep -c -- '--- SKIP' test.log || true)
+          {
+            echo "### Skipped tests on ${{ runner.os }}: ${n}"
+            echo '```'
+            awk '/--- SKIP/ {p=1; print; next} p && /^[[:space:]]/ && !/--- / {print; next} {p=0}' test.log
+            [ "$n" -gt 0 ] || echo "(none)"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Race detector
         if: runner.os != 'Windows'
         run: go test -race -count=1 ./...
