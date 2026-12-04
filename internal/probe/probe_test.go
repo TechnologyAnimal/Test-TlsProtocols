@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net"
 	"net/netip"
+	"os"
 	"runtime"
 	"slices"
 	"strings"
@@ -194,14 +195,28 @@ func TestUnreachableAndInconclusive(t *testing.T) {
 		wantState(t, one(t, e, ProfileTLS13), evidence.StateInconclusive, "timeout")
 	})
 	t.Run("closed without alert", func(t *testing.T) {
-		srv := listen(t, func(c net.Conn) {})
+		// Read the ClientHello first: closing with unread data sends a reset,
+		// which Windows reports as an abort (covered by "reset" below).
+		srv := listen(t, func(c net.Conn) { readHello(c); halfClose(c) })
 		e := probe(t, context.Background(), ip(srv.port), Options{Profiles: tls13})
 		wantState(t, one(t, e, ProfileTLS13), evidence.StateInconclusive, "eof", "connection_reset")
 	})
 	t.Run("not TLS", func(t *testing.T) {
-		srv := listen(t, func(c net.Conn) { _, _ = c.Write([]byte("HTTP/1.1 400 Bad Request\r\n\r\n")) })
+		srv := listen(t, func(c net.Conn) {
+			readHello(c)
+			_, _ = c.Write([]byte("HTTP/1.1 400 Bad Request\r\n\r\n"))
+			halfClose(c)
+		})
 		e := probe(t, context.Background(), ip(srv.port), Options{Profiles: tls13})
 		wantState(t, one(t, e, ProfileTLS13), evidence.StateInconclusive, "tls_record_error")
+	})
+	t.Run("reset", func(t *testing.T) {
+		srv := listen(t, func(c net.Conn) {
+			readHello(c)
+			_ = c.(*net.TCPConn).SetLinger(0) // close sends RST
+		})
+		e := probe(t, context.Background(), ip(srv.port), Options{Profiles: tls13})
+		wantState(t, one(t, e, ProfileTLS13), evidence.StateInconclusive, "connection_reset", "eof")
 	})
 }
 
@@ -369,6 +384,7 @@ func TestClassifyHandshakeTable(t *testing.T) {
 		{"eof", errors.New("x: " + "EOF"), true, evidence.StateInconclusive, "handshake_error"},
 		{"wrapped eof", &net.OpError{Op: "read", Err: errEOF()}, true, evidence.StateInconclusive, "eof"},
 		{"verification", &tls.CertificateVerificationError{Err: errors.New("x")}, true, evidence.StateInconclusive, "capture_trust_error"},
+		{"aborted", &net.OpError{Op: "read", Err: os.NewSyscallError("read", resetErrnos[1])}, true, evidence.StateInconclusive, "connection_reset"},
 		{"other", errors.New("something new"), true, evidence.StateInconclusive, "handshake_error"},
 	} {
 		o := classifyHandshake(live, tc.err, tc.pinned)

@@ -36,6 +36,7 @@ Executed locally on 2026-12-04 in the `phase1/walking-skeleton` worktree with `g
 
 - `resolve` set its completion time in a deferred function without a named result, so DNS observations had no `completed_at`. Caught by evidence validation in the first test run.
 - `ParseTarget` accepted brackets around IPv4 literals and DNS names (`[192.0.2.1]:443`). Caught by the negative table.
+- **Found by CI on `windows-latest`** (run 47450339019, `ccd0314`): when a peer closes with unread data, the reset makes Winsock discard the pending bytes and report `WSAECONNABORTED` (10053). The classifier did not know that code, so it fell through to `handshake_error`. Aborts (10053; `ECONNABORTED` elsewhere) now map to `connection_reset`. The two test servers involved now read the ClientHello and half-close, so they test a clean EOF and real non-TLS bytes; a new `reset` case covers the abort path, and the classification table includes it.
 
 ## Not executed (not represented as passing)
 

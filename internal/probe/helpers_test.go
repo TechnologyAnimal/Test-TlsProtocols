@@ -260,3 +260,17 @@ func dump(e *evidence.Evidence) string {
 	b, _ := json.MarshalIndent(e.Observations, "", " ")
 	return string(b)
 }
+
+// readHello consumes the client's first flight.
+func readHello(c net.Conn) {
+	_ = c.SetReadDeadline(time.Now().Add(5 * time.Second))
+	_, _ = c.Read(make([]byte, 64<<10))
+	_ = c.SetReadDeadline(time.Time{})
+}
+
+// halfClose sends FIN, then drains until the client closes, so the client
+// sees a clean end of stream rather than a reset.
+func halfClose(c net.Conn) {
+	_ = c.(*net.TCPConn).CloseWrite()
+	_, _ = io.Copy(io.Discard, c)
+}

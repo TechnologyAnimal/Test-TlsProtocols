@@ -97,7 +97,7 @@ func classifyHandshake(ctx context.Context, err error, pinned bool) outcome {
 	case errors.Is(err, io.EOF), errors.Is(err, io.ErrUnexpectedEOF):
 		return outcome{evidence.StateInconclusive, "eof", "the peer closed the connection without an alert"}
 	case isErrno(err, resetErrnos):
-		return outcome{evidence.StateInconclusive, "connection_reset", "the peer reset the connection"}
+		return outcome{evidence.StateInconclusive, "connection_reset", "the peer reset or aborted the connection"}
 	case isTimeout(err):
 		return outcome{evidence.StateInconclusive, "timeout", detail(err)}
 	}
