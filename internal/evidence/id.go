@@ -21,6 +21,8 @@ import (
 // differ. The domain separates entity kinds that share component values.
 // Content-addressed assets use the full 256-bit digest instead.
 
+// idTag is frozen (ADR-012, 2026-12-04): an opaque constant that does not follow
+// the product name. Changing it changes every ID and requires a new major version.
 const idTag = "ttp-evidence-id/v1"
 
 // ID prefixes.

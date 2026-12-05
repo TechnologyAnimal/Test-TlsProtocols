@@ -12,7 +12,8 @@
 
 ## Standing constraints (from maintainer)
 
-- Do not merge into the default branch, create releases or tags, push to the remote, or publish assessment materials without explicit maintainer authorization. (2026-12-04: the maintainer authorized pushing `phase1/walking-skeleton`, including the Phase 0 assessment materials in `docs/phase0/`. This does not cover merging, PRs, tags or releases.)
+- **Never merge into `master`.** Tags and releases also need explicit maintainer authorization.
+- **Delegation (2026-12-04):** the maintainer put Claude in charge of the development branch and of engineering decisions ("take charge of a branch, and decision making, but don't merge into main"). Claude pushes, opens draft PRs and starts backlog items without asking. It records each decision in the decision log below. Decisions that need a trademark or licence review (product name, licence) stay with the maintainer.
 - Do not scan third-party infrastructure. Required tests and CI use loopback fixtures only. Authorized external interoperability tests stay optional and separate.
 - Keep each PR independently reviewable, with no unrelated refactoring. Do not report a check as passing unless it was executed.
 - No FIPS-compliance claims. Keep scanner operating mode, module validation, observed remote algorithms and remote compliance separate.
@@ -34,6 +35,18 @@ Open maintainer actions:
 - Decide the v0.1 target date (recommendation: release candidate before mid-February 2027).
 - Decide PowerShell module policy (recommendation: maintenance freeze).
 
+## Decision log (delegated; newest last)
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-04 | Open stacked **draft** PRs for review: PR-1 (base `feat/go-scanner-fips-ci`), PR-2 (base PR-1), PR-3 plus follow-ups (base PR-2). History is not rewritten, so the CI fixes for PR-1 appear in the PR-3 stack and are called out there. | Reviewable units without force-pushing. `master` lacks the Go engine commit `6d94d9a`, so PRs against it would show unrelated code. |
+| 2026-12-04 | The evidence ID domain tag `ttp-evidence-id/v1` is **frozen** as an opaque internal constant, whatever the product is called. Only the user-visible CBOM property prefix `ttp:` follows the eventual name. | Removes the product name from the critical path. IDs never display the tag, and changing it later would change every ID. |
+| 2026-12-04 | Product naming stays with the maintainer (trademark review, PRODUCT.md). Claude's candidate check is recorded in the conversation summary below. | Legal review cannot be delegated to code work. |
+| 2026-12-04 | Research KeyCensus and CipherFlag for COMPETITIVE.md. No MVP scope change. | Keep the competitive picture current without chasing features. |
+| 2026-12-04 | Start PR-4 (`internal/chain`). | Next item in the backlog; PR-3 complete with CI green. |
+
+Naming check (2026-12-04): GitHub has `0x00nier/CipherSurvey` (dormant 2021 notebook), `ananyapillai01/CipherGauge` (password-security analyzer, created 2026-11-30: avoid), `NetSecEngineer/cipherstrata-comments` (2026-04); nothing found for CipherCarto. No trademark or domain check was done.
+
 ## Work log
 
 | Date | Milestone | Result |
@@ -44,9 +57,10 @@ Open maintainer actions:
 | 2026-12-04 | PR-1 (CI, tooling, characterization tests) | Done locally, not pushed. All local checks pass; see [verification/pr1/](verification/pr1/README.md). Fuzzing found D-23. Legacy lint debt (15) gated by `new-from-rev`; the base had 11 reachable stdlib vulns on go1.26.1, 0 on go1.27.4. |
 | 2026-12-04 | PR-2 (native evidence model) | Done locally, not pushed. `internal/evidence`, `schema/v1`, fixtures, CycloneDX 1.7 proof. All local checks pass; see [verification/pr2/](verification/pr2/README.md). Test-only deps pinned: cyclonedx-go v0.12.0, jsonschema/v6 v6.0.2. |
 | 2026-12-04 | Push and CI | Branch pushed with authorization. CI green after Windows fixes; see [verification/ci/](verification/ci/README.md). |
-| 2026-12-04 | Maintainer decisions | Add TLS13-SUPPORT-001 and IR8547-ALG-001 to PR-5 ([policy.md](specifications/policy.md)). PR-3 authorized. Product name still undecided. Draft PRs, merge and release not authorized. |
+| 2026-12-04 | Maintainer decisions | Add TLS13-SUPPORT-001 and IR8547-ALG-001 to PR-5 ([policy.md](specifications/policy.md)). PR-3 authorized. Product name still undecided. |
+| 2026-12-04 | Delegation | Claude in charge of the branch and engineering decisions; no merge into `master`. See the decision log. |
 | 2026-12-04 | PR-3 (`internal/probe`) | Done. Loopback-only tests; all local checks pass; see [verification/pr3/](verification/pr3/README.md). The new engine addresses D-02, D-03, D-05, D-14 and D-23; the legacy engine still has them until PR-9. Not wired into the CLI yet (PR-6). |
-| next | PR-4 (`internal/chain`) | **Not authorized.** |
+| now | PR-4 (`internal/chain`) | In progress (delegated decision). |
 
 ## Verified facts to reuse (with dates)
 
