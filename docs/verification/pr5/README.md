@@ -37,7 +37,7 @@ Executed locally on 2026-12-04 in the `phase1/walking-skeleton` worktree with `g
 
 ## Not executed or limited
 
-- CI for this commit: see [../ci/](../ci/README.md) after the push.
+- Nothing for CI: run 47488712252 passed all 8 jobs; see [../ci/](../ci/README.md).
 - `FuzzEvaluate` mutates JSON, so few inputs survive decoding and validation (5 corpus entries after 60 s). It shows only that valid documents never make `Evaluate` panic or emit an invalid assessment. It is not deep coverage of the rules; the table tests above provide that.
 - No golden assessment file is committed, because the fixtures use freshly generated keys. Determinism is tested by evaluating twice.
 - Exit-code gating (`--fail-on`, the advisory flag) is PR-6. The policy only records the metadata.

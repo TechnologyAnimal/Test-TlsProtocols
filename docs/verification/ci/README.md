@@ -10,6 +10,7 @@ The branch was pushed on 2026-12-04 with maintainer authorization. Only `ci.yml`
 | [47450773269](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47450773269) | `b5da2a3` | **All 8 jobs passed**, with the per-OS skip report. |
 | [47453053867](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47453053867) | `ea93a5a` (PR-4a) | **All 8 jobs passed.** |
 | [47454402537](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47454402537) | `330de7b` (PR-4b) | **All 8 jobs passed.** On Windows, the dataset digest test passed, which shows `.gitattributes` keeps the data byte-exact under autocrlf. |
+| [47488712252](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47488712252) | `d05971f` (PR-5) | **All 8 jobs passed.** |
 
 ## The Windows failure and its fixes
 

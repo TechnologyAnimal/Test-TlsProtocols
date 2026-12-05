@@ -110,7 +110,7 @@ D-01..D-22 in [phase0/ASSESSMENT.md §5](phase0/ASSESSMENT.md#5-confirmed-defect
 Recorded per milestone below. Never represent these as passing.
 
 - PR-3: container build not rerun locally (CI builds both images). See [verification/pr3/](verification/pr3/README.md).
-- CI: green on 2026-12-04 through PR-4b (run 47454402537, `330de7b`, ubuntu/macos/windows), with skipped tests listed per OS; see [verification/ci/](verification/ci/README.md). Not run: `external-interop.yml` (manual) and `release.yml` (tags only).
+- CI: green on 2026-12-04 through PR-5 (run 47488712252, `d05971f`, ubuntu/macos/windows), with skipped tests listed per OS; see [verification/ci/](verification/ci/README.md). Not run: `external-interop.yml` (manual) and `release.yml` (tags only).
 - PR-2: `cyclonedx-cli` differential validation and CBOMkit import were not run. Details: [verification/pr2/](verification/pr2/README.md).
 - PR-1: Windows characterization tests skip by design. External interop (Go integration, Pester) and the release workflow were not run. Details: [verification/pr1/](verification/pr1/README.md).
 - Phase 0: govulncheck was blocked by the session permission policy; the local staticcheck is too old for Go 1.27; Docker builds were impossible because the daemon was down; integration, Pester and Docker smoke tests were skipped because they contact external hosts.
