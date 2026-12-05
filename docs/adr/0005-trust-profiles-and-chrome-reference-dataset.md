@@ -18,3 +18,11 @@ Ambient OS roots only (inaccurate for Chrome); a live fetch at runtime (non-repr
 
 ## Validation
 Fixtures: a P-256 intermediate under a P-384 root; a P-256 root not sent on the wire; cross-signed affected and unaffected paths; a missing intermediate gives indeterminate; a user-provided store.
+
+## Implementation notes (PR-4a)
+- `internal/chain`: `UserProvided(name, pem)`, `ParsePEM`, `AnchorDigest`, `AddTrustPaths(evidence, profiles)`. Profiles are added to a copy of the evidence (`evidence.BuilderFrom`); the input is not modified.
+- The anchor digest is SHA-256 over the sorted, newline-joined certificate IDs. It does not depend on file order, PEM formatting or duplicates.
+- One trust path per distinct chain that `x509.Verify` returns, sorted for determinism. Server-auth EKU is required. The validation time is the observation's completion time. Checks: `signature`, `validity`, `constraints` (X.509 only; root-program constraints not evaluated) and `hostname` against the requested SNI (`not_checked` without one; a mismatch makes the path `invalid`).
+- Without a chain: unknown authority → `indeterminate` with check `anchor` failed (intermediates are never fetched); expired → `invalid` (`validity`); other certificate errors → `invalid` (`constraints` or `signature`); anything else → `indeterminate`. These paths record only the leaf and carry `path_not_constructed`.
+- Every path carries `not_a_browser_verifier` and `revocation_not_checked`. `issued_by` relationships are added only for adjacent certificates whose signature crypto/x509 verified.
+- There is no `system` profile in v0.1 (see the STATUS decision log). The Chrome Root Store dataset is PR-4b.

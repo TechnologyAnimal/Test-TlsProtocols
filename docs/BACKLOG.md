@@ -17,4 +17,6 @@ IDs are local planning labels, not GitHub issues. S < 300 LOC, M 300–800, L > 
 | PR-9 | Planned | Legacy adapter on the new engine; remove the old engine; migration notes | PR-3, PR-6 | M | PR-1 goldens change only for documented D-xx |
 | PR-10 | Planned | Release hardening: version info, SBOM, signing, provenance, distroless non-root image | PR-6..9 | M | Local dry-run artifacts verified |
 
-Phase 2+ is listed in [ROADMAP.md](ROADMAP.md).
+Phase 2+ is listed in [ROADMAP.md](ROADMAP.md). Candidates recorded since:
+- Per-version cipher-suite enumeration profiles. Suites Go cannot offer are `unsupported_by_scanner`.
+- An SP 800-52r2 (and later r3) cipher-suite policy pack, sourced from NIST. Results are framed as "recommended by", never "compliant".

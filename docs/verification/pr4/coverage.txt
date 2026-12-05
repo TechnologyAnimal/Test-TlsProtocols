@@ -1,0 +1,11 @@
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:40:	ParsePEM	91.7%
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:79:	AnchorDigest	100.0%
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:91:	UserProvided	83.3%
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:106:	pool		100.0%
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:122:	AddTrustPaths	82.9%
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:185:	newPath		100.0%
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:191:	paths		95.8%
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:227:	chainKey	100.0%
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:235:	hostnameCheck	100.0%
+github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain/chain.go:247:	failedPath	76.9%
+total:										(statements)	89.4%

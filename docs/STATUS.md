@@ -44,6 +44,9 @@ Open maintainer actions:
 | 2026-12-04 | Product naming stays with the maintainer (trademark review, PRODUCT.md). Claude's candidate check is recorded in the conversation summary below. | Legal review cannot be delegated to code work. |
 | 2026-12-04 | Research KeyCensus and CipherFlag for COMPETITIVE.md. No MVP scope change. | Keep the competitive picture current without chasing features. |
 | 2026-12-04 | Start PR-4 (`internal/chain`). | Next item in the backlog; PR-3 complete with CI green. |
+| 2026-12-04 | Split PR-4: **PR-4a** = path construction and user-provided profiles, with `evidence.BuilderFrom`; **PR-4b** = the embedded Chrome Root Store dataset, update script and NOTICE. | Keeps each change reviewable; the dataset brings third-party data and licensing. |
+| 2026-12-04 | No `system` trust profile in v0.1. | Go cannot enumerate the system pool, so a system profile could have no anchor count, digest or provenance (ADR-005 requires them). |
+| 2026-12-04 | The maintainer's private 2022 repo `TechnologyAnimal/CipherChecker` (PowerShell, no licence): no code imported. Two Phase 2 candidates recorded: per-version cipher-suite enumeration, and an SP 800-52r2 suite policy pack sourced from NIST. | Different language, unlicensed and private. Its "FedRAMP compliant" framing conflicts with the no-compliance-claims rule. Go's client cannot offer most SP 800-52r2 suites (CCM, DHE, static DH, DSS), so enumeration would report many as `unsupported_by_scanner`. |
 
 Naming check (2026-12-04): GitHub has `0x00nier/CipherSurvey` (dormant 2021 notebook), `ananyapillai01/CipherGauge` (password-security analyzer, created 2026-11-30: avoid), `NetSecEngineer/cipherstrata-comments` (2026-04); nothing found for CipherCarto. No trademark or domain check was done.
 
@@ -60,7 +63,8 @@ Naming check (2026-12-04): GitHub has `0x00nier/CipherSurvey` (dormant 2021 note
 | 2026-12-04 | Maintainer decisions | Add TLS13-SUPPORT-001 and IR8547-ALG-001 to PR-5 ([policy.md](specifications/policy.md)). PR-3 authorized. Product name still undecided. |
 | 2026-12-04 | Delegation | Claude in charge of the branch and engineering decisions; no merge into `master`. See the decision log. |
 | 2026-12-04 | PR-3 (`internal/probe`) | Done. Loopback-only tests; all local checks pass; see [verification/pr3/](verification/pr3/README.md). The new engine addresses D-02, D-03, D-05, D-14 and D-23; the legacy engine still has them until PR-9. Not wired into the CLI yet (PR-6). |
-| now | PR-4 (`internal/chain`) | In progress (delegated decision). |
+| 2026-12-04 | PR-4a (`internal/chain`) | Done. Trust paths per observation and profile with crypto/x509; user-provided profiles; missing intermediate → `indeterminate`. See [verification/pr4/](verification/pr4/README.md). |
+| next | PR-4b (Chrome Root Store dataset) | Next. |
 
 ## Verified facts to reuse (with dates)
 

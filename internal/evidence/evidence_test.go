@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"math/rand/v2"
+	"net/netip"
 	"os"
 	"slices"
 	"strings"
@@ -459,5 +460,37 @@ func TestAlgorithmVocabulary(t *testing.T) {
 	_, issues, err := b.Build()
 	if err != nil || len(issues) != 0 {
 		t.Fatalf("vocabulary does not validate: %v %v", err, issues)
+	}
+}
+
+func TestBuilderFromCopiesAndExtends(t *testing.T) {
+	e, err := ev.DecodeEvidence(bytes.NewReader(readFixture(t, fixtureEvidence)), 0)
+	mustT(t, err)
+	before, err := ev.Marshal(e)
+	mustT(t, err)
+	b, err := ev.BuilderFrom(e)
+	mustT(t, err)
+	// Re-adding an existing entity is a no-op; a conflicting one is rejected.
+	if _, err := b.AddEndpoint(netip.MustParseAddr("192.0.2.10"), 443); err != nil {
+		t.Fatalf("re-adding an existing endpoint: %v", err)
+	}
+	if _, err := b.AddTarget("api.example.test", map[string]string{"owner": "someone-else"}); !errors.Is(err, ev.ErrConflict) {
+		t.Fatalf("conflicting target: %v", err)
+	}
+	b.Relate(e.Relationships[0].Type, e.Relationships[0].From, e.Relationships[0].To) // existing edge: no duplicate
+	if _, err := b.AddEndpoint(netip.MustParseAddr("192.0.2.99"), 443); err != nil {
+		t.Fatal(err)
+	}
+	out, issues, err := b.Build()
+	if err != nil || len(issues) != 0 {
+		t.Fatalf("build: %v %v", err, issues)
+	}
+	if len(out.Endpoints) != len(e.Endpoints)+1 || len(out.Relationships) != len(e.Relationships) {
+		t.Errorf("endpoints %d→%d, relationships %d→%d", len(e.Endpoints), len(out.Endpoints), len(e.Relationships), len(out.Relationships))
+	}
+	after, err := ev.Marshal(e)
+	mustT(t, err)
+	if !bytes.Equal(before, after) {
+		t.Error("BuilderFrom mutated its input")
 	}
 }
