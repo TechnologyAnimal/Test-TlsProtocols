@@ -17,3 +17,8 @@ A hand-rolled exporter duplicates a maintained SDK. CBOM-only output loses probe
 
 ## Revisit trigger
 CycloneDX 2.0 ratification; resolution of the fingerprint semantics.
+
+## Implementation notes (PR-2, 2026-12-04)
+- `cyclonedx-go` v0.12.0 and `santhosh-tekuri/jsonschema/v6` v6.0.2 are pinned in `go.mod`. Both are currently imported only by tests, so the shipped binary still links only the standard library (verified with `go version -m`).
+- bom-refs are `bom:` + the native ID, and the native ID is repeated in the `ttp:evidence:id` property. Neither is ever a bare fingerprint.
+- The proof, its conventions, controls and known limitations are recorded in [cyclonedx.md](../specifications/cyclonedx.md#pr-2-proof-implemented-test-only).

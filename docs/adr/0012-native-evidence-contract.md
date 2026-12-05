@@ -9,3 +9,12 @@ Status: **Accepted** (Phase 0 review, 2026-12-04) · Owner: maintainer (Technolo
 - Deterministic identities from domain-separated, length-delimited tuples (SHA-256). Certificates and keys are content-addressed by full-DER and SPKI SHA-256.
 - Canonical serialization: collections sorted by ID, UTC timestamps, no HTML escaping. The document digest is SHA-256 of the canonical bytes.
 - Invariants are documented and enforced by `Validate` and by tests. In particular, missing evidence can never produce `pass`.
+
+## Implementation notes (PR-2, 2026-12-04)
+These are concrete choices within the decision above. The specification is [evidence-model.md](../specifications/evidence-model.md).
+- Derived IDs use 128-bit truncated SHA-256 (`prefix` + 32 hex). Certificates and keys keep the full 256 bits. The derivation is pinned by golden tests, and changing it requires a major version.
+- The canonical form is indented (two spaces) with a trailing newline, so fixtures diff cleanly. The digest covers those exact bytes.
+- Unknown enum values are errors within the supported minor version and warnings in a newer minor version.
+- The algorithm vocabulary is a closed table. Unknown algorithms get explicit OID or IANA-code IDs rather than guesses.
+- `pass` and `fail` require observation references, and those observations must all be `observed` or `rejected`.
+- The JSON Schemas live at `schema/v1/{evidence,assessment}.schema.json` and do not set `additionalProperties: false`, so unknown fields are tolerated.

@@ -42,7 +42,8 @@ Open maintainer actions:
 | 2026-12-04 | Independent review approval | D1–D5 approved; refinements recorded in [phase0/INDEPENDENT-REVIEW.md](phase0/INDEPENDENT-REVIEW.md). |
 | 2026-12-04 | Docs reconciliation | Done (commit `docs:` on `phase1/walking-skeleton`). Package docs moved under `docs/`; ADRs split into 001–012; FIPS.md, README and SECURITY.md factual corrections. `CONTRIBUTING.md` references `make check`, which arrives in PR-1. |
 | 2026-12-04 | PR-1 (CI, tooling, characterization tests) | Done locally, not pushed. All local checks pass; see [verification/pr1/](verification/pr1/README.md). Fuzzing found D-23. Legacy lint debt (15) gated by `new-from-rev`; the base had 11 reachable stdlib vulns on go1.26.1, 0 on go1.27.4. |
-| — | PR-2 (native evidence model) | Pending |
+| 2026-12-04 | PR-2 (native evidence model) | Done locally, not pushed. `internal/evidence`, `schema/v1`, fixtures, CycloneDX 1.7 proof. All local checks pass; see [verification/pr2/](verification/pr2/README.md). Test-only deps pinned: cyclonedx-go v0.12.0, jsonschema/v6 v6.0.2. |
+| next | PR-3 (`internal/probe`) | **Not authorized.** Awaiting maintainer review of PR-1 and PR-2. |
 
 ## Verified facts to reuse (with dates)
 
@@ -51,15 +52,31 @@ Open maintainer actions:
 - CycloneDX spec tag 1.7.2 (`349314a9`, 2026-09-17); `cyclonedx-go` v0.12.0. PKIC CBOM profiles target CycloneDX **2.0-dev** (ratification expected December 2026) and treat 1.6/1.7 as legacy.
 - Chrome Root Store at Chromium `e984fd0e`, textproto v45 (last changed `772326f1`, 2026-11-05): 95 anchors, 3 of them P-256. The March 15, 2027 rule is **not** encoded there.
 
+## Evidence contract quick reference (PR-2)
+
+- Spec: [specifications/evidence-model.md](specifications/evidence-model.md). Schema: `schema/v1/`. Code: `internal/evidence`.
+- States: observed, rejected, inconclusive, unreachable, unsupported_by_scanner, not_attempted. Outcomes: pass, fail, indeterminate, not_applicable, not_evaluated.
+- IDs: `run:`, `tgt:`, `ep:`, `obs:`, `cert:sha256:` (full DER), `key:sha256:` (SPKI), `alg:`, `tp:`, `path:`, `res:`, `fnd:`. Derivation pinned by golden tests.
+- Regenerating fixtures changes certificate bytes (non-reproducible keygen). Regenerate only deliberately, then re-run the CBOM golden update.
+
 ## Open defects (legacy engine, tracked until replaced)
 
 D-01..D-22 in [phase0/ASSESSMENT.md §5](phase0/ASSESSMENT.md#5-confirmed-defects). None is fixed in PR-1 or PR-2 by design. PR-1 pins current behaviour with characterization tests; the engine replacement fixes the defects.
 
 - **D-23** (found 2026-12-04 by `FuzzParseServer` in PR-1): a port embedded in `-server` is not range-checked (for example `127.0.0.1:70000`). It overrides `-port`, and the run reports `false` with exit 0. Pinned by `TestLegacyServerURLPortNotValidated`. Same class as D-14.
 
+## Known risks and open items (from PR-2)
+
+- PKIC CBOM profiles target CycloneDX 2.0-dev (ratification expected December 2026). The 1.7 conventions in cyclonedx.md may need a 2.0 projection; versions are never relabelled.
+- The `ttp:` property namespace is provisional and tied to the working name. It changes if the product is renamed (a naming decision is pending).
+- `Validate` parses certificate DER with `crypto/x509`. Each certificate is bounded at 64 KiB, and the document at the caller's limit (default 64 MiB). PR-6 should set a lower CLI default.
+- `subject` and `issuer` strings come from Go's `pkix.Name.String()` and may change across Go releases. They are display facts, not identity, and are not cross-checked against the DER.
+- The CBOM projection shows an anchor that was not presented as a standalone certificate component (see cyclonedx.md). PR-7 decides how to mark it.
+
 ## Checks that could not be executed
 
 Recorded per milestone below. Never represent these as passing.
 
+- PR-2: GitHub Actions have not run. `cyclonedx-cli` differential validation and CBOMkit import were not run. Tests were executed on darwin/arm64 only. Details: [verification/pr2/](verification/pr2/README.md).
 - PR-1: GitHub Actions have not run (branch not pushed). Tests were executed on darwin/arm64 only; Linux and Windows binaries were cross-compiled but not run. Windows characterization tests skip by design. External interop (Go integration, Pester) and the release workflow were not run. Details: [verification/pr1/](verification/pr1/README.md).
 - Phase 0: govulncheck was blocked by the session permission policy; the local staticcheck is too old for Go 1.27; Docker builds were impossible because the daemon was down; integration, Pester and Docker smoke tests were skipped because they contact external hosts.

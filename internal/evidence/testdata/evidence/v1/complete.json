@@ -1,0 +1,630 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "evidence",
+  "run": {
+    "id": "run:0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "started_at": "2026-12-04T10:00:00Z",
+    "completed_at": "2026-12-04T10:00:30Z",
+    "scanner": {
+      "name": "test-tls-protocols",
+      "version": "0.0.0-fixture",
+      "go_version": "go1.27.4",
+      "os": "linux",
+      "arch": "amd64",
+      "crypto_mode": {
+        "fips140": "off"
+      }
+    },
+    "config_digest": "sha256:fc97427692c441cb47c16a4c52ed9ea1aa9f4160ee2e852a3a6bf9d922b5099a",
+    "capabilities": [
+      {
+        "id": "tls.group.x25519mlkem768",
+        "status": "available"
+      },
+      {
+        "id": "tls.version.ssl3.0",
+        "status": "unavailable",
+        "detail": "Go crypto/tls has no SSL 3.0 client"
+      },
+      {
+        "id": "tls.version.tls1.0",
+        "status": "available"
+      },
+      {
+        "id": "tls.version.tls1.2",
+        "status": "available"
+      },
+      {
+        "id": "tls.version.tls1.3",
+        "status": "available"
+      }
+    ],
+    "limitations": [
+      {
+        "code": "tls.peer_signature_scheme_unobservable",
+        "detail": "crypto/tls does not expose the signature scheme the server used; it is never inferred"
+      }
+    ],
+    "completeness": "partial",
+    "truncations": [
+      {
+        "code": "budget_exhausted",
+        "detail": "per-endpoint attempt budget reached",
+        "omitted": 1
+      }
+    ]
+  },
+  "targets": [
+    {
+      "id": "tgt:233fd8a4d97aa03465d92e3e49ad15bf",
+      "kind": "dns_name",
+      "name": "legacy.example.test",
+      "inputs": [
+        "legacy.example.test"
+      ]
+    },
+    {
+      "id": "tgt:2b01445bd6b2a0c9ca3d08a69cdcf1ad",
+      "kind": "dns_name",
+      "name": "api.example.test",
+      "inputs": [
+        "API.Example.Test.",
+        "api.example.test"
+      ],
+      "labels": {
+        "owner": "platform"
+      }
+    },
+    {
+      "id": "tgt:fa29226e45a7dc551228134bc7649156",
+      "kind": "ip_address",
+      "name": "192.0.2.20",
+      "inputs": [
+        "192.0.2.20"
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "ep:1f07258a45fccb7fa4091857b98e6d63",
+      "transport": "tcp",
+      "address": "192.0.2.20",
+      "port": 8443
+    },
+    {
+      "id": "ep:81ad8c29b3c75b36f266cac2ef13a4bf",
+      "transport": "tcp",
+      "address": "192.0.2.10",
+      "port": 443
+    },
+    {
+      "id": "ep:ea96d61780013c060cfd7624216db40c",
+      "transport": "tcp",
+      "address": "2001:db8::10",
+      "port": 443
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs:2bacaf3e0dc45e65198ba87760f8f633",
+      "target_id": "tgt:233fd8a4d97aa03465d92e3e49ad15bf",
+      "protocol": "dns",
+      "profile": "resolve",
+      "sequence": 0,
+      "started_at": "2026-12-04T10:00:01Z",
+      "completed_at": "2026-12-04T10:00:02Z",
+      "state": "unreachable",
+      "reason": {
+        "code": "dns_nxdomain",
+        "detail": "no such host"
+      },
+      "dns": {
+        "name": "legacy.example.test"
+      }
+    },
+    {
+      "id": "obs:3e22e53103a6d29b8012ae6df6211fe3",
+      "target_id": "tgt:fa29226e45a7dc551228134bc7649156",
+      "endpoint_id": "ep:1f07258a45fccb7fa4091857b98e6d63",
+      "protocol": "tls",
+      "profile": "tls13-hybrid",
+      "sequence": 0,
+      "started_at": "2026-12-04T10:00:08Z",
+      "completed_at": "2026-12-04T10:00:10Z",
+      "state": "inconclusive",
+      "reason": {
+        "code": "eof",
+        "detail": "connection closed after ClientHello without an alert"
+      },
+      "tls": {
+        "requested": {
+          "versions": [
+            {
+              "code": 772,
+              "name": "TLS 1.3"
+            }
+          ],
+          "groups": [
+            {
+              "code": 4588,
+              "name": "X25519MLKEM768"
+            },
+            {
+              "code": 29,
+              "name": "x25519"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "obs:5852c3319036c0095e4a03b778bdcb22",
+      "target_id": "tgt:fa29226e45a7dc551228134bc7649156",
+      "endpoint_id": "ep:1f07258a45fccb7fa4091857b98e6d63",
+      "protocol": "tls",
+      "profile": "ssl30-only",
+      "sequence": 0,
+      "started_at": "2026-12-04T10:00:10Z",
+      "completed_at": "2026-12-04T10:00:10Z",
+      "state": "unsupported_by_scanner",
+      "reason": {
+        "code": "scanner_unsupported",
+        "detail": "Go crypto/tls has no SSL 3.0 client"
+      },
+      "tls": {
+        "requested": {
+          "versions": [
+            {
+              "code": 768,
+              "name": "SSL 3.0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "obs:6520bbe5520325e7898fb21bd5eb7bd5",
+      "target_id": "tgt:2b01445bd6b2a0c9ca3d08a69cdcf1ad",
+      "endpoint_id": "ep:81ad8c29b3c75b36f266cac2ef13a4bf",
+      "protocol": "tls",
+      "profile": "tls10-only",
+      "sequence": 0,
+      "started_at": "2026-12-04T10:00:04Z",
+      "completed_at": "2026-12-04T10:00:04Z",
+      "state": "rejected",
+      "reason": {
+        "code": "tls_alert",
+        "detail": "protocol_version (70)"
+      },
+      "tls": {
+        "requested": {
+          "server_name": "api.example.test",
+          "versions": [
+            {
+              "code": 769,
+              "name": "TLS 1.0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "obs:6b591116004dbfe083176917db682c2a",
+      "target_id": "tgt:2b01445bd6b2a0c9ca3d08a69cdcf1ad",
+      "endpoint_id": "ep:ea96d61780013c060cfd7624216db40c",
+      "protocol": "tls",
+      "profile": "tls13-hybrid",
+      "sequence": 0,
+      "started_at": "2026-12-04T10:00:02Z",
+      "completed_at": "2026-12-04T10:00:07Z",
+      "state": "unreachable",
+      "reason": {
+        "code": "connect_timeout",
+        "detail": "no TCP connection within 5s"
+      },
+      "tls": {
+        "requested": {
+          "server_name": "api.example.test",
+          "versions": [
+            {
+              "code": 772,
+              "name": "TLS 1.3"
+            }
+          ],
+          "groups": [
+            {
+              "code": 4588,
+              "name": "X25519MLKEM768"
+            },
+            {
+              "code": 29,
+              "name": "x25519"
+            }
+          ],
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "obs:6d6a303f7ca4b5abc0ec300b955dfde0",
+      "target_id": "tgt:fa29226e45a7dc551228134bc7649156",
+      "endpoint_id": "ep:1f07258a45fccb7fa4091857b98e6d63",
+      "protocol": "tls",
+      "profile": "tls12-compat",
+      "sequence": 0,
+      "started_at": "2026-12-04T10:00:10Z",
+      "completed_at": "2026-12-04T10:00:10Z",
+      "state": "not_attempted",
+      "reason": {
+        "code": "budget_exhausted",
+        "detail": "per-endpoint attempt budget reached"
+      },
+      "tls": {
+        "requested": {
+          "versions": [
+            {
+              "code": 771,
+              "name": "TLS 1.2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "obs:80e32adcf1fdd9f1a159b6bc46042b6e",
+      "target_id": "tgt:2b01445bd6b2a0c9ca3d08a69cdcf1ad",
+      "protocol": "dns",
+      "profile": "resolve",
+      "sequence": 0,
+      "started_at": "2026-12-04T10:00:01Z",
+      "completed_at": "2026-12-04T10:00:01Z",
+      "state": "observed",
+      "dns": {
+        "name": "api.example.test",
+        "addresses": [
+          "192.0.2.10",
+          "2001:db8::10"
+        ]
+      }
+    },
+    {
+      "id": "obs:bd488eec04537b58aec47afc3d0eba62",
+      "target_id": "tgt:2b01445bd6b2a0c9ca3d08a69cdcf1ad",
+      "endpoint_id": "ep:81ad8c29b3c75b36f266cac2ef13a4bf",
+      "protocol": "tls",
+      "profile": "tls13-hybrid",
+      "sequence": 0,
+      "started_at": "2026-12-04T10:00:02Z",
+      "completed_at": "2026-12-04T10:00:03Z",
+      "state": "observed",
+      "limitations": [
+        "tls.peer_signature_scheme_unobservable"
+      ],
+      "tls": {
+        "requested": {
+          "server_name": "api.example.test",
+          "versions": [
+            {
+              "code": 772,
+              "name": "TLS 1.3"
+            }
+          ],
+          "groups": [
+            {
+              "code": 4588,
+              "name": "X25519MLKEM768"
+            },
+            {
+              "code": 29,
+              "name": "x25519"
+            }
+          ],
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ]
+        },
+        "effective": {
+          "server_name": "api.example.test",
+          "versions": [
+            {
+              "code": 772,
+              "name": "TLS 1.3"
+            }
+          ],
+          "groups": [
+            {
+              "code": 4588,
+              "name": "X25519MLKEM768"
+            },
+            {
+              "code": 29,
+              "name": "x25519"
+            }
+          ],
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ]
+        },
+        "negotiated": {
+          "version": {
+            "code": 772,
+            "name": "TLS 1.3"
+          },
+          "cipher_suite": {
+            "code": 4865,
+            "name": "TLS_AES_128_GCM_SHA256"
+          },
+          "group": {
+            "code": 4588,
+            "name": "X25519MLKEM768"
+          },
+          "alpn": "h2",
+          "hello_retry_request": false,
+          "ech_accepted": false,
+          "resumed": false,
+          "peer_certificates": [
+            "cert:sha256:e2d6d5c3023ed236d398035eb93e32bb4b6374470005d3f5148f275a8fcee978",
+            "cert:sha256:9917f907d877d1c4c42364017163ccdb147020d05a4c2d8a03ccab4f15b78617"
+          ]
+        }
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert:sha256:891e172f648c6d12d9b1d3152949eed564d7d164ed8316303fc58a1a168a0ca1",
+      "der": "MIIByzCCAVKgAwIBAgIBATAKBggqhkjOPQQDAzAvMRAwDgYDVQQKEwdFeGFtcGxlMRswGQYDVQQDExJGaXh0dXJlIFJvb3QgUC0zODQwHhcNMjYwMTAxMDAwMDAwWhcNMjcwNjAxMDAwMDAwWjAvMRAwDgYDVQQKEwdFeGFtcGxlMRswGQYDVQQDExJGaXh0dXJlIFJvb3QgUC0zODQwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAATaUXwx1xG2jNl0Xh1ot3nY9zYbbVqRs592Ld36OF2LTeDIsXAVtLwXCbJyd44xebOm36/b8u+nUO/MFrHzMn1n9NpQfhyP1oa51uRjuD4HOtivoFTy6N+lUFOq9HbGyqWjQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBTFotqoli2g1NBipdxBuHSVhbCwHjAKBggqhkjOPQQDAwNnADBkAjAleX1qC0oN5AsL8cPabtUy81WLdy6386mplAyPYZ5Rgg793z6SC0cCI6XgBU0+aEICME/8XEYhbyYYRGiE9LRWkqiInHTAZOsEFZiKZXA5JqPVHjRPPUgLgj7UNUzY5Fiu5A==",
+      "key_id": "key:sha256:11df91c0cf635e8bcbac0c123c6841e1164ca831533d2e36b27856600f6c4d6c",
+      "signature_algorithm_id": "alg:sig:ecdsa-sha384",
+      "subject": "CN=Fixture Root P-384,O=Example",
+      "issuer": "CN=Fixture Root P-384,O=Example",
+      "serial_number": "1",
+      "not_before": "2026-01-01T00:00:00Z",
+      "not_after": "2027-06-01T00:00:00Z",
+      "basic_constraints": {
+        "is_ca": true
+      },
+      "key_usage": [
+        "key_cert_sign",
+        "crl_sign"
+      ],
+      "subject_key_id": "c5a2daa8962da0d4d062a5dc41b8749585b0b01e"
+    },
+    {
+      "id": "cert:sha256:9917f907d877d1c4c42364017163ccdb147020d05a4c2d8a03ccab4f15b78617",
+      "der": "MIIB7zCCAXagAwIBAgIBAjAKBggqhkjOPQQDAzAvMRAwDgYDVQQKEwdFeGFtcGxlMRswGQYDVQQDExJGaXh0dXJlIFJvb3QgUC0zODQwHhcNMjYwMTAxMDAwMDAwWhcNMjcwNjAxMDAwMDAwWjA3MRAwDgYDVQQKEwdFeGFtcGxlMSMwIQYDVQQDExpGaXh0dXJlIEludGVybWVkaWF0ZSBQLTI1NjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABO9E23PI1FhySjsO4E1j0ai/Kb3iNdJB2DVu7BQGJHak7dywN6yIIKVswdhxxtRTxFWVI3FBz94gTwl6q4MxfFyjezB5MA4GA1UdDwEB/wQEAwIBBjATBgNVHSUEDDAKBggrBgEFBQcDATASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBQMVGB96KZBXi6dXG+oYf2ffKTQPDAfBgNVHSMEGDAWgBTFotqoli2g1NBipdxBuHSVhbCwHjAKBggqhkjOPQQDAwNnADBkAjArvSzVGWjP2JgAC4hgFiNbAuPF3qsb8Ek88qf1TLYhbV6Qlzyi/d7zt9H9AyL1nrQCMEPg10S96kK3+hRPx6vuxM/O1MLCWZhDxDOE5lhV/XmjRuNqArKwewQtczwFt5We5Q==",
+      "key_id": "key:sha256:350046091bd2d30fe56db1271dac1f9e2c7f300e99e53a8b439a8be57e55314b",
+      "signature_algorithm_id": "alg:sig:ecdsa-sha384",
+      "subject": "CN=Fixture Intermediate P-256,O=Example",
+      "issuer": "CN=Fixture Root P-384,O=Example",
+      "serial_number": "2",
+      "not_before": "2026-01-01T00:00:00Z",
+      "not_after": "2027-06-01T00:00:00Z",
+      "basic_constraints": {
+        "is_ca": true,
+        "max_path_len": 0
+      },
+      "key_usage": [
+        "key_cert_sign",
+        "crl_sign"
+      ],
+      "ext_key_usage": [
+        "server_auth"
+      ],
+      "subject_key_id": "0c54607de8a6415e2e9d5c6fa861fd9f7ca4d03c",
+      "authority_key_id": "c5a2daa8962da0d4d062a5dc41b8749585b0b01e"
+    },
+    {
+      "id": "cert:sha256:e2d6d5c3023ed236d398035eb93e32bb4b6374470005d3f5148f275a8fcee978",
+      "der": "MIIB0jCCAXegAwIBAgIBAzAKBggqhkjOPQQDAjA3MRAwDgYDVQQKEwdFeGFtcGxlMSMwIQYDVQQDExpGaXh0dXJlIEludGVybWVkaWF0ZSBQLTI1NjAeFw0yNjAxMDEwMDAwMDBaFw0yNzA2MDEwMDAwMDBaMBsxGTAXBgNVBAMTEGFwaS5leGFtcGxlLnRlc3QwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAATbQHJHybPpQVnFwZRa1mp+6JJrBLE9t+wc+DU/pmXw//J0Itai8jw9lanM063J2scJ0Db13Si6uEZ5FAcLprOotMXdWfd3KE9pExxuUeA6DvWXI10oiQq2nD8JpJUJjjqjczBxMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFAxUYH3opkFeLp1cb6hh/Z98pNA8MBsGA1UdEQQUMBKCEGFwaS5leGFtcGxlLnRlc3QwCgYIKoZIzj0EAwIDSQAwRgIhALbJX4znTP4IIPAehfOKqh65mqaqEJ5ubFOngrhRUUmFAiEA2pTLOBWD9P+C1aavr9ApT3GaxDUe+VqIhAcofJXAOe4=",
+      "key_id": "key:sha256:3cc03cda6e83bde11f7c51faf4587231ffeefbee0c659465e8808eaaf4b493bd",
+      "signature_algorithm_id": "alg:sig:ecdsa-sha256",
+      "subject": "CN=api.example.test",
+      "issuer": "CN=Fixture Intermediate P-256,O=Example",
+      "serial_number": "3",
+      "not_before": "2026-01-01T00:00:00Z",
+      "not_after": "2027-06-01T00:00:00Z",
+      "dns_names": [
+        "api.example.test"
+      ],
+      "basic_constraints": {
+        "is_ca": false
+      },
+      "key_usage": [
+        "digital_signature"
+      ],
+      "ext_key_usage": [
+        "server_auth"
+      ],
+      "authority_key_id": "0c54607de8a6415e2e9d5c6fa861fd9f7ca4d03c"
+    }
+  ],
+  "keys": [
+    {
+      "id": "key:sha256:11df91c0cf635e8bcbac0c123c6841e1164ca831533d2e36b27856600f6c4d6c",
+      "algorithm_id": "alg:ec:p-384",
+      "size": 384
+    },
+    {
+      "id": "key:sha256:350046091bd2d30fe56db1271dac1f9e2c7f300e99e53a8b439a8be57e55314b",
+      "algorithm_id": "alg:ec:p-256",
+      "size": 256
+    },
+    {
+      "id": "key:sha256:3cc03cda6e83bde11f7c51faf4587231ffeefbee0c659465e8808eaaf4b493bd",
+      "algorithm_id": "alg:ec:p-384",
+      "size": 384
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "alg:ec:p-256",
+      "name": "ECDSA P-256",
+      "family": "ECDSA",
+      "primitive": "signature",
+      "curve": "P-256",
+      "oid": "1.2.840.10045.3.1.7"
+    },
+    {
+      "id": "alg:ec:p-384",
+      "name": "ECDSA P-384",
+      "family": "ECDSA",
+      "primitive": "signature",
+      "curve": "P-384",
+      "oid": "1.3.132.0.34"
+    },
+    {
+      "id": "alg:kem:ml-kem-768",
+      "name": "ML-KEM-768",
+      "family": "ML-KEM",
+      "primitive": "kem",
+      "parameter_set": "768",
+      "oid": "2.16.840.1.101.3.4.4.2"
+    },
+    {
+      "id": "alg:kex:x25519",
+      "name": "x25519",
+      "family": "ECDH",
+      "primitive": "key-agree",
+      "curve": "Curve25519",
+      "iana": [
+        {
+          "registry": "tls-supported-group",
+          "code": 29,
+          "name": "x25519"
+        }
+      ]
+    },
+    {
+      "id": "alg:kex:x25519mlkem768",
+      "name": "X25519MLKEM768",
+      "family": "hybrid",
+      "primitive": "combiner",
+      "iana": [
+        {
+          "registry": "tls-supported-group",
+          "code": 4588,
+          "name": "X25519MLKEM768"
+        }
+      ],
+      "components": [
+        "alg:kem:ml-kem-768",
+        "alg:kex:x25519"
+      ]
+    },
+    {
+      "id": "alg:sig:ecdsa-sha256",
+      "name": "ecdsa-with-SHA256",
+      "family": "ECDSA",
+      "primitive": "signature",
+      "oid": "1.2.840.10045.4.3.2"
+    },
+    {
+      "id": "alg:sig:ecdsa-sha384",
+      "name": "ecdsa-with-SHA384",
+      "family": "ECDSA",
+      "primitive": "signature",
+      "oid": "1.2.840.10045.4.3.3"
+    }
+  ],
+  "trust_profiles": [
+    {
+      "id": "tp:4a0807448a537ef1a750ee24111675e6",
+      "kind": "user_provided",
+      "name": "fixture-roots",
+      "source": {
+        "digest": "sha256:891e172f648c6d12d9b1d3152949eed564d7d164ed8316303fc58a1a168a0ca1"
+      },
+      "anchor_count": 1
+    },
+    {
+      "id": "tp:ea4ae1a85a537a52fe2b2d3bc48e4b44",
+      "kind": "reference_dataset",
+      "name": "synthetic-reference-dataset",
+      "version": "fixture-1",
+      "source": {
+        "url": "https://example.test/roots",
+        "commit": "0000000000000000000000000000000000000000",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "digest": "sha256:0ff7b3e4510e829e86b290a7a216212d89f6efb201f0023669b95de613199c94",
+        "license": "CC0-1.0"
+      },
+      "anchor_count": 0,
+      "constraints": [
+        "upstream constraints are recorded as metadata and not evaluated"
+      ],
+      "limitations": [
+        "not_a_browser_verifier"
+      ]
+    }
+  ],
+  "trust_paths": [
+    {
+      "id": "path:776fc63d347693ec62a4f27c2ace012d",
+      "observation_id": "obs:bd488eec04537b58aec47afc3d0eba62",
+      "trust_profile_id": "tp:4a0807448a537ef1a750ee24111675e6",
+      "certificates": [
+        "cert:sha256:e2d6d5c3023ed236d398035eb93e32bb4b6374470005d3f5148f275a8fcee978",
+        "cert:sha256:9917f907d877d1c4c42364017163ccdb147020d05a4c2d8a03ccab4f15b78617",
+        "cert:sha256:891e172f648c6d12d9b1d3152949eed564d7d164ed8316303fc58a1a168a0ca1"
+      ],
+      "verifier": {
+        "name": "crypto/x509",
+        "version": "go1.27.4"
+      },
+      "validation_time": "2026-12-04T10:00:03Z",
+      "status": "valid",
+      "checks": [
+        {
+          "name": "constraints",
+          "result": "not_checked",
+          "detail": "not evaluated in v1"
+        },
+        {
+          "name": "hostname",
+          "result": "passed"
+        },
+        {
+          "name": "signature",
+          "result": "passed"
+        },
+        {
+          "name": "validity",
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "issued_by",
+      "from": "cert:sha256:9917f907d877d1c4c42364017163ccdb147020d05a4c2d8a03ccab4f15b78617",
+      "to": "cert:sha256:891e172f648c6d12d9b1d3152949eed564d7d164ed8316303fc58a1a168a0ca1"
+    },
+    {
+      "type": "issued_by",
+      "from": "cert:sha256:e2d6d5c3023ed236d398035eb93e32bb4b6374470005d3f5148f275a8fcee978",
+      "to": "cert:sha256:9917f907d877d1c4c42364017163ccdb147020d05a4c2d8a03ccab4f15b78617"
+    },
+    {
+      "type": "resolves_to",
+      "from": "tgt:2b01445bd6b2a0c9ca3d08a69cdcf1ad",
+      "to": "ep:81ad8c29b3c75b36f266cac2ef13a4bf"
+    },
+    {
+      "type": "resolves_to",
+      "from": "tgt:2b01445bd6b2a0c9ca3d08a69cdcf1ad",
+      "to": "ep:ea96d61780013c060cfd7624216db40c"
+    },
+    {
+      "type": "resolves_to",
+      "from": "tgt:fa29226e45a7dc551228134bc7649156",
+      "to": "ep:1f07258a45fccb7fa4091857b98e6d63"
+    }
+  ]
+}
