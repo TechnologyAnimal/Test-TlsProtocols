@@ -1,0 +1,25 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 238516 (79455/sec), new interesting: 140 (total: 142)
+fuzz: elapsed: 6s, execs: 483053 (81560/sec), new interesting: 178 (total: 180)
+fuzz: elapsed: 9s, execs: 696432 (71123/sec), new interesting: 205 (total: 207)
+fuzz: elapsed: 12s, execs: 888672 (64085/sec), new interesting: 214 (total: 216)
+fuzz: elapsed: 15s, execs: 1050499 (53928/sec), new interesting: 228 (total: 230)
+fuzz: elapsed: 18s, execs: 1109638 (19714/sec), new interesting: 229 (total: 231)
+fuzz: elapsed: 21s, execs: 1109638 (0/sec), new interesting: 229 (total: 231)
+fuzz: elapsed: 24s, execs: 1294494 (61615/sec), new interesting: 233 (total: 235)
+fuzz: elapsed: 27s, execs: 1321458 (8991/sec), new interesting: 234 (total: 236)
+fuzz: elapsed: 30s, execs: 1321458 (0/sec), new interesting: 234 (total: 236)
+fuzz: elapsed: 33s, execs: 1321458 (0/sec), new interesting: 234 (total: 236)
+fuzz: elapsed: 36s, execs: 1321458 (0/sec), new interesting: 234 (total: 236)
+fuzz: elapsed: 39s, execs: 3443837 (707624/sec), new interesting: 237 (total: 239)
+fuzz: elapsed: 42s, execs: 3528508 (28226/sec), new interesting: 247 (total: 249)
+fuzz: elapsed: 45s, execs: 3701055 (57516/sec), new interesting: 248 (total: 250)
+fuzz: elapsed: 48s, execs: 3811288 (36734/sec), new interesting: 250 (total: 252)
+fuzz: elapsed: 51s, execs: 3851674 (13462/sec), new interesting: 252 (total: 254)
+fuzz: elapsed: 54s, execs: 3851674 (0/sec), new interesting: 252 (total: 254)
+fuzz: elapsed: 57s, execs: 4410510 (186279/sec), new interesting: 252 (total: 254)
+fuzz: elapsed: 1m0s, execs: 4410510 (0/sec), new interesting: 252 (total: 254)
+fuzz: elapsed: 1m1s, execs: 4410510 (0/sec), new interesting: 252 (total: 254)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain	61.233s

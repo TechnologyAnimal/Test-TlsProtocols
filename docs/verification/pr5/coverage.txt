@@ -1,0 +1,2 @@
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/policy	0.517s	coverage: 94.2% of statements
+total:											(statements)		94.2%

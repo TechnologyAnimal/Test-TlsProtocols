@@ -1,0 +1,3 @@
+go tool -modfile=tools/go.mod golangci-lint config verify
+go tool -modfile=tools/go.mod golangci-lint run ./...
+0 issues.

@@ -1,0 +1,20 @@
+{
+  "source": "chromium/src net/data/ssl/chrome_root_store",
+  "url": "https://chromium.googlesource.com/chromium/src/+/e984fd0e35c150d73c1ae4a2752ca491cf44c00d/net/data/ssl/chrome_root_store/",
+  "commit": "e984fd0e35c150d73c1ae4a2752ca491cf44c00d",
+  "retrieved_at": "2026-12-05",
+  "version_major": 45,
+  "license": "BSD-3-Clause",
+  "upstream_sha256": {
+    "root_store.textproto": "4a9d68df095a0a079bf9636fa9b1a3a736b74bd57f98139d2a56aa484e231934",
+    "root_store.certs": "88fdf305210c64f1946e650175017f6f6bfd2df94c275ecb4568dc37dca8dd81",
+    "additional.certs": "8e054876f8b480600a60165f3b95e9bf850d8fc9b599ea6086b48109290e0384",
+    "LICENSE": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b"
+  },
+  "embedded_sha256": {
+    "root_store.textproto": "4a9d68df095a0a079bf9636fa9b1a3a736b74bd57f98139d2a56aa484e231934",
+    "root_store.pem": "fe7ca7c1590f5d83637c3817768e2e4a39c40e6aa4b361ff8e5da36b720580c4",
+    "additional.pem": "8d1bcbde9d176be48a18ad81e6b22b13766619b582f647cfea636c6341cffee4",
+    "LICENSE": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b"
+  }
+}

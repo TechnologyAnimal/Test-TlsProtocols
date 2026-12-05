@@ -1,0 +1,13 @@
+Third-party material distributed with this project
+==================================================
+
+Chrome Root Store reference dataset
+  Path:    internal/chain/data/chrome-root-store/ (embedded in the Go binary)
+  Source:  Chromium, net/data/ssl/chrome_root_store/ at the commit recorded in
+           internal/chain/data/chrome-root-store/provenance.json
+  Licence: BSD-3-Clause, Copyright The Chromium Authors.
+           Full text: internal/chain/data/chrome-root-store/LICENSE
+
+The dataset is used as reference data only. This project is not affiliated
+with or endorsed by Google or the Chromium project, and it does not implement
+Chrome's certificate verifier.

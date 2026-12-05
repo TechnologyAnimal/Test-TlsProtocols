@@ -1,0 +1,2 @@
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain	0.250s	coverage: 93.2% of statements
+total:										(statements)		93.2%

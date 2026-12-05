@@ -1,0 +1,7 @@
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/policy	2.177s
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	18.988s
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/chain	1.529s
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/evidence	1.732s
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/policy	1.988s
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/probe	3.089s
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner	1.425s

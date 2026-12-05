@@ -13,12 +13,14 @@ Verified from public pages on 2026-12-04 unless marked [U] (unverified) or [I] (
 | testssl.sh 3.2.5 | GPL-2.0 / bash + OpenSSL | Live TLS | No | Yes | X25519MLKEM768 (3.3dev: LibreSSL) | Yes [U, depth] | Ratings |
 | tlsx 1.5.0 | MIT / Go | Live TLS at scale | No | Yes | X25519MLKEM768 in code | [U] | — |
 | pqcutils (pqcscan) 0.8.0 | BSD-2 / Rust [U] | TLS and SSH PQC support | No | Yes | Yes | [U] | — |
+| KeyCensus ([repo](https://github.com/FlavioImbertDomingos/keycensus); solo project, created 2026-09-02, v0.21.0 2026-11-20) | Apache-2.0 / Python | Live TLS (incl. StartTLS), CIDR sweeps, key and cert files, code, PKCS#11 HSM, Vault, cloud KMS, AD CS, Kubernetes, CT; several collectors "mock-tested only" | CycloneDX 1.6/1.7, findings as `vulnerabilities`, schema-validated in CI | Yes | Yes: classical vs hybrid for TLS 1.3 and SSH | Links certificates to issuers; no CA key-algorithm or Chrome P-256 analysis documented | PCI DSS 4.0, SP 800-57/131A, **IR 8547 and EO 14412**; YAML thresholds; **baseline diff** with CI gates |
+| CipherFlag ([repo](https://github.com/net4n6-dev/cipherflag), [site](https://cipherflag.com); created 2026-03-31, v2.3.1 2026-09-29) | Open core: CE Apache-2.0 / Go; EE commercial | Passive (Zeek, PCAP; certificates only up to TLS 1.2), files, SSH keys, trust stores, libraries, configs, code, CT; active scanning EE only | CycloneDX 1.6, signed export and import | No in CE | "Hybrid" algorithm status; TLS group detection not documented | Chain and CA blast-radius graphs; no CA key-algorithm or P-256 analysis | SP 800-131A, CNSA 2.0, FIPS 140-3, NIS2 grading; migration prioritisation EE only [U] |
 | CBOMkit, cbomkit-theia, sonar-cryptography | Apache-2.0 | Source code, containers, filesystems | CycloneDX 1.6 | No | — | Files only | CBOMkit 2.3.0: external compliance service |
 | PKIC tooling registry (41 entries, updated 2026-11-13) | various | — | Many claim CycloneDX 1.6 or 1.7: cdxgen (1.7 default), CBOM-Lens (includes network ports), QVision, open-quantum-secure, cryptarch, AC Scanner, among others | Several claim network scanning [U] | [U] | [U] | Several "PQC readiness" analyzers |
 
 ## Observations
-1. **CBOM output and hybrid-group detection are table stakes**, not differentiators.
-2. In the sources reviewed, **no tool documents chain-level Chrome P-256 CA exposure** or separates presented chains, constructed trust paths and predicted browser behaviour [I; absence of evidence]. This is a timely but perishable advantage.
+1. **CBOM output and hybrid-group detection are table stakes**, not differentiators. As of 2026-12-04, so are IR 8547 timelines and baseline diffs (KeyCensus has both).
+2. In the sources reviewed (re-checked 2026-12-04, including KeyCensus and CipherFlag), **no tool documents chain-level Chrome P-256 CA exposure** or separates presented chains, constructed trust paths and predicted browser behaviour [I; absence of evidence]. This is a timely but perishable advantage.
 3. A Go-native, single-binary, permissively licensed (Apache-2.0) TLS evidence tool with explicit observation states, offline re-evaluation and comparable-coverage diff has **few direct equivalents** among the tools reviewed [I]. The strongest live-TLS peers are AGPL Python (SSLyze, pqc-inventory) or GPL (testssl.sh).
 4. Interoperability work to track:
    - PKIC CBOM profiles (CycloneDX 2.0-dev);

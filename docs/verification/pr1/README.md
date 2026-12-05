@@ -26,7 +26,7 @@ Executed locally on 2026-12-04 in the `phase1/walking-skeleton` worktree with `g
 
 ## Not executed (not represented as passing)
 
-- **GitHub Actions** (`ci.yml`, `release.yml`, `external-interop.yml`): the branch has not been pushed, by instruction, so no workflow has run. Windows and Linux test-matrix results therefore exist only as workflow definitions. Locally, only darwin/arm64 tests were executed. Windows and Linux binaries were cross-compiled but not run.
-- **Windows characterization tests**: `runCLI` skips on Windows because the goldens depend on platform verifier wording. The skip itself is untested until CI runs.
+- **GitHub Actions**: superseded on 2026-12-04. `ci.yml` has since run green on ubuntu, macos and windows after three Windows fixes; see [verification/ci/](../ci/README.md). `release.yml` and `external-interop.yml` have not run.
+- **Windows characterization tests**: `runCLI` skips on Windows because the goldens depend on platform verifier wording. The Windows CI job passes with the skip in place.
 - **External interoperability** (`-tags=integration` Go tests, Pester): manual-dispatch only, and they contact public hosts. Not run.
 - **Release workflow / GoReleaser**: not run. Release hardening is PR-10.

@@ -18,3 +18,7 @@ These are concrete choices within the decision above. The specification is [evid
 - The algorithm vocabulary is a closed table. Unknown algorithms get explicit OID or IANA-code IDs rather than guesses.
 - `pass` and `fail` require observation references, and those observations must all be `observed` or `rejected`.
 - The JSON Schemas live at `schema/v1/{evidence,assessment}.schema.json` and do not set `additionalProperties: false`, so unknown fields are tolerated.
+
+## Decision (2026-12-04): the ID domain tag is frozen
+
+`ttp-evidence-id/v1` is an opaque domain-separation constant. It does not change if the product is renamed. A new tag is introduced only with a new ID derivation (a new major schema version). The user-visible CBOM property prefix (`ttp:`) is separate and follows the product name.

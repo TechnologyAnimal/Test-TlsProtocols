@@ -173,3 +173,46 @@ func (b *Builder) Build() (*Evidence, []Issue, error) {
 	issues := Validate(e)
 	return e, issues, Err(issues)
 }
+
+// BuilderFrom starts a builder holding a deep copy of e, so a later stage (for
+// example trust path construction) can add entities without mutating e.
+func BuilderFrom(e *Evidence) (*Builder, error) {
+	raw, err := json.Marshal(e)
+	if err != nil {
+		return nil, err
+	}
+	var c Evidence
+	if err := json.Unmarshal(raw, &c); err != nil {
+		return nil, err
+	}
+	b := &Builder{e: c, idx: map[string]int{}, rel: map[Relationship]bool{}}
+	index := func(i int, id string) { b.idx[id] = i }
+	for i, v := range c.Targets {
+		index(i, v.ID)
+	}
+	for i, v := range c.Endpoints {
+		index(i, v.ID)
+	}
+	for i, v := range c.Observations {
+		index(i, v.ID)
+	}
+	for i, v := range c.Certificates {
+		index(i, v.ID)
+	}
+	for i, v := range c.Keys {
+		index(i, v.ID)
+	}
+	for i, v := range c.Algorithms {
+		index(i, v.ID)
+	}
+	for i, v := range c.TrustProfiles {
+		index(i, v.ID)
+	}
+	for i, v := range c.TrustPaths {
+		index(i, v.ID)
+	}
+	for _, r := range c.Relationships {
+		b.rel[r] = true
+	}
+	return b, nil
+}

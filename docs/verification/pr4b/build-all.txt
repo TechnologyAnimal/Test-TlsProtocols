@@ -1,0 +1,6 @@
+built linux/amd64
+built linux/arm64
+built darwin/amd64
+built darwin/arm64
+built windows/amd64
+built windows/arm64
