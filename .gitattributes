@@ -3,3 +3,6 @@
 # undergo end-of-line conversion (Windows checkouts default to core.autocrlf=true).
 **/testdata/** -text
 schema/** -text
+# The embedded Chrome Root Store dataset is checked against provenance.json
+# digests byte for byte.
+internal/chain/data/** -text

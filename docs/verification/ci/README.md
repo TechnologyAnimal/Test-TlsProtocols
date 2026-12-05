@@ -8,6 +8,7 @@ The branch was pushed on 2026-12-04 with maintainer authorization. Only `ci.yml`
 | [47445360131](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47445360131) | `c0cc8d1` | **All 8 jobs passed**: tests on ubuntu, macos and windows (`-race` on ubuntu and macos), lint, govulncheck, bounded fuzzing, cross-build and reproducibility, containers. |
 | [47450339019](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47450339019) | `ccd0314` (PR-3) | **Failure, Windows test job only**: two probe tests got `WSAECONNABORTED`, which the classifier did not know. See [../pr3/](../pr3/README.md). |
 | [47450773269](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47450773269) | `b5da2a3` | **All 8 jobs passed**, with the per-OS skip report. |
+| [47453053867](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47453053867) | `ea93a5a` (PR-4a) | **All 8 jobs passed.** |
 
 ## The Windows failure and its fixes
 

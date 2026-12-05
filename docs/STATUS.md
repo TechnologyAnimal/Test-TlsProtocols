@@ -47,6 +47,9 @@ Open maintainer actions:
 | 2026-12-04 | Split PR-4: **PR-4a** = path construction and user-provided profiles, with `evidence.BuilderFrom`; **PR-4b** = the embedded Chrome Root Store dataset, update script and NOTICE. | Keeps each change reviewable; the dataset brings third-party data and licensing. |
 | 2026-12-04 | No `system` trust profile in v0.1. | Go cannot enumerate the system pool, so a system profile could have no anchor count, digest or provenance (ADR-005 requires them). |
 | 2026-12-04 | The maintainer's private 2022 repo `TechnologyAnimal/CipherChecker` (PowerShell, no licence): no code imported. Two Phase 2 candidates recorded: per-version cipher-suite enumeration, and an SP 800-52r2 suite policy pack sourced from NIST. | Different language, unlicensed and private. Its "FedRAMP compliant" framing conflicts with the no-compliance-claims rule. Go's client cannot offer most SP 800-52r2 suites (CCM, DHE, static DH, DSS), so enumeration would report many as `unsupported_by_scanner`. |
+| 2026-12-04 | Chrome TLS anchors = `trust_anchors` plus the `additional_certs` marked `tls_trust_anchor` (110 at v45). The 144 EUTL-only additional certs are excluded. | The dataset itself says those 15 are TLS trust anchors. Leaving them out would mark leaf-plus-root chains through, for example, GTS WE1 as indeterminate when Chrome's data trusts them. It also finds 5 more P-256 anchors relevant to CHROME-P256-CA-001. |
+| 2026-12-04 | Embed only the PEM blocks of the upstream `.certs` files, with upstream and embedded digests in `provenance.json`; keep the textproto verbatim. Read it with a small strict reader, not a protobuf dependency. | Halves the embedded size and stays reviewable against upstream. No new module dependency. Strictness turns upstream schema changes into test failures. |
+| 2026-12-04 | Add a root `NOTICE` for the Chromium BSD-3 dataset. Shipping it with release archives is a backlog item for the release PR. | BSD-3 binary redistribution needs the notice; the licence choice for the project itself stays with the maintainer. |
 
 Naming check (2026-12-04): GitHub has `0x00nier/CipherSurvey` (dormant 2021 notebook), `ananyapillai01/CipherGauge` (password-security analyzer, created 2026-11-30: avoid), `NetSecEngineer/cipherstrata-comments` (2026-04); nothing found for CipherCarto. No trademark or domain check was done.
 
@@ -64,14 +67,15 @@ Naming check (2026-12-04): GitHub has `0x00nier/CipherSurvey` (dormant 2021 note
 | 2026-12-04 | Delegation | Claude in charge of the branch and engineering decisions; no merge into `master`. See the decision log. |
 | 2026-12-04 | PR-3 (`internal/probe`) | Done. Loopback-only tests; all local checks pass; see [verification/pr3/](verification/pr3/README.md). The new engine addresses D-02, D-03, D-05, D-14 and D-23; the legacy engine still has them until PR-9. Not wired into the CLI yet (PR-6). |
 | 2026-12-04 | PR-4a (`internal/chain`) | Done. Trust paths per observation and profile with crypto/x509; user-provided profiles; missing intermediate → `indeterminate`. See [verification/pr4/](verification/pr4/README.md). |
-| next | PR-4b (Chrome Root Store dataset) | Next. |
+| 2026-12-04 | PR-4b (Chrome Root Store dataset) | Done. Embedded v45 at `e984fd0e` with provenance, update script and NOTICE; 110 TLS anchors. See [verification/pr4b/](verification/pr4b/README.md). |
+| next | PR-5 (`internal/policy`, 9 rules) | Next. |
 
 ## Verified facts to reuse (with dates)
 
 - Latest stable Go is **go1.27.4** (2026-11-10), with security fixes to cgo, the go command, compiler, linker and net/http. go1.27.2 and go1.27.3 carried crypto/tls and crypto/x509 security fixes. **go1.27.5 is not released.**
 - The go.dev FIPS page says Go Cryptographic Module v1.26.0 (CMVP #5581) "is available from Go 1.26.12, Go 1.27.5". **No stable release contains it yet.** Module v1.0.0 (CMVP #5247) is selectable with `GOFIPS140=v1.0.0`.
 - CycloneDX spec tag 1.7.2 (`349314a9`, 2026-09-17); `cyclonedx-go` v0.12.0. PKIC CBOM profiles target CycloneDX **2.0-dev** (ratification expected December 2026) and treat 1.6/1.7 as legacy.
-- Chrome Root Store at Chromium `e984fd0e`, textproto v45 (last changed `772326f1`, 2026-11-05): 95 anchors, 3 of them P-256. The March 15, 2027 rule is **not** encoded there.
+- Chrome Root Store at Chromium `e984fd0e`, textproto v45 (last changed `772326f1`, 2026-11-05): 95 `trust_anchors` (3 P-256) plus 15 trusted intermediates marked `tls_trust_anchor` (5 P-256: GTS WE1–WE4, AE1), so **110 TLS anchors, 8 P-256** (corrected 2026-12-04, PR-4b). The March 15, 2027 rule is **not** encoded there.
 
 ## Evidence contract quick reference (PR-2)
 
@@ -101,7 +105,7 @@ D-01..D-22 in [phase0/ASSESSMENT.md §5](phase0/ASSESSMENT.md#5-confirmed-defect
 Recorded per milestone below. Never represent these as passing.
 
 - PR-3: container build not rerun locally (CI builds both images). See [verification/pr3/](verification/pr3/README.md).
-- CI: green on 2026-12-04 through PR-3 (run 47450773269, `b5da2a3`, ubuntu/macos/windows), with skipped tests listed per OS; see [verification/ci/](verification/ci/README.md). Not run: `external-interop.yml` (manual) and `release.yml` (tags only).
+- CI: green on 2026-12-04 through PR-4a (run 47453053867, `ea93a5a`, ubuntu/macos/windows), with skipped tests listed per OS; see [verification/ci/](verification/ci/README.md). Not run: `external-interop.yml` (manual) and `release.yml` (tags only).
 - PR-2: `cyclonedx-cli` differential validation and CBOMkit import were not run. Details: [verification/pr2/](verification/pr2/README.md).
 - PR-1: Windows characterization tests skip by design. External interop (Go integration, Pester) and the release workflow were not run. Details: [verification/pr1/](verification/pr1/README.md).
 - Phase 0: govulncheck was blocked by the session permission policy; the local staticcheck is too old for Go 1.27; Docker builds were impossible because the daemon was down; integration, Pester and Docker smoke tests were skipped because they contact external hosts.
