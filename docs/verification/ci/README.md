@@ -9,6 +9,7 @@ The branch was pushed on 2026-12-04 with maintainer authorization. Only `ci.yml`
 | [47450339019](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47450339019) | `ccd0314` (PR-3) | **Failure, Windows test job only**: two probe tests got `WSAECONNABORTED`, which the classifier did not know. See [../pr3/](../pr3/README.md). |
 | [47450773269](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47450773269) | `b5da2a3` | **All 8 jobs passed**, with the per-OS skip report. |
 | [47453053867](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47453053867) | `ea93a5a` (PR-4a) | **All 8 jobs passed.** |
+| [47454402537](https://github.com/TechnologyAnimal/Test-TlsProtocols/actions/runs/47454402537) | `330de7b` (PR-4b) | **All 8 jobs passed.** On Windows, the dataset digest test passed, which shows `.gitattributes` keeps the data byte-exact under autocrlf. |
 
 ## The Windows failure and its fixes
 

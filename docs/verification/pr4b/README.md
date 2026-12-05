@@ -31,6 +31,6 @@ A first local run used `GOTOOLCHAIN=local`, which on this machine selects Homebr
 
 ## Not executed
 
-- CI for this commit: see [../ci/](../ci/README.md) after the push. The Windows job is the check that `.gitattributes` keeps the dataset byte-exact under `core.autocrlf=true`; this was not simulated locally.
+- A local simulation of a `core.autocrlf=true` checkout. Instead, CI run 47454402537 passed on Windows, including `TestChromeRootStoreFilesMatchProvenance`; see [../ci/](../ci/README.md).
 - No real endpoint was tested under the Chrome profile (no external hosts). A valid path to a real Chrome anchor is therefore not exercised. Path building itself is covered by the PR-4a tests with a generated PKI.
 - Release packaging of `NOTICE` and the Chromium `LICENSE`: PR-10.
