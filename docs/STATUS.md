@@ -50,6 +50,10 @@ Open maintainer actions:
 | 2026-12-04 | Chrome TLS anchors = `trust_anchors` plus the `additional_certs` marked `tls_trust_anchor` (110 at v45). The 144 EUTL-only additional certs are excluded. | The dataset itself says those 15 are TLS trust anchors. Leaving them out would mark leaf-plus-root chains through, for example, GTS WE1 as indeterminate when Chrome's data trusts them. It also finds 5 more P-256 anchors relevant to CHROME-P256-CA-001. |
 | 2026-12-04 | Embed only the PEM blocks of the upstream `.certs` files, with upstream and embedded digests in `provenance.json`; keep the textproto verbatim. Read it with a small strict reader, not a protobuf dependency. | Halves the embedded size and stays reviewable against upstream. No new module dependency. Strictness turns upstream schema changes into test failures. |
 | 2026-12-04 | Add a root `NOTICE` for the Chromium BSD-3 dataset. Shipping it with release archives is a backlog item for the release PR. | BSD-3 binary redistribution needs the notice; the licence choice for the project itself stays with the maintainer. |
+| 2026-12-04 | PR-5 subjects: (target, endpoint) plus the leaf, the profile, or for CHROME-P256-CA-001 the path's CA certificates (not the leaf or dataset version). | Findings must be trackable across runs (result and finding IDs derive from subjects). Excluding the leaf and dataset version keeps a P-256 exposure finding stable across renewals and dataset updates. |
+| 2026-12-04 | Indeterminate findings keep the rule's severity. CERT-EXPIRY-001 warns through a `fail` with severity `low` (`expires_within_window`); there is no "warn" outcome. | No false green: an unknown must be able to trip a gate. The five outcomes are fixed by ADR-012. |
+| 2026-12-04 | IR8547 key establishment fails if any observed handshake (including a pinned TLS 1.2 profile) was classical. PQC-KEX-001 passes if any handshake was post-quantum. | IR 8547 is about what the endpoint will negotiate; PQC-KEX-001 is about whether post-quantum key establishment is available. Both rationales name the profiles. |
+| 2026-12-04 | OMB and IR 8547 findings become `effective` on their dates; Chrome's stays `announced`. | Those dates are fixed in published documents; Chrome's is an announced intent. |
 
 Naming check (2026-12-04): GitHub has `0x00nier/CipherSurvey` (dormant 2021 notebook), `ananyapillai01/CipherGauge` (password-security analyzer, created 2026-11-30: avoid), `NetSecEngineer/cipherstrata-comments` (2026-04); nothing found for CipherCarto. No trademark or domain check was done.
 
@@ -68,7 +72,8 @@ Naming check (2026-12-04): GitHub has `0x00nier/CipherSurvey` (dormant 2021 note
 | 2026-12-04 | PR-3 (`internal/probe`) | Done. Loopback-only tests; all local checks pass; see [verification/pr3/](verification/pr3/README.md). The new engine addresses D-02, D-03, D-05, D-14 and D-23; the legacy engine still has them until PR-9. Not wired into the CLI yet (PR-6). |
 | 2026-12-04 | PR-4a (`internal/chain`) | Done. Trust paths per observation and profile with crypto/x509; user-provided profiles; missing intermediate → `indeterminate`. See [verification/pr4/](verification/pr4/README.md). |
 | 2026-12-04 | PR-4b (Chrome Root Store dataset) | Done. Embedded v45 at `e984fd0e` with provenance, update script and NOTICE; 110 TLS anchors. See [verification/pr4b/](verification/pr4b/README.md). |
-| next | PR-5 (`internal/policy`, 9 rules) | Next. |
+| 2026-12-04 | PR-5 (`internal/policy`) | Done. 9 typed rules, pure evaluation, assessments validated against the evidence; zero false-pass negative set. See [verification/pr5/](verification/pr5/README.md). |
+| next | PR-6 (CLI `scan` / `evaluate` / `version`) | Next. |
 
 ## Verified facts to reuse (with dates)
 

@@ -1,0 +1,1 @@
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/internal/policy	1.651s
