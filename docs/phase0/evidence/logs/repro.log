@@ -1,0 +1,52 @@
+    repro_test.go:101: Ssl3 success=false err="tls: no supported versions satisfy MinVersion and MaxVersion"
+--- PASS: TestR1_SSL3ClientIncapable (0.01s)
+    repro_test.go:111: Tls12 success=false err="tls: failed to verify certificate: x509: certificate signed by unknown authority"
+    repro_test.go:111: Tls13 success=false err="tls: failed to verify certificate: x509: certificate signed by unknown authority"
+    repro_test.go:113: cipher=<nil> cert=<nil>
+--- PASS: TestR2_TrustFailureLooksLikeNoProtocol (0.02s)
+    repro_test.go:122: protocols=[{"name":"Tls12","success":false}]
+--- PASS: TestR3_UnreachableIsFalse (0.00s)
+    repro_test.go:132: Tls10 success=true
+    repro_test.go:132: Tls11 success=true
+    repro_test.go:132: Tls12 success=true
+    repro_test.go:132: Tls13 success=true
+    repro_test.go:135: reported cipher=TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA fipsCompliant=false (no version recorded)
+    repro_test.go:138: TCP connections accepted for 4 protocol probes: 6
+--- PASS: TestR4_DetailsFromLowestProtocolAndExtraConnections (0.11s)
+    repro_test.go:155: PTR(127.0.0.1)=[localhost]
+    repro_test.go:159: reported FQDN="localhost" IP="127.0.0.1" certSubject="CN=served-by-::1" SNI seen by 127.0.0.1 server=<nil>
+--- PASS: TestR5_IPInputDialsPTRName (0.01s)
+    repro_test.go:165: closed port -fips exit=0 stderr="VERBOSE: Protocols to test: [Ssl3 Tls10 Tls11 Tls12 Tls13]\nVERBOSE: Scanning 127.0.0.1:[58226] (protocols: Ssl3, Tls10, Tls11, Tls12, Tls13, fips: true)\nVERBOSE: Scan complete: 1 result(s)\nWARNING: The following protocols are deprecated and insecure (RFC 8996): Ssl3, Tls10, Tls11. Consider using Tls12 or Tls13.\nVERBOSE: All negotiated ciphers are FIPS 140-3 approved\n"
+    repro_test.go:168: untrusted cert -fips exit=0 stderr="VERBOSE: Protocols to test: [Ssl3 Tls10 Tls11 Tls12 Tls13]\nVERBOSE: Scanning 127.0.0.1:[58228] (protocols: Ssl3, Tls10, Tls11, Tls12, Tls13, fips: true)\nVERBOSE: Scan complete: 1 result(s)\nWARNING: The following protocols are deprecated and insecure (RFC 8996): Ssl3, Tls10, Tls11. Consider using Tls12 or Tls13.\nVERBOSE: All negotiated ciphers are FIPS 140-3 approved\n"
+    repro_test.go:170: DNS failure -fips exit=0 stderr="Error scanning no-such-host.invalid: unable to resolve server 'no-such-host.invalid': lookup no-such-host.invalid: no such host\n"
+--- PASS: TestR6_FIPSGateNoEvidence (0.25s)
+    repro_test.go:178: 1 result starts with "{"; 2 results start with "["
+    repro_test.go:179: 1-result JSON:
+        {
+          "fqdn": "localhost",
+          "ip": "127.0.0.1",
+          "port": 58242,
+          "Tls13": true,
+          "negotiatedCipherSuite": "TLS_AES_128_GCM_SHA256",
+          "fipsCompliant": true
+        }
+--- PASS: TestR7_JSONShapeUnstable (0.03s)
+    repro_test.go:187: input "::1"            exit=0 out="FQDN,IP,Port,Tls13,Tls13ErrorMsg,NegotiatedCipherSuite,FIPSCompliant\nlocalhost,::1,58262,true,,TLS_AES_128_GCM_SHA256,true" err=""
+    repro_test.go:187: input "[::1]"          exit=0 out="FQDN,IP,Port,Tls13,Tls13ErrorMsg,NegotiatedCipherSuite,FIPSCompliant\nlocalhost,::1,58262,true,,TLS_AES_128_GCM_SHA256,true" err=""
+    repro_test.go:187: input "[::1]:58262"    exit=0 out="FQDN,IP,Port,Tls13,Tls13ErrorMsg,NegotiatedCipherSuite,FIPSCompliant\nlocalhost,::1,58262,true,,TLS_AES_128_GCM_SHA256,true" err=""
+--- PASS: TestR8_IPv6Input (0.03s)
+    repro_test.go:195: raw ESC present in text output: true
+    repro_test.go:196: subject line: "CertificateSubject    : CN=evil\x1b[2J\x1b[31mRED"
+--- PASS: TestR9_TerminalInjection (0.01s)
+    repro_test.go:212: exit=0 out="FQDN,IP,Port,Tls12,Tls12ErrorMsg\nlocalhost,127.0.0.1,70000,false,Could not connect to 127.0.0.1 on TCP port 70000.\nlocalhost,127.0.0.1,-5,false,Could not connect to 127.0.0.1 on TCP port -5.\n" err=""
+--- PASS: TestR11_CSVPortRange (0.01s)
+    repro_test.go:218: -version exit=2 err(first line)="flag provided but not defined: -version"
+--- PASS: TestR12_Version (0.01s)
+    repro_test.go:228: GODEBUG="" Tls10 success=true err=""
+    repro_test.go:228: GODEBUG="" Tls11 success=true err=""
+    repro_test.go:228: GODEBUG="" Tls12 success=true err=""
+--- PASS: TestR13_FIPSModeTLS10 (0.00s)
+    repro_test.go:241: stdlib observes CurveID=X25519MLKEM768 HRR=false; scanner.ScanResult has no group field
+--- PASS: TestR14_HybridGroupNotRecorded (0.00s)
+PASS
+ok  	repro	0.795s

@@ -1,0 +1,291 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-04T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "test-tls-protocols",
+          "version": "0.0.0-phase0-proof"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "alg:ecdsa-p256-sha256",
+      "type": "application",
+      "name": "ECDSA-P256-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256"
+        }
+      }
+    },
+    {
+      "bom-ref": "alg:ecdsa-p384-sha384",
+      "type": "application",
+      "name": "ECDSA-P384-SHA384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-384"
+        }
+      }
+    },
+    {
+      "bom-ref": "alg:ml-kem-768",
+      "type": "application",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "algorithmFamily": "ML-KEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "alg:x25519",
+      "type": "application",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519"
+        }
+      }
+    },
+    {
+      "bom-ref": "alg:x25519mlkem768",
+      "type": "application",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner"
+        }
+      }
+    },
+    {
+      "bom-ref": "proto:tls13:api.example.test:443",
+      "type": "application",
+      "name": "TLS 1.3 observed",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256",
+              "identifiers": [
+                "0x13",
+                "0x01"
+              ],
+              "tlsGroups": [
+                "X25519MLKEM768"
+              ]
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "certificate",
+              "ref": "cert:sha256:86c76bce3f636a8eeee09542a4aff2dbd6497647eadad9529059511512e24b22"
+            },
+            {
+              "type": "keyExchange",
+              "ref": "alg:x25519mlkem768"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "key:spki-sha256:b769a26ba8050789510fa57486eb3ede7a28260d61104ca9a320ef18bb1abcba",
+      "type": "application",
+      "name": "public key b769a26ba805",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 384,
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "b769a26ba8050789510fa57486eb3ede7a28260d61104ca9a320ef18bb1abcba"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "alg:ecdsa-p384-sha384"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "key:spki-sha256:5433336ffb647190ca97cf4b5611ffe701a8c332b462f01bd174db77e698fb4a",
+      "type": "application",
+      "name": "public key 5433336ffb64",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 256,
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "5433336ffb647190ca97cf4b5611ffe701a8c332b462f01bd174db77e698fb4a"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "alg:ecdsa-p256-sha256"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "key:spki-sha256:0d9fdce154c9208166908139a15d65d95c68201d3567c50a4260b6863b5ab8c3",
+      "type": "application",
+      "name": "public key 0d9fdce154c9",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 384,
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "0d9fdce154c9208166908139a15d65d95c68201d3567c50a4260b6863b5ab8c3"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "alg:ecdsa-p384-sha384"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "cert:sha256:86c76bce3f636a8eeee09542a4aff2dbd6497647eadad9529059511512e24b22",
+      "type": "application",
+      "name": "api.example.test",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "86c76bce3f636a8eeee09542a4aff2dbd6497647eadad9529059511512e24b22"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "18ee234530d56e80",
+          "subjectName": "CN=api.example.test",
+          "issuerName": "CN=Synthetic Intermediate P-256",
+          "notValidBefore": "2026-01-01T00:00:00Z",
+          "notValidAfter": "2027-06-01T00:00:00Z",
+          "certificateFormat": "X.509",
+          "certificateFileExtension": "der",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "key:spki-sha256:b769a26ba8050789510fa57486eb3ede7a28260d61104ca9a320ef18bb1abcba"
+            },
+            {
+              "type": "signatureAlgorithm",
+              "ref": "alg:ecdsa-p256-sha256"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "cert:sha256:6cc03a0c2bc6621ed29b51d63e66ca8ea00eb9fa97267c578bd1bd20c339ae54",
+      "type": "application",
+      "name": "Synthetic Intermediate P-256",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6cc03a0c2bc6621ed29b51d63e66ca8ea00eb9fa97267c578bd1bd20c339ae54"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "18ee234530c516e8",
+          "subjectName": "CN=Synthetic Intermediate P-256",
+          "issuerName": "CN=Synthetic Root P-384",
+          "notValidBefore": "2026-01-01T00:00:00Z",
+          "notValidAfter": "2027-06-01T00:00:00Z",
+          "certificateFormat": "X.509",
+          "certificateFileExtension": "der",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "key:spki-sha256:5433336ffb647190ca97cf4b5611ffe701a8c332b462f01bd174db77e698fb4a"
+            },
+            {
+              "type": "signatureAlgorithm",
+              "ref": "alg:ecdsa-p384-sha384"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "svc:api.example.test:443",
+      "name": "api.example.test:443",
+      "endpoints": [
+        "https://api.example.test:443"
+      ],
+      "properties": [
+        {
+          "name": "ttp:observation:address",
+          "value": "192.0.2.10"
+        },
+        {
+          "name": "ttp:observation:sni",
+          "value": "api.example.test"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "svc:api.example.test:443",
+      "dependsOn": [
+        "proto:tls13:api.example.test:443"
+      ]
+    },
+    {
+      "ref": "proto:tls13:api.example.test:443",
+      "dependsOn": [
+        "cert:sha256:86c76bce3f636a8eeee09542a4aff2dbd6497647eadad9529059511512e24b22",
+        "alg:x25519mlkem768"
+      ]
+    },
+    {
+      "ref": "alg:x25519mlkem768",
+      "dependsOn": [
+        "alg:x25519",
+        "alg:ml-kem-768"
+      ]
+    }
+  ]
+}

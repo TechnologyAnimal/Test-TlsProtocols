@@ -1,0 +1,45 @@
+package alert
+
+import (
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/tls"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"errors"
+	"math/big"
+	"net"
+	"testing"
+	"time"
+)
+
+func TestAlertClassification(t *testing.T) {
+	k, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	tpl := &x509.Certificate{SerialNumber: big.NewInt(1), Subject: pkix.Name{CommonName: "x"}, NotBefore: time.Now().Add(-time.Hour), NotAfter: time.Now().Add(time.Hour)}
+	der, _ := x509.CreateCertificate(rand.Reader, tpl, tpl, &k.PublicKey, k)
+	ln, _ := tls.Listen("tcp", "127.0.0.1:0", &tls.Config{Certificates: []tls.Certificate{{Certificate: [][]byte{der}, PrivateKey: k}}, MinVersion: tls.VersionTLS12, MaxVersion: tls.VersionTLS12})
+	defer ln.Close()
+	go func() {
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go func() { _ = c.(*tls.Conn).Handshake(); c.Close() }()
+		}
+	}()
+	cases := map[string]*tls.Config{
+		"version-mismatch": {InsecureSkipVerify: true, MinVersion: tls.VersionTLS13, MaxVersion: tls.VersionTLS13},
+		"group-mismatch":   {InsecureSkipVerify: true, MaxVersion: tls.VersionTLS12, CurvePreferences: []tls.CurveID{tls.X25519MLKEM768}},
+		"untrusted":        {MaxVersion: tls.VersionTLS12},
+	}
+	for name, cfg := range cases {
+		_, err := tls.Dial("tcp", ln.Addr().String(), cfg)
+		var ae tls.AlertError
+		var ve *tls.CertificateVerificationError
+		var oe *net.OpError
+		t.Logf("%-17s err=%q | errors.As AlertError=%v (%v) | CertificateVerificationError=%v | net.OpError op=%v",
+			name, err, errors.As(err, &ae), ae, errors.As(err, &ve), func() string { if errors.As(err, &oe) { return oe.Op }; return "-" }())
+	}
+}

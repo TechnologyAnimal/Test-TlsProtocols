@@ -1,0 +1,3 @@
+88fdf305210c64f1946e650175017f6f6bfd2df94c275ecb4568dc37dca8dd81  root_store.certs
+4a9d68df095a0a079bf9636fa9b1a3a736b74bd57f98139d2a56aa484e231934  root_store.textproto
+chromium main at fetch: e984fd0e35c150d73c1ae4a2752ca491cf44c00d; textproto last changed 772326f1d223 2026-11-05

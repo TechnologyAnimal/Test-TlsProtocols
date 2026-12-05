@@ -1,0 +1,91 @@
+package main
+
+import (
+	"bufio"
+	"crypto/ecdsa"
+	"crypto/rsa"
+	"crypto/sha256"
+	"crypto/x509"
+	"encoding/hex"
+	"encoding/pem"
+	"fmt"
+	"os"
+	"sort"
+	"strings"
+)
+
+func main() {
+	certsB, _ := os.ReadFile(os.Args[1])
+	tp, _ := os.Open(os.Args[2])
+	// map sha256 -> constraint lines
+	cons := map[string][]string{}
+	var cur string
+	var depth int
+	sc := bufio.NewScanner(tp)
+	for sc.Scan() {
+		l := strings.TrimSpace(sc.Text())
+		if strings.HasPrefix(l, "sha256_hex:") {
+			cur = strings.Trim(strings.TrimPrefix(l, "sha256_hex:"), " \"")
+			cons[cur] = nil
+		}
+		if strings.HasPrefix(l, "constraints") {
+			depth = 1
+			cons[cur] = append(cons[cur], "{")
+			continue
+		}
+		if depth > 0 {
+			if l == "}" {
+				depth = 0
+				cons[cur] = append(cons[cur], "}")
+				continue
+			}
+			cons[cur] = append(cons[cur], l)
+		}
+	}
+	counts := map[string]int{}
+	var rows []string
+	rest := certsB
+	for {
+		var b *pem.Block
+		b, rest = pem.Decode(rest)
+		if b == nil {
+			break
+		}
+		c, err := x509.ParseCertificate(b.Bytes)
+		if err != nil {
+			fmt.Println("parse error:", err)
+			continue
+		}
+		h := sha256.Sum256(c.Raw)
+		hx := hex.EncodeToString(h[:])
+		k := "other"
+		switch pk := c.PublicKey.(type) {
+		case *rsa.PublicKey:
+			k = fmt.Sprintf("RSA-%d", pk.N.BitLen())
+		case *ecdsa.PublicKey:
+			k = "ECDSA-" + pk.Curve.Params().Name
+		}
+		cs, inStore := cons[hx]
+		tag := "trust_anchor"
+		if !inStore {
+			tag = "NOT-IN-TEXTPROTO"
+		}
+		counts[k+" "+tag]++
+		if k == "ECDSA-P-256" {
+			rows = append(rows, fmt.Sprintf("%s | %s | ca=%v | constraints=%s", c.Subject.CommonName, hx[:16], c.IsCA, strings.Join(cs, " ")))
+		}
+	}
+	keys := make([]string, 0, len(counts))
+	for k := range counts {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		fmt.Printf("%-40s %d\n", k, counts[k])
+	}
+	fmt.Printf("textproto anchors: %d\n\nP-256 roots:\n", len(cons))
+	sort.Strings(rows)
+	for _, r := range rows {
+		fmt.Println(r)
+	}
+}

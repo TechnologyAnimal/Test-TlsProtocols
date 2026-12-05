@@ -1,0 +1,180 @@
+// Disposable proof: can cyclonedx-go v0.12.0 emit a CycloneDX 1.7 CBOM for the
+// proposed native-evidence projection, and does it validate against the pinned
+// official 1.7.2 schema using an independent validator?
+package main
+
+import (
+	"bytes"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"math/big"
+	"os"
+	"path/filepath"
+	"time"
+
+	cdx "github.com/CycloneDX/cyclonedx-go"
+	"github.com/santhosh-tekuri/jsonschema/v6"
+)
+
+func mk(cn string, pub, signer any, parent *x509.Certificate, ca bool) *x509.Certificate {
+	tpl := &x509.Certificate{SerialNumber: big.NewInt(time.Now().UnixNano()), Subject: pkix.Name{CommonName: cn},
+		NotBefore: time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC), NotAfter: time.Date(2027, 6, 1, 0, 0, 0, 0, time.UTC),
+		IsCA: ca, BasicConstraintsValid: true}
+	if parent == nil {
+		parent = tpl
+	}
+	der, err := x509.CreateCertificate(rand.Reader, tpl, parent, pub, signer)
+	if err != nil {
+		panic(err)
+	}
+	c, _ := x509.ParseCertificate(der)
+	return c
+}
+
+func fp(c *x509.Certificate) string { h := sha256.Sum256(c.Raw); return hex.EncodeToString(h[:]) }
+func spki(c *x509.Certificate) string {
+	h := sha256.Sum256(c.RawSubjectPublicKeyInfo)
+	return hex.EncodeToString(h[:])
+}
+
+func main() {
+	schemaDir := os.Args[1]
+	rootK, _ := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+	intK, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	leafK, _ := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+	root := mk("Synthetic Root P-384", &rootK.PublicKey, rootK, nil, true)
+	inter := mk("Synthetic Intermediate P-256", &intK.PublicKey, rootK, root, true)
+	leaf := mk("api.example.test", &leafK.PublicKey, intK, inter, false)
+
+	alg := func(ref, name, fam, curve string, prim cdx.CryptoPrimitive, param string) cdx.Component {
+		return cdx.Component{BOMRef: ref, Type: cdx.ComponentTypeCryptographicAsset, Name: name,
+			CryptoProperties: &cdx.CryptoProperties{AssetType: cdx.CryptoAssetTypeAlgorithm,
+				AlgorithmProperties: &cdx.CryptoAlgorithmProperties{Primitive: prim, AlgorithmFamily: fam, EllipticCurve: curve, ParameterSetIdentifier: param}}}
+	}
+	pubkey := func(c *x509.Certificate, algRef string) cdx.Component {
+		size := 256
+		if c.PublicKey.(*ecdsa.PublicKey).Curve == elliptic.P384() {
+			size = 384
+		}
+		return cdx.Component{BOMRef: "key:spki-sha256:" + spki(c), Type: cdx.ComponentTypeCryptographicAsset, Name: "public key " + spki(c)[:12],
+			CryptoProperties: &cdx.CryptoProperties{AssetType: cdx.CryptoAssetTypeRelatedCryptoMaterial,
+				RelatedCryptoMaterialProperties: &cdx.RelatedCryptoMaterialProperties{Type: cdx.RelatedCryptoMaterialTypePublicKey, Size: &size,
+					Fingerprint:                &cdx.Hash{Algorithm: cdx.HashAlgoSHA256, Value: spki(c)},
+					RelatedCryptographicAssets: &[]cdx.RelatedCryptographicAsset{{Type: "algorithm", Ref: algRef}}}}}
+	}
+	cert := func(c *x509.Certificate, keyRef, sigAlgRef string) cdx.Component {
+		return cdx.Component{BOMRef: "cert:sha256:" + fp(c), Type: cdx.ComponentTypeCryptographicAsset, Name: c.Subject.CommonName,
+			Hashes: &[]cdx.Hash{{Algorithm: cdx.HashAlgoSHA256, Value: fp(c)}},
+			CryptoProperties: &cdx.CryptoProperties{AssetType: cdx.CryptoAssetTypeCertificate,
+				CertificateProperties: &cdx.CertificateProperties{SerialNumber: c.SerialNumber.Text(16), SubjectName: c.Subject.String(), IssuerName: c.Issuer.String(),
+					NotValidBefore: c.NotBefore.UTC().Format(time.RFC3339), NotValidAfter: c.NotAfter.UTC().Format(time.RFC3339),
+					CertificateFormat: "X.509", CertificateFileExtension: "der",
+					RelatedCryptographicAssets: &[]cdx.RelatedCryptographicAsset{{Type: "publicKey", Ref: keyRef}, {Type: "signatureAlgorithm", Ref: sigAlgRef}}}}}
+	}
+	ecdsaP256 := alg("alg:ecdsa-p256-sha256", "ECDSA-P256-SHA256", "ECDSA", "nist/P-256", cdx.CryptoPrimitiveSignature, "")
+	ecdsaP384 := alg("alg:ecdsa-p384-sha384", "ECDSA-P384-SHA384", "ECDSA", "nist/P-384", cdx.CryptoPrimitiveSignature, "")
+	mlkem := alg("alg:ml-kem-768", "ML-KEM-768", "ML-KEM", "", cdx.CryptoPrimitiveKEM, "768")
+	x25519 := alg("alg:x25519", "X25519", "ECDH", "other/Curve25519", cdx.CryptoPrimitiveKeyAgree, "")
+	hybrid := cdx.Component{BOMRef: "alg:x25519mlkem768", Type: cdx.ComponentTypeCryptographicAsset, Name: "X25519MLKEM768",
+		CryptoProperties: &cdx.CryptoProperties{AssetType: cdx.CryptoAssetTypeAlgorithm,
+			AlgorithmProperties: &cdx.CryptoAlgorithmProperties{Primitive: cdx.CryptoPrimitive("combiner")}}}
+	tlsProto := cdx.Component{BOMRef: "proto:tls13:api.example.test:443", Type: cdx.ComponentTypeCryptographicAsset, Name: "TLS 1.3 observed",
+		CryptoProperties: &cdx.CryptoProperties{AssetType: cdx.CryptoAssetTypeProtocol,
+			ProtocolProperties: &cdx.CryptoProtocolProperties{Type: cdx.CryptoProtocolTypeTLS, Version: "1.3",
+				CipherSuites: &[]cdx.CipherSuite{{Name: "TLS_AES_128_GCM_SHA256", Identifiers: &[]string{"0x13", "0x01"}, TLSGroups: &[]string{"X25519MLKEM768"}}},
+				RelatedCryptographicAssets: &[]cdx.RelatedCryptographicAsset{{Type: "certificate", Ref: "cert:sha256:" + fp(leaf)}, {Type: "keyExchange", Ref: "alg:x25519mlkem768"}}}}}
+	comps := []cdx.Component{ecdsaP256, ecdsaP384, mlkem, x25519, hybrid, tlsProto,
+		pubkey(leaf, "alg:ecdsa-p384-sha384"), pubkey(inter, "alg:ecdsa-p256-sha256"), pubkey(root, "alg:ecdsa-p384-sha384"),
+		cert(leaf, "key:spki-sha256:"+spki(leaf), "alg:ecdsa-p256-sha256"), // leaf key P-384, signed by P-256 CA
+		cert(inter, "key:spki-sha256:"+spki(inter), "alg:ecdsa-p384-sha384")}
+	svc := []cdx.Service{{BOMRef: "svc:api.example.test:443", Name: "api.example.test:443", Endpoints: &[]string{"https://api.example.test:443"},
+		Properties: &[]cdx.Property{{Name: "ttp:observation:address", Value: "192.0.2.10"}, {Name: "ttp:observation:sni", Value: "api.example.test"}}}}
+	deps := []cdx.Dependency{
+		{Ref: "svc:api.example.test:443", Dependencies: &[]string{"proto:tls13:api.example.test:443"}},
+		{Ref: "proto:tls13:api.example.test:443", Dependencies: &[]string{"cert:sha256:" + fp(leaf), "alg:x25519mlkem768"}},
+		{Ref: "alg:x25519mlkem768", Dependencies: &[]string{"alg:x25519", "alg:ml-kem-768"}},
+	}
+	bom := cdx.NewBOM()
+	bom.SerialNumber = "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79"
+	bom.Metadata = &cdx.Metadata{Timestamp: "2026-12-04T00:00:00Z",
+		Tools: &cdx.ToolsChoice{Components: &[]cdx.Component{{Type: cdx.ComponentTypeApplication, Name: "test-tls-protocols", Version: "0.0.0-phase0-proof"}}}}
+	bom.Components, bom.Services, bom.Dependencies = &comps, &svc, &deps
+
+	var buf bytes.Buffer
+	enc := cdx.NewBOMEncoder(&buf, cdx.BOMFileFormatJSON)
+	enc.SetPretty(true)
+	if err := enc.EncodeVersion(bom, cdx.SpecVersion1_7); err != nil {
+		fmt.Println("ENCODE ERROR:", err)
+		os.Exit(1)
+	}
+	os.WriteFile("cbom-1.7.json", buf.Bytes(), 0o644)
+	var top map[string]any
+	json.Unmarshal(buf.Bytes(), &top)
+	fmt.Printf("specVersion=%v $schema=%v components=%d bytes=%d\n", top["specVersion"], top["$schema"], len(comps), buf.Len())
+
+	// Independent validation against pinned official schemas (offline).
+	c := jsonschema.NewCompiler()
+	for _, f := range []string{"bom-1.7.schema.json", "spdx.schema.json", "jsf-0.82.schema.json", "cryptography-defs.schema.json"} {
+		fh, _ := os.Open(filepath.Join(schemaDir, f))
+		doc, err := jsonschema.UnmarshalJSON(fh)
+		if err != nil {
+			panic(err)
+		}
+		c.AddResource("http://cyclonedx.org/schema/"+f, doc)
+		c.AddResource(f, doc)
+	}
+	sch, err := c.Compile("http://cyclonedx.org/schema/bom-1.7.schema.json")
+	if err != nil {
+		fmt.Println("SCHEMA COMPILE ERROR:", err)
+		os.Exit(1)
+	}
+	inst, _ := jsonschema.UnmarshalJSON(bytes.NewReader(buf.Bytes()))
+	if err := sch.Validate(inst); err != nil {
+		fmt.Println("VALIDATION FAILED:", err)
+	} else {
+		fmt.Println("VALIDATION OK against CycloneDX 1.7.2 schema")
+	}
+	// Negative control: unregistered curve name must fail.
+	var m map[string]any
+	json.Unmarshal(buf.Bytes(), &m)
+	m["components"].([]any)[0].(map[string]any)["cryptoProperties"].(map[string]any)["algorithmProperties"].(map[string]any)["ellipticCurve"] = "P256"
+	b2, _ := json.Marshal(m)
+	inst2, _ := jsonschema.UnmarshalJSON(bytes.NewReader(b2))
+	fmt.Println("negative control (ellipticCurve=\"P256\") rejected:", sch.Validate(inst2) != nil)
+
+	// Reference integrity check (schema does not enforce this).
+	refs := map[string]bool{}
+	for _, x := range comps {
+		refs[x.BOMRef] = true
+	}
+	for _, s := range svc {
+		refs[s.BOMRef] = true
+	}
+	dangling := 0
+	var walk func(v any)
+	walk = func(v any) {
+		switch t := v.(type) {
+		case map[string]any:
+			for k, vv := range t {
+				if s, ok := vv.(string); ok && (k == "ref" || k == "dependsOn") && !refs[s] {
+					dangling++
+					fmt.Println("dangling:", k, s)
+				}
+				walk(vv)
+			}
+		case []any:
+			for _, vv := range t {
+				walk(vv)
+			}
+		}
+	}
+	walk(top)
+	fmt.Println("dangling refs:", dangling)
+}

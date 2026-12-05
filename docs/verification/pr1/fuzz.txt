@@ -1,0 +1,27 @@
+== github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols FuzzParseServer
+fuzz: elapsed: 0s, gathering baseline coverage: 0/48 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 48/48 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 222367 (74116/sec), new interesting: 99 (total: 147)
+fuzz: elapsed: 6s, execs: 544761 (107470/sec), new interesting: 124 (total: 172)
+fuzz: elapsed: 9s, execs: 861878 (105696/sec), new interesting: 148 (total: 196)
+fuzz: elapsed: 10s, execs: 969457 (76564/sec), new interesting: 152 (total: 200)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	10.615s
+== github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols FuzzParsePorts
+fuzz: elapsed: 0s, gathering baseline coverage: 0/9 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 9/9 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 280684 (93529/sec), new interesting: 65 (total: 74)
+fuzz: elapsed: 6s, execs: 567102 (95496/sec), new interesting: 73 (total: 82)
+fuzz: elapsed: 9s, execs: 849424 (94084/sec), new interesting: 74 (total: 83)
+fuzz: elapsed: 10s, execs: 940116 (63441/sec), new interesting: 74 (total: 83)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	10.574s
+== github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols FuzzParseInputFile
+fuzz: elapsed: 0s, gathering baseline coverage: 0/6 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 6/6 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 61919 (20636/sec), new interesting: 105 (total: 111)
+fuzz: elapsed: 6s, execs: 132817 (23635/sec), new interesting: 142 (total: 148)
+fuzz: elapsed: 9s, execs: 182016 (16400/sec), new interesting: 155 (total: 161)
+fuzz: elapsed: 11s, execs: 240394 (29105/sec), new interesting: 159 (total: 165)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	11.156s

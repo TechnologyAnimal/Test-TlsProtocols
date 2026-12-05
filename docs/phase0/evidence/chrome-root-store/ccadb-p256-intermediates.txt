@@ -1,0 +1,14 @@
+source: https://ccadb.my.salesforce-sites.com/mozilla/PublicAllIntermediateCertsWithPEMCSV fetched 2026-12-04
+total intermediates: 2468
+unexpired EC secp256r1 intermediates: 411
+of which serverAuth EKU or no EKU: 367
+  Sectigo: 252
+  DigiCert: 37
+  Microsec Ltd.: 27
+  Amazon Trust Services: 25
+  Google Trust Services LLC: 10
+  OISTE: 5
+  BEIJING CERTIFICATE AUTHORITY Co., Ltd.: 4
+  SSL.com: 4
+  iTrusChina Co., Ltd.: 3
+b595c474861fe62adf7b87a6f06295887520f56cf5db20009c49af17e8a33c77  mozint.csv

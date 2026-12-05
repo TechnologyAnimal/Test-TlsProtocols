@@ -1,0 +1,114 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-6809
+    Distrust compromised intermediate certificates in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-6809
+  Standard library
+    Found in: crypto/x509@go1.26.1
+    Fixed in: crypto/x509@go1.26.10
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer, which eventually calls x509.Certificate.Verify
+
+Vulnerability #2: GO-2026-6607
+    Reject malformed ECH outer extension references in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6607
+  Standard library
+    Found in: crypto/tls@go1.26.1
+    Fixed in: crypto/tls@go1.26.9
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer
+
+Vulnerability #3: GO-2026-6090
+    Limit handshake messages we are willing to accept post-handshake in
+    crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6090
+  Standard library
+    Found in: crypto/tls@go1.26.1
+    Fixed in: crypto/tls@go1.26.6
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer
+
+Vulnerability #4: GO-2026-5972
+    Enforce maximum recursion depth in encoding/asn1
+  More info: https://pkg.go.dev/vuln/GO-2026-5972
+  Standard library
+    Found in: encoding/asn1@go1.26.1
+    Fixed in: encoding/asn1@go1.26.6
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer, which eventually calls asn1.Unmarshal
+
+Vulnerability #5: GO-2026-5856
+    Invoking Encrypted Client Hello privacy leak in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-5856
+  Standard library
+    Found in: crypto/tls@go1.26.1
+    Fixed in: crypto/tls@go1.26.5
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer
+
+Vulnerability #6: GO-2026-5037
+    Inefficient candidate hostname parsing in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-5037
+  Standard library
+    Found in: crypto/x509@go1.26.1
+    Fixed in: crypto/x509@go1.26.4
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer, which eventually calls x509.Certificate.Verify
+      #2: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer, which eventually calls x509.Certificate.VerifyHostname
+      #3: pkg/scanner/output.go:155:16: scanner.WriteText calls fmt.Fprintln, which eventually calls x509.HostnameError.Error
+
+Vulnerability #7: GO-2026-4971
+    Panic in Dial and LookupPort when handling NUL byte on Windows in net
+  More info: https://pkg.go.dev/vuln/GO-2026-4971
+  Standard library
+    Found in: net@go1.26.1
+    Fixed in: net@go1.26.3
+    Example traces found:
+      #1: pkg/scanner/scanner.go:217:31: scanner.Scanner.Scan calls net.DialTimeout
+      #2: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer, which eventually calls net.Dialer.DialContext
+      #3: pkg/scanner/scanner.go:161:31: scanner.Scanner.ResolveServer calls net.LookupAddr
+      #4: pkg/scanner/scanner.go:170:30: scanner.Scanner.ResolveServer calls net.LookupHost
+
+Vulnerability #8: GO-2026-4947
+    Unexpected work during chain building in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4947
+  Standard library
+    Found in: crypto/x509@go1.26.1
+    Fixed in: crypto/x509@go1.26.2
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer, which eventually calls x509.Certificate.Verify
+
+Vulnerability #9: GO-2026-4946
+    Inefficient policy validation in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4946
+  Standard library
+    Found in: crypto/x509@go1.26.1
+    Fixed in: crypto/x509@go1.26.2
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer, which eventually calls x509.Certificate.Verify
+
+Vulnerability #10: GO-2026-4870
+    Unauthenticated TLS 1.3 KeyUpdate record can cause persistent connection
+    retention and DoS in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-4870
+  Standard library
+    Found in: crypto/tls@go1.26.1
+    Fixed in: crypto/tls@go1.26.2
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer
+
+Vulnerability #11: GO-2026-4866
+    Case-sensitive excludedSubtrees name constraints cause Auth Bypass in
+    crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4866
+  Standard library
+    Found in: crypto/x509@go1.26.1
+    Fixed in: crypto/x509@go1.26.2
+    Example traces found:
+      #1: pkg/scanner/scanner.go:331:33: scanner.Scanner.collectDetails calls tls.DialWithDialer, which eventually calls x509.Certificate.Verify
+
+Your code is affected by 11 vulnerabilities from the Go standard library.
+This scan also found 6 vulnerabilities in packages you import and 26
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.

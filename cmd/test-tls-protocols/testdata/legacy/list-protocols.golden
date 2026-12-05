@@ -1,0 +1,6 @@
+Supported protocols:
+  Ssl3 (deprecated)
+  Tls10 (deprecated)
+  Tls11 (deprecated)
+  Tls12
+  Tls13

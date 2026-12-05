@@ -1,0 +1,207 @@
+docker build -f Dockerfile-go -t test-tls-protocols-go:local .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile-go
+#1 transferring dockerfile: 921B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#2 ...
+
+#3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#3 DONE 1.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#2 DONE 1.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 80B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 80.96kB done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#6 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#6 DONE 0.1s
+
+#7 [builder 1/6] FROM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#7 resolve docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 0.0s done
+#7 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.1s done
+#7 sha256:88f192243dce60a28e71b2ed4556796becc04ac0fcecf40bb78c892ac8759378 0B / 126B 0.2s
+#7 sha256:88f192243dce60a28e71b2ed4556796becc04ac0fcecf40bb78c892ac8759378 126B / 126B 0.2s done
+#7 sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 0B / 67.78MB 0.2s
+#7 sha256:18d92df4fb64ea56316fbb09560bd83827420fc0f097dba20099a7ef723b8c14 0B / 246.93kB 0.2s
+#7 sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9 0B / 4.19MB 0.2s
+#7 sha256:18d92df4fb64ea56316fbb09560bd83827420fc0f097dba20099a7ef723b8c14 246.93kB / 246.93kB 0.3s done
+#7 sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 5.24MB / 67.78MB 0.5s
+#7 sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9 1.05MB / 4.19MB 0.5s
+#7 sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 11.53MB / 67.78MB 0.6s
+#7 sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9 3.15MB / 4.19MB 0.6s
+#7 sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 19.92MB / 67.78MB 0.8s
+#7 sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9 4.19MB / 4.19MB 0.7s done
+#7 extracting sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9
+#7 sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 26.21MB / 67.78MB 0.9s
+#7 extracting sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9 0.1s done
+#7 extracting sha256:18d92df4fb64ea56316fbb09560bd83827420fc0f097dba20099a7ef723b8c14 0.0s done
+#7 sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 32.51MB / 67.78MB 1.1s
+#7 sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 40.89MB / 67.78MB 1.2s
+#7 sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 49.28MB / 67.78MB 1.4s
+#7 sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 67.78MB / 67.78MB 1.8s done
+#7 extracting sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd
+#7 ...
+
+#6 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#6 sha256:4db96f2c7ae9e90f3fd5e91cf947d19cced1d8a778d12923113f62c7fff3ec3e 143.35kB / 143.35kB 0.3s done
+#6 sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 314B / 314B 0.2s done
+#6 sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a 351B / 351B 0.2s done
+#6 sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 162B / 162B 0.2s done
+#6 sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 80B / 80B 0.2s done
+#6 sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 123B / 123B 0.4s done
+#6 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 188B / 188B 0.2s done
+#6 sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a 67B / 67B 0.2s done
+#6 sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 445.71kB / 445.71kB 1.6s done
+#6 sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 29.00kB / 29.00kB 0.4s done
+#6 sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e 12.48kB / 12.48kB 0.2s done
+#6 sha256:f7c03e5221c3717bfa68250498f74132c03d9d7271f301c9b2a9cfc00fc6e231 83.90kB / 83.90kB 1.5s done
+#6 extracting sha256:f7c03e5221c3717bfa68250498f74132c03d9d7271f301c9b2a9cfc00fc6e231 0.0s done
+#6 extracting sha256:990a9c434e5e0f11549a8d4a41a1991e621b04e30cd63269adbc97b1dc38fd7e done
+#6 extracting sha256:39dc083afc39bd8dc43d456fe7ff7d39292e593bb2769972c11bb2e5f9119386 0.1s done
+#6 DONE 2.3s
+
+#6 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#6 extracting sha256:bf7a4185f01524837d19abde915ffde84e64368b250f5b5e9f6f75aea62a11d4 done
+#6 extracting sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a done
+#6 extracting sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 done
+#6 extracting sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 done
+#6 extracting sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 done
+#6 extracting sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 done
+#6 extracting sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a done
+#6 extracting sha256:dcaa5a89b0ccda4b283e16d0b4d0891cd93d5fe05c6798f7806781a6a2d84354 done
+#6 extracting sha256:4db96f2c7ae9e90f3fd5e91cf947d19cced1d8a778d12923113f62c7fff3ec3e done
+#6 DONE 2.3s
+
+#7 [builder 1/6] FROM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#7 extracting sha256:2570c62d304fb94a946f8e736b532b0adcafee91acb6c9c2d10806ac87bb96bd 1.6s done
+#7 DONE 3.4s
+
+#7 [builder 1/6] FROM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#7 extracting sha256:88f192243dce60a28e71b2ed4556796becc04ac0fcecf40bb78c892ac8759378 done
+#7 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#7 DONE 3.4s
+
+#8 [builder 2/6] WORKDIR /src
+#8 DONE 0.4s
+
+#9 [builder 3/6] COPY go.mod ./
+#9 DONE 0.0s
+
+#10 [builder 4/6] COPY cmd/ cmd/
+#10 DONE 0.0s
+
+#11 [builder 5/6] COPY pkg/ pkg/
+#11 DONE 0.0s
+
+#12 [builder 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /test-tls-protocols ./cmd/test-tls-protocols
+#12 DONE 3.7s
+
+#13 [stage-1 2/2] COPY --from=builder /test-tls-protocols /usr/local/bin/test-tls-protocols
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:6e0507f3d7bbd9c441f75d2f1a8535a3052801a78848c55532e8086989248035 done
+#14 exporting config sha256:3f2535e83206833acb4a198a6bb0d956a1b3886212e31f8fd551a048857d233d done
+#14 exporting attestation manifest sha256:452d1677c6dd6bd859d1a889f1228ea1886451e0120eb258cdb72d08607e97fe done
+#14 exporting manifest list sha256:09bc58f14ca91ea581ccbc3d799065cdc925f939fba74cc824747dcc8a7f2691 done
+#14 naming to docker.io/library/test-tls-protocols-go:local done
+#14 unpacking to docker.io/library/test-tls-protocols-go:local 0.0s done
+#14 DONE 0.2s
+docker run --rm --network none test-tls-protocols-go:local | grep -q Tls13
+test "$(docker image inspect -f '{{.Config.User}}' test-tls-protocols-go:local)" = "nonroot:nonroot"
+docker build -f Dockerfile -t test-tls-protocols-ps:local .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 687B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/powershell:lts@sha256:43523d249630f65fdd8b56d1ef79ad968481dd195a4fa68a13a9b5e81d9506ce
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 80B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 37.24kB done
+#4 DONE 0.0s
+
+#5 [1/2] FROM mcr.microsoft.com/powershell:lts@sha256:43523d249630f65fdd8b56d1ef79ad968481dd195a4fa68a13a9b5e81d9506ce
+#5 resolve mcr.microsoft.com/powershell:lts@sha256:43523d249630f65fdd8b56d1ef79ad968481dd195a4fa68a13a9b5e81d9506ce 0.0s done
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 0B / 43.10MB 0.2s
+#5 sha256:b585fe72c3f76e27fbb618399311e47311aef3cff927466f1eeb4114f651e1f4 0B / 172B 0.2s
+#5 sha256:b585fe72c3f76e27fbb618399311e47311aef3cff927466f1eeb4114f651e1f4 172B / 172B 0.2s done
+#5 sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 0B / 27.53MB 0.2s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 0B / 66.67MB 0.2s
+#5 sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 4.19MB / 27.53MB 0.5s
+#5 sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 10.49MB / 27.53MB 0.6s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 3.15MB / 43.10MB 0.9s
+#5 sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 12.58MB / 27.53MB 0.8s
+#5 sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 15.73MB / 27.53MB 0.9s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 6.29MB / 43.10MB 1.2s
+#5 sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 18.87MB / 27.53MB 1.1s
+#5 sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 20.97MB / 27.53MB 1.2s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 6.29MB / 66.67MB 1.2s
+#5 sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 25.17MB / 27.53MB 1.5s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 10.49MB / 66.67MB 1.5s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 9.44MB / 43.10MB 1.8s
+#5 sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 27.53MB / 27.53MB 1.7s done
+#5 extracting sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 15.73MB / 66.67MB 1.8s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 12.58MB / 43.10MB 2.1s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 22.02MB / 66.67MB 2.1s
+#5 extracting sha256:e6fd83845bcc21353d922e9f1f86f9a9a54a91d9d0e8ce05b528e0da1d3d93fe 0.4s done
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 16.78MB / 43.10MB 2.6s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 29.36MB / 66.67MB 2.4s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 33.55MB / 66.67MB 2.6s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 39.85MB / 66.67MB 2.7s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 19.92MB / 43.10MB 3.0s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 48.23MB / 66.67MB 3.0s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 53.48MB / 66.67MB 3.2s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 23.07MB / 43.10MB 3.3s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 26.21MB / 43.10MB 3.6s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 60.82MB / 66.67MB 3.5s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 29.36MB / 43.10MB 3.8s
+#5 sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 66.67MB / 66.67MB 3.6s done
+#5 extracting sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 34.60MB / 43.10MB 4.1s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 38.80MB / 43.10MB 4.2s
+#5 extracting sha256:24aefe31830f473013e4744e7311a3253d098c804a60ca34ab3e20718205613a 0.6s done
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 43.10MB / 43.10MB 4.5s
+#5 sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 43.10MB / 43.10MB 4.5s done
+#5 extracting sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635
+#5 extracting sha256:aff018ef1d576d72b4b560fddbc7d4c0d9b00a453f61c038a9e62839813e3635 0.4s done
+#5 DONE 4.9s
+
+#5 [1/2] FROM mcr.microsoft.com/powershell:lts@sha256:43523d249630f65fdd8b56d1ef79ad968481dd195a4fa68a13a9b5e81d9506ce
+#5 extracting sha256:b585fe72c3f76e27fbb618399311e47311aef3cff927466f1eeb4114f651e1f4 done
+#5 DONE 5.0s
+
+#6 [2/2] COPY Test-TlsProtocols/ /usr/local/share/powershell/Modules/Test-TlsProtocols/
+#6 DONE 0.4s
+
+#7 exporting to image
+#7 exporting layers 0.0s done
+#7 exporting manifest sha256:1cc68b5476f5b6ebd67afa52181f55360e58682a8df2470614610cba7e40d1d4 done
+#7 exporting config sha256:46856e32064457d111725cae82eb4a619c20939401e251f017b47a65de4e814c done
+#7 exporting attestation manifest sha256:5ef4d62d8fcc92da29a84a95c2d9ee96181ec91ffb63a97f35f439e4d9f54a05 done
+#7 exporting manifest list sha256:97e81f35c044bddf5996e8475c50861a0355a4bcb3e83630ac007e0587f646f9 done
+#7 naming to docker.io/library/test-tls-protocols-ps:local done
+#7 unpacking to docker.io/library/test-tls-protocols-ps:local done
+#7 DONE 0.0s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidBaseImagePlatform: Base image mcr.microsoft.com/powershell:lts@sha256:43523d249630f65fdd8b56d1ef79ad968481dd195a4fa68a13a9b5e81d9506ce was pulled with platform "linux/arm/v7", expected "linux/arm64" for current build (line 2)
+docker run --rm --network none test-tls-protocols-ps:local "Import-Module Test-TlsProtocols; if (-not (Get-Command Test-TlsProtocols)) { exit 1 }"

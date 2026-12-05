@@ -1,0 +1,176 @@
+=== RUN   TestLegacyGoldenFormats
+=== RUN   TestLegacyGoldenFormats/text
+=== RUN   TestLegacyGoldenFormats/json
+=== RUN   TestLegacyGoldenFormats/csv
+--- PASS: TestLegacyGoldenFormats (0.05s)
+    --- PASS: TestLegacyGoldenFormats/text (0.02s)
+    --- PASS: TestLegacyGoldenFormats/json (0.02s)
+    --- PASS: TestLegacyGoldenFormats/csv (0.02s)
+=== RUN   TestLegacyJSONShapeDependsOnCount
+--- PASS: TestLegacyJSONShapeDependsOnCount (0.03s)
+=== RUN   TestLegacyTrustFailureLooksLikeUnsupported
+--- PASS: TestLegacyTrustFailureLooksLikeUnsupported (0.02s)
+=== RUN   TestLegacyUnreachableIsFalse
+--- PASS: TestLegacyUnreachableIsFalse (0.01s)
+=== RUN   TestLegacyListProtocols
+--- PASS: TestLegacyListProtocols (0.01s)
+=== RUN   TestLegacySSL3ClientIncapable
+--- PASS: TestLegacySSL3ClientIncapable (0.01s)
+=== RUN   TestLegacyExitCodes
+=== RUN   TestLegacyExitCodes/fips_gate_with_closed_port_passes
+=== RUN   TestLegacyExitCodes/fips_gate_with_untrusted_cert_passes
+=== RUN   TestLegacyExitCodes/fips_gate_with_approved_suite_passes
+=== RUN   TestLegacyExitCodes/name_resolution_failure_exits_0
+=== RUN   TestLegacyExitCodes/unknown_flag_exits_2_(same_as_FIPS_failure)
+=== RUN   TestLegacyExitCodes/timeout_out_of_range
+=== RUN   TestLegacyExitCodes/unknown_protocol
+=== RUN   TestLegacyExitCodes/missing_server
+=== RUN   TestLegacyExitCodes/bad_port
+--- PASS: TestLegacyExitCodes (0.08s)
+    --- PASS: TestLegacyExitCodes/fips_gate_with_closed_port_passes (0.01s)
+    --- PASS: TestLegacyExitCodes/fips_gate_with_untrusted_cert_passes (0.02s)
+    --- PASS: TestLegacyExitCodes/fips_gate_with_approved_suite_passes (0.01s)
+    --- PASS: TestLegacyExitCodes/name_resolution_failure_exits_0 (0.01s)
+    --- PASS: TestLegacyExitCodes/unknown_flag_exits_2_(same_as_FIPS_failure) (0.01s)
+    --- PASS: TestLegacyExitCodes/timeout_out_of_range (0.01s)
+    --- PASS: TestLegacyExitCodes/unknown_protocol (0.01s)
+    --- PASS: TestLegacyExitCodes/missing_server (0.01s)
+    --- PASS: TestLegacyExitCodes/bad_port (0.01s)
+=== RUN   TestLegacyHiddenSecondHandshake
+--- PASS: TestLegacyHiddenSecondHandshake (0.01s)
+=== RUN   TestLegacyTerminalInjection
+--- PASS: TestLegacyTerminalInjection (0.01s)
+=== RUN   TestLegacyCSVPortNotValidated
+--- PASS: TestLegacyCSVPortNotValidated (0.01s)
+=== RUN   TestLegacyServerURLPortNotValidated
+--- PASS: TestLegacyServerURLPortNotValidated (0.01s)
+=== RUN   TestParseServer
+=== RUN   TestParseServer/github.com
+=== RUN   TestParseServer/10.0.0.1
+=== RUN   TestParseServer/https://github.com
+=== RUN   TestParseServer/https://github.com:443
+=== RUN   TestParseServer/https://github.com:443/path/to/repo
+=== RUN   TestParseServer/https://myservice.com:900/youhoo/you
+=== RUN   TestParseServer/myservice.com:900/youhoo/you
+=== RUN   TestParseServer/myservice.com:8443
+=== RUN   TestParseServer/http://example.com:8080/api
+=== RUN   TestParseServer/__github.com__
+--- PASS: TestParseServer (0.00s)
+    --- PASS: TestParseServer/github.com (0.00s)
+    --- PASS: TestParseServer/10.0.0.1 (0.00s)
+    --- PASS: TestParseServer/https://github.com (0.00s)
+    --- PASS: TestParseServer/https://github.com:443 (0.00s)
+    --- PASS: TestParseServer/https://github.com:443/path/to/repo (0.00s)
+    --- PASS: TestParseServer/https://myservice.com:900/youhoo/you (0.00s)
+    --- PASS: TestParseServer/myservice.com:900/youhoo/you (0.00s)
+    --- PASS: TestParseServer/myservice.com:8443 (0.00s)
+    --- PASS: TestParseServer/http://example.com:8080/api (0.00s)
+    --- PASS: TestParseServer/__github.com__ (0.00s)
+=== RUN   FuzzParseServer
+=== RUN   FuzzParseServer/seed#0
+=== RUN   FuzzParseServer/seed#1
+=== RUN   FuzzParseServer/seed#2
+=== RUN   FuzzParseServer/seed#3
+=== RUN   FuzzParseServer/seed#4
+=== RUN   FuzzParseServer/seed#5
+=== RUN   FuzzParseServer/seed#6
+=== RUN   FuzzParseServer/seed#7
+=== RUN   FuzzParseServer/seed#8
+=== RUN   FuzzParseServer/seed#9
+=== RUN   FuzzParseServer/0febfbbd30c54161
+--- PASS: FuzzParseServer (0.00s)
+    --- PASS: FuzzParseServer/seed#0 (0.00s)
+    --- PASS: FuzzParseServer/seed#1 (0.00s)
+    --- PASS: FuzzParseServer/seed#2 (0.00s)
+    --- PASS: FuzzParseServer/seed#3 (0.00s)
+    --- PASS: FuzzParseServer/seed#4 (0.00s)
+    --- PASS: FuzzParseServer/seed#5 (0.00s)
+    --- PASS: FuzzParseServer/seed#6 (0.00s)
+    --- PASS: FuzzParseServer/seed#7 (0.00s)
+    --- PASS: FuzzParseServer/seed#8 (0.00s)
+    --- PASS: FuzzParseServer/seed#9 (0.00s)
+    --- PASS: FuzzParseServer/0febfbbd30c54161 (0.00s)
+=== RUN   FuzzParsePorts
+=== RUN   FuzzParsePorts/seed#0
+=== RUN   FuzzParsePorts/seed#1
+=== RUN   FuzzParsePorts/seed#2
+=== RUN   FuzzParsePorts/seed#3
+=== RUN   FuzzParsePorts/seed#4
+=== RUN   FuzzParsePorts/seed#5
+=== RUN   FuzzParsePorts/seed#6
+=== RUN   FuzzParsePorts/seed#7
+=== RUN   FuzzParsePorts/seed#8
+--- PASS: FuzzParsePorts (0.00s)
+    --- PASS: FuzzParsePorts/seed#0 (0.00s)
+    --- PASS: FuzzParsePorts/seed#1 (0.00s)
+    --- PASS: FuzzParsePorts/seed#2 (0.00s)
+    --- PASS: FuzzParsePorts/seed#3 (0.00s)
+    --- PASS: FuzzParsePorts/seed#4 (0.00s)
+    --- PASS: FuzzParsePorts/seed#5 (0.00s)
+    --- PASS: FuzzParsePorts/seed#6 (0.00s)
+    --- PASS: FuzzParsePorts/seed#7 (0.00s)
+    --- PASS: FuzzParsePorts/seed#8 (0.00s)
+=== RUN   FuzzParseInputFile
+=== RUN   FuzzParseInputFile/seed#0
+=== RUN   FuzzParseInputFile/seed#1
+=== RUN   FuzzParseInputFile/seed#2
+=== RUN   FuzzParseInputFile/seed#3
+=== RUN   FuzzParseInputFile/seed#4
+=== RUN   FuzzParseInputFile/seed#5
+--- PASS: FuzzParseInputFile (0.00s)
+    --- PASS: FuzzParseInputFile/seed#0 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#1 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#2 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#3 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#4 (0.00s)
+    --- PASS: FuzzParseInputFile/seed#5 (0.00s)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/cmd/test-tls-protocols	0.372s
+=== RUN   TestUnit_ScanTLS12Only
+--- PASS: TestUnit_ScanTLS12Only (0.01s)
+=== RUN   TestUnit_ScanTLS13Only
+--- PASS: TestUnit_ScanTLS13Only (0.00s)
+=== RUN   TestUnit_ScanMultiVersion
+--- PASS: TestUnit_ScanMultiVersion (0.00s)
+=== RUN   TestUnit_ScanDeprecatedProtocolFails
+--- PASS: TestUnit_ScanDeprecatedProtocolFails (0.00s)
+=== RUN   TestUnit_ScanCipherInfo
+--- PASS: TestUnit_ScanCipherInfo (0.00s)
+=== RUN   TestUnit_ScanCertInfo
+--- PASS: TestUnit_ScanCertInfo (0.01s)
+=== RUN   TestUnit_ScanCertNotIncludedByDefault
+--- PASS: TestUnit_ScanCertNotIncludedByDefault (0.00s)
+=== RUN   TestUnit_ScanFIPSCompliantLocal
+--- PASS: TestUnit_ScanFIPSCompliantLocal (0.00s)
+=== RUN   TestUnit_ScanUnreachablePort
+--- PASS: TestUnit_ScanUnreachablePort (0.00s)
+=== RUN   TestUnit_ScanConcurrent
+--- PASS: TestUnit_ScanConcurrent (0.00s)
+=== RUN   TestUnit_ScanMultiplePorts
+--- PASS: TestUnit_ScanMultiplePorts (0.01s)
+=== RUN   TestUnit_RawCertPopulated
+--- PASS: TestUnit_RawCertPopulated (0.00s)
+=== RUN   TestUnit_ExportCertFormats
+--- PASS: TestUnit_ExportCertFormats (0.00s)
+=== RUN   TestUnit_WriteTextLocal
+--- PASS: TestUnit_WriteTextLocal (0.00s)
+=== RUN   TestUnit_WriteJSONLocal
+--- PASS: TestUnit_WriteJSONLocal (0.00s)
+=== RUN   TestUnit_WriteCSVLocal
+--- PASS: TestUnit_WriteCSVLocal (0.00s)
+=== RUN   TestUnit_DeprecatedWarnings
+--- PASS: TestUnit_DeprecatedWarnings (0.00s)
+=== RUN   TestUnit_NoWarningsForModernProtocols
+--- PASS: TestUnit_NoWarningsForModernProtocols (0.00s)
+=== RUN   TestUnit_FIPSOnlyFieldInFlatResult
+--- PASS: TestUnit_FIPSOnlyFieldInFlatResult (0.00s)
+=== RUN   TestUnit_ErrorMsgsInFlatResult
+--- PASS: TestUnit_ErrorMsgsInFlatResult (0.00s)
+=== RUN   TestUnit_PortInResult
+--- PASS: TestUnit_PortInResult (0.00s)
+=== RUN   TestUnit_FQDNAndIPPopulated
+--- PASS: TestUnit_FQDNAndIPPopulated (0.00s)
+=== RUN   TestUnit_WriteTextMultipleResults
+--- PASS: TestUnit_WriteTextMultipleResults (0.00s)
+PASS
+ok  	github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner	0.277s

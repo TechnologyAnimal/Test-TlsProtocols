@@ -1,0 +1,51 @@
+name: External interoperability (manual)
+
+# OPTIONAL and NEVER required. These tests contact public third-party hosts
+# (google.com, github.com, 8.8.8.8). Run only when the maintainer has decided
+# that contacting those hosts is acceptable. Not triggered by push or PR.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type 'contact-public-hosts' to confirm these tests will contact third-party hosts"
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  GOTOOLCHAIN: local
+
+jobs:
+  go-integration:
+    if: inputs.confirm == 'contact-public-hosts'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.x"
+          check-latest: true
+      - run: go test ./pkg/scanner/ -v -tags=integration -count=1 -timeout=120s
+
+  pester:
+    if: inputs.confirm == 'contact-public-hosts'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Pester
+        shell: pwsh
+        run: Install-Module Pester -RequiredVersion 5.9.1 -Force -Scope CurrentUser
+      - name: Run Pester tests
+        shell: pwsh
+        run: |
+          Import-Module Pester -RequiredVersion 5.9.1
+          $config = New-PesterConfiguration
+          $config.Run.Path = './Test-TlsProtocols/Test-TlsProtocols.tests.ps1'
+          $config.Output.Verbosity = 'Detailed'
+          $config.Run.Exit = $true
+          Invoke-Pester -Configuration $config

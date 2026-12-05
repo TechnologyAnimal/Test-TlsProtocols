@@ -1,0 +1,13 @@
+    repro_test.go:132: Tls10 success=false
+    repro_test.go:132: Tls11 success=false
+    repro_test.go:132: Tls12 success=true
+    repro_test.go:132: Tls13 success=true
+    repro_test.go:135: reported cipher=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 fipsCompliant=true (no version recorded)
+    repro_test.go:138: TCP connections accepted for 4 protocol probes: 6
+--- PASS: TestR4_DetailsFromLowestProtocolAndExtraConnections (0.12s)
+    repro_test.go:228: GODEBUG="fips140=on" Tls10 success=false err="tls: no supported versions satisfy MinVersion and MaxVersion"
+    repro_test.go:228: GODEBUG="fips140=on" Tls11 success=false err="tls: no supported versions satisfy MinVersion and MaxVersion"
+    repro_test.go:228: GODEBUG="fips140=on" Tls12 success=true err=""
+--- PASS: TestR13_FIPSModeTLS10 (0.01s)
+PASS
+ok  	repro	0.355s

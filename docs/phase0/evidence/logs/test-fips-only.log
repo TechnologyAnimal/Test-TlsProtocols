@@ -1,0 +1,26 @@
+--- FAIL: TestUnit_ScanTLS12Only (0.01s)
+panic: crypto/sha1: use of SHA-1 is not allowed in FIPS 140-only mode [recovered, repanicked]
+
+goroutine 36 [running]:
+testing.tRunner.func1.2({0x102e4eaf0, 0x102df9390})
+	/opt/homebrew/Cellar/go/1.27.1/libexec/src/testing/testing.go:2123 +0x1a0
+testing.tRunner.func1()
+	/opt/homebrew/Cellar/go/1.27.1/libexec/src/testing/testing.go:2126 +0x2c8
+panic({0x102e4eaf0?, 0x102df9390?})
+	/opt/homebrew/Cellar/go/1.27.1/libexec/src/runtime/panic.go:859 +0x120
+crypto/sha1.Sum({0x37bfa298c5aa, 0x1b8, 0x1d6})
+	/opt/homebrew/Cellar/go/1.27.1/libexec/src/crypto/sha1/sha1.go:278 +0x114
+github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner.sha1Sum(...)
+	/Users/me/src/ttp-feat/pkg/scanner/scanner.go:16
+github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner.(*Scanner).collectDetails(0x37bfa29661c0, {0x37bfa29104d0, 0x9}, 0xe33f, {0x102b89363?, 0x5?})
+	/Users/me/src/ttp-feat/pkg/scanner/scanner.go:358 +0x5c4
+github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner.(*Scanner).Scan(0x37bfa29661c0)
+	/Users/me/src/ttp-feat/pkg/scanner/scanner.go:242 +0x300
+github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner.TestUnit_ScanTLS12Only(0x37bfa2968488)
+	/Users/me/src/ttp-feat/pkg/scanner/scanner_unit_test.go:144 +0x120
+testing.tRunner(0x37bfa2968488, 0x102e8f9e0)
+	/opt/homebrew/Cellar/go/1.27.1/libexec/src/testing/testing.go:2193 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/opt/homebrew/Cellar/go/1.27.1/libexec/src/testing/testing.go:2258 +0x3b8
+FAIL	github.com/TechnologyAnimal/Test-TlsProtocols/pkg/scanner	0.155s
+FAIL

@@ -1,33 +1,45 @@
+# golangci-lint v2 configuration (pinned tool version: tools/go.mod).
+version: "2"
+
 run:
   timeout: 5m
 
 linters:
+  default: none
   enable:
+    - bodyclose
+    - copyloopvar
     - errcheck
+    - gosec
     - govet
+    - ineffassign
+    - nilerr
     - staticcheck
     - unused
-    - gosimple
-    - ineffassign
-    - typecheck
-    - gosec
-    - bodyclose
-    - nilerr
-    - exportloopref
-    - prealloc
+  settings:
+    gosec:
+      excludes:
+        # G402: InsecureSkipVerify is intentional for evidence capture; trust is
+        # evaluated separately (ADR-005, docs/specifications/tls-probing.md).
+        - G402
+        # G505/G401: crypto/sha1 is used only for the legacy display thumbprint
+        # (Phase 0 D-09/D-10; removed with the legacy engine).
+        - G505
+        - G401
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
+          - errcheck
 
-linters-settings:
-  gosec:
-    excludes:
-      - G402 # TLS InsecureSkipVerify — intentional for -ignore-cert flag
-      - G501 # Blocklisted import crypto/sha1 — used only for cert thumbprint display
-    config:
-      global:
-        audit: false
+formatters:
+  enable:
+    - gofmt
 
 issues:
-  exclude-rules:
-    - path: _test\.go
-      linters:
-        - gosec
-        - errcheck
+  # Legacy engine (pkg/scanner, cmd/test-tls-protocols/main.go at 6d94d9a) has
+  # 15 known findings, recorded in docs/STATUS.md and mapped to Phase 0 defects;
+  # that code is replaced by ADR-001 (PR-9). Lint gates all code changed after
+  # the verified base. Remove this once the legacy engine is deleted.
+  new-from-rev: 6d94d9a55b78c138e43cba2c53bb7c9e17365322
